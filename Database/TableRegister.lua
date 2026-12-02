@@ -1,0 +1,2597 @@
+﻿--[[
+loottables.en.lua
+This file assigns a title to every loot table.  The primary use of this table
+is in the search function, as when iterating through the loot tables there is no
+inherant title to the loot table, given the origins of the mod as an Atlas plugin.
+]]
+
+local L = AtlasLoot.L
+local GREY = "|cff999999"
+local RED = RED_FONT_COLOR_CODE
+local WHITE = "|cffFFFFFF"
+local GREEN = GREEN_FONT_COLOR_CODE
+local PURPLE = "|cff9F3FFF"
+local BLUE = "|cff0070dd"
+local ORANGE = "|cffFF8400"
+local DEFAULT = "|cffFFd200"
+
+AtlasLoot_TableNames = {
+    -- Keys
+    ["VanillaKeys"] = { L["Keys"], "AtlasLootItems" },
+    -- Timbermaw Hold
+    ["TMHKarrsh"] = { L["Karrsh the Sentinel"], "AtlasLootItems", RED.."[RAID]|r "..L["Timbermaw Hold"] },
+    ["TMHRotgrowl"] = { L["Rotgrowl"], "AtlasLootItems", RED.."[RAID]|r "..L["Timbermaw Hold"] },
+    ["TMHLoktanag"] = { L["Loktanag the Vile"], "AtlasLootItems", RED.."[RAID]|r "..L["Timbermaw Hold"] },
+    ["TMHOrmanos"] = { L["Ormanos the Cracked"], "AtlasLootItems", RED.."[RAID]|r "..L["Timbermaw Hold"] },
+    ["TMHPartath"] = { L["Chieftain Partath"], "AtlasLootItems", RED.."[RAID]|r "..L["Timbermaw Hold"] },
+    ["TMHKronn"] = { L["Archdruid Kronn"], "AtlasLootItems", RED.."[RAID]|r "..L["Timbermaw Hold"] },
+    ["TMHSelenaxx"] = { L["Selenaxx Foulheart"], "AtlasLootItems", RED.."[RAID]|r "..L["Timbermaw Hold"] },
+    ["TMHTrioch"] = { L["Trioch the Devourer"], "AtlasLootItems", RED.."[RAID]|r "..L["Timbermaw Hold"] },
+    ["TMHUrsol"] = { L["Ursol"], "AtlasLootItems", RED.."[RAID]|r "..L["Timbermaw Hold"] },
+    ["TMHPerotharn"] = { L["Peroth'arn"], "AtlasLootItems", RED.."[RAID]|r "..L["Timbermaw Hold"] },
+    -- Frostmane Hollow
+    ["FMHTansha"] = { L["Tan'sha the Sleek"], "AtlasLootItems", WHITE.."[13-20]|r "..L["Frostmane Hollow"] },
+    ["FMHKanza"] = { L["Kan'za the Seer"], "AtlasLootItems", WHITE.."[13-20]|r "..L["Frostmane Hollow"] },
+    ["FMHBattlemaster"] = { L["Battlemaster Ubukaz"], "AtlasLootItems", WHITE.."[13-20]|r "..L["Frostmane Hollow"] },
+    ["FMHHailar"] = { L["Hailar the Frigid"], "AtlasLootItems", WHITE.."[13-20]|r "..L["Frostmane Hollow"] },
+    -- Windhorn Canyon
+    ["WHCPathun"] = { L["Pathun Duskhide"], "AtlasLootItems", WHITE.."[25-33]|r "..L["Windhorn Canyon"] },
+    ["WHCAhgktos"] = { L["Ahgk'tos the Pure"], "AtlasLootItems", WHITE.."[25-33]|r "..L["Windhorn Canyon"] },
+    ["WHCAmbassador"] = { L["Ambassador Vortalus"], "AtlasLootItems", WHITE.."[25-33]|r "..L["Windhorn Canyon"] },
+    ["WHCWalgan"] = { L["Walgan Bloodcaller"], "AtlasLootItems", WHITE.."[25-33]|r "..L["Windhorn Canyon"] },
+    ["WHCBonespeaker"] = { L["Bonespeaker Narlgom"], "AtlasLootItems", WHITE.."[25-33]|r "..L["Windhorn Canyon"] },
+    ["WHCProphet"] = { L["Prophet Stormhoof"], "AtlasLootItems", WHITE.."[25-33]|r "..L["Windhorn Canyon"] },
+    ["WHCChieftan"] = { L["Chieftain Shalk Blackwind"], "AtlasLootItems", WHITE.."[25-33]|r "..L["Windhorn Canyon"] },
+    -- Blackfathom Deeps
+    ["BFDGhamoora"] = { L["Ghamoo-ra"], "AtlasLootItems", WHITE.."[23-32]|r "..L["Blackfathom Deeps"] },
+    ["BFDLadySarevess"] = { L["Lady Sarevess"], "AtlasLootItems", WHITE.."[23-32]|r "..L["Blackfathom Deeps"] },
+    ["BFDGelihast"] = { L["Gelihast"], "AtlasLootItems", WHITE.."[23-32]|r "..L["Blackfathom Deeps"] },
+    ["BFDBaronAquanis"] = { L["Baron Aquanis"], "AtlasLootItems", WHITE.."[23-32]|r "..L["Blackfathom Deeps"] },
+    ["BFDVelthelaxx"] = { L["Velthelaxx the Defiler"], "AtlasLootItems", WHITE.."[23-32]|r "..L["Blackfathom Deeps"] },
+    ["BFDTwilightLordKelris"] = { L["Twilight Lord Kelris"], "AtlasLootItems", WHITE.."[23-32]|r "..L["Blackfathom Deeps"] },
+    ["BFDOldSerrakis"] = { L["Old Serra'kis"], "AtlasLootItems", WHITE.."[23-32]|r "..L["Blackfathom Deeps"] },
+    ["BFDAkumai"] = { L["Aku'mai"], "AtlasLootItems", WHITE.."[23-32]|r "..L["Blackfathom Deeps"] },
+    ["BFDTrash"] = { L["Trash Mobs"], "AtlasLootItems", WHITE.."[23-32]|r "..L["Blackfathom Deeps"] },
+    -- Blackrock Mountain
+    ["BRMScarshieldQuartermaster"] = { L["Scarshield Quartermaster"], "AtlasLootItems" },
+    -- Blackrock Depths
+    ["BRDPyron"] = { L["Overmaster Pyron"], "AtlasLootItems", WHITE.."[52-60]|r "..L["Blackrock Depths"] },
+    ["BRDLordRoccor"] = { L["Lord Roccor"], "AtlasLootItems", WHITE.."[52-60]|r "..L["Blackrock Depths"] },
+    ["BRDHighInterrogatorGerstahn"] = { L["High Interrogator Gerstahn"], "AtlasLootItems", WHITE.."[52-60]|r "..L["Blackrock Depths"] },
+    ["BRDAnubshiah"] = { L["Anub'shiah"], "AtlasLootItems", WHITE.."[52-60]|r "..L["Blackrock Depths"] },
+    ["BRDEviscerator"] = { L["Eviscerator"], "AtlasLootItems", WHITE.."[52-60]|r "..L["Blackrock Depths"] },
+    ["BRDGorosh"] = { L["Gorosh the Dervish"], "AtlasLootItems", WHITE.."[52-60]|r "..L["Blackrock Depths"] },
+    ["BRDGrizzle"] = { L["Grizzle"], "AtlasLootItems", WHITE.."[52-60]|r "..L["Blackrock Depths"] },
+    ["BRDHedrum"] = { L["Hedrum the Creeper"], "AtlasLootItems", WHITE.."[52-60]|r "..L["Blackrock Depths"] },
+    ["BRDOkthor"] = { L["Ok'thor the Breaker"], "AtlasLootItems", WHITE.."[52-60]|r "..L["Blackrock Depths"] },
+    ["BRDTheldren"] = { L["Theldren"], "AtlasLootItems", WHITE.."[52-60]|r "..L["Blackrock Depths"] },
+    ["BRDHoundmaster"] = { L["Houndmaster Grebmar"], "AtlasLootItems", WHITE.."[52-60]|r "..L["Blackrock Depths"] },
+    ["BRDForgewright"] = { L["Monument of Franclorn Forgewright"], "AtlasLootItems", WHITE.."[52-60]|r "..L["Blackrock Depths"] },
+    ["BRDPyromancerLoregrain"] = { L["Pyromancer Loregrain"].." ("..L["Rare"]..")", "AtlasLootItems", WHITE.."[52-60]|r "..L["Blackrock Depths"] },
+    ["BRDTheVault"] = { L["The Vault"], "AtlasLootItems", WHITE.."[52-60]|r "..L["Blackrock Depths"] },
+    ["BRDWarderStilgiss"] = { L["Warder Stilgiss"].." ("..L["Rare"]..")", "AtlasLootItems", WHITE.."[52-60]|r "..L["Blackrock Depths"] },
+    ["BRDVerek"] = { L["Verek"].." ("..L["Rare"]..")", "AtlasLootItems", WHITE.."[52-60]|r "..L["Blackrock Depths"] },
+    ["BRDFineousDarkvire"] = { L["Fineous Darkvire"], "AtlasLootItems", WHITE.."[52-60]|r "..L["Blackrock Depths"] },
+    ["BRDLordIncendius"] = { L["Lord Incendius"], "AtlasLootItems", WHITE.."[52-60]|r "..L["Blackrock Depths"] },
+    ["BRDBaelGar"] = { L["Bael'Gar"], "AtlasLootItems", WHITE.."[52-60]|r "..L["Blackrock Depths"] },
+    ["BRDGeneralAngerforge"] = { L["General Angerforge"], "AtlasLootItems", WHITE.."[52-60]|r "..L["Blackrock Depths"] },
+    ["BRDGolemLordArgelmach"] = { L["Golem Lord Argelmach"], "AtlasLootItems", WHITE.."[52-60]|r "..L["Blackrock Depths"] },
+    ["BRDGuzzler"] = { L["The Grim Guzzler"], "AtlasLootItems", WHITE.."[52-60]|r "..L["Blackrock Depths"] },
+    ["BRDFlamelash"] = { L["Ambassador Flamelash"], "AtlasLootItems", WHITE.."[52-60]|r "..L["Blackrock Depths"] },
+    ["BRDPanzor"] = { L["Panzor the Invincible"].." ("..L["Rare"]..")", "AtlasLootItems", WHITE.."[52-60]|r "..L["Blackrock Depths"] },
+    ["BRDTomb"] = { L["Summoner's Tomb"], "AtlasLootItems", WHITE.."[52-60]|r "..L["Blackrock Depths"] },
+    ["BRDLyceum"] = { L["Shadowforge Flame Keeper"], "AtlasLootItems", WHITE.."[52-60]|r "..L["Blackrock Depths"] },
+    ["BRDMagmus"] = { L["Magmus"], "AtlasLootItems", WHITE.."[52-60]|r "..L["Blackrock Depths"] },
+    ["BRDPrincess"] = { L["Princess Moira Bronzebeard"], "AtlasLootItems", WHITE.."[52-60]|r "..L["Blackrock Depths"] },
+    ["BRDEmperorDagranThaurissan"] = { L["Emperor Dagran Thaurissan"], "AtlasLootItems", WHITE.."[52-60]|r "..L["Blackrock Depths"] },
+    ["BRDBSPlans"] = { L["Blacksmithing Plans"], "AtlasLootItems", WHITE.."[52-60]|r "..L["Blackrock Depths"] },
+    ["BRDTrash"] = { L["Trash Mobs"], "AtlasLootItems", WHITE.."[52-60]|r "..L["Blackrock Depths"] },
+    -- Lower Blackrock Spire
+    ["LBRSSpirestoneButcher"] = { L["Spirestone Butcher"].." ("..L["Rare"]..")", "AtlasLootItems", WHITE.."[55-60]|r "..L["Lower Blackrock Spire"] },
+    ["LBRSPike"] = { L["Roughshod Pike"], "AtlasLootItems", WHITE.."[55-60]|r "..L["Lower Blackrock Spire"] },
+    ["LBRSOmokk"] = { L["Highlord Omokk"], "AtlasLootItems", WHITE.."[55-60]|r "..L["Lower Blackrock Spire"] },
+    ["LBRSSpirestoneBattleLord"] = { L["Spirestone Battle Lord"].." ("..L["Rare"]..")", "AtlasLootItems", WHITE.."[55-60]|r "..L["Lower Blackrock Spire"] },
+    ["LBRSSpirestoneLordMagus"] = { L["Spirestone Lord Magus"].." ("..L["Rare"]..")", "AtlasLootItems", WHITE.."[55-60]|r "..L["Lower Blackrock Spire"] },
+    ["LBRSVosh"] = { L["Shadow Hunter Vosh'gajin"], "AtlasLootItems", WHITE.."[55-60]|r "..L["Lower Blackrock Spire"] },
+    ["LBRSVoone"] = { L["War Master Voone"], "AtlasLootItems", WHITE.."[55-60]|r "..L["Lower Blackrock Spire"] },
+    ["LBRSGrayhoof"] = { L["Mor Grayhoof"].." ("..L["Summon"]..")", "AtlasLootItems", WHITE.."[55-60]|r "..L["Lower Blackrock Spire"] },
+    ["LBRSGrimaxe"] = { L["Bannok Grimaxe"].." ("..L["Rare"]..")", "AtlasLootItems", WHITE.."[55-60]|r "..L["Lower Blackrock Spire"] },
+    ["LBRSSmolderweb"] = { L["Mother Smolderweb"], "AtlasLootItems", WHITE.."[55-60]|r "..L["Lower Blackrock Spire"] },
+    ["LBRSCrystalFang"] = { L["Crystal Fang"].." ("..L["Rare"]..")", "AtlasLootItems", WHITE.."[55-60]|r "..L["Lower Blackrock Spire"] },
+    ["LBRSHumanRemains"] = { L["Human Remains"], "AtlasLootItems", WHITE.."[55-60]|r "..L["Lower Blackrock Spire"] },
+    ["LBRSDoomhowl"] = { L["Urok Doomhowl"].." ("..L["Summon"]..")", "AtlasLootItems", WHITE.."[55-60]|r "..L["Lower Blackrock Spire"] },
+    ["LBRSZigris"] = { L["Quartermaster Zigris"], "AtlasLootItems", WHITE.."[55-60]|r "..L["Lower Blackrock Spire"] },
+    ["LBRSHalycon"] = { L["Halycon"], "AtlasLootItems", WHITE.."[55-60]|r "..L["Lower Blackrock Spire"] },
+    ["LBRSSlavener"] = { L["Gizrul the Slavener"], "AtlasLootItems", WHITE.."[55-60]|r "..L["Lower Blackrock Spire"] },
+    ["LBRSBashguud"] = { L["Ghok Bashguud"].." ("..L["Rare"]..")", "AtlasLootItems", WHITE.."[55-60]|r "..L["Lower Blackrock Spire"] },
+    ["LBRSWyrmthalak"] = { L["Overlord Wyrmthalak"], "AtlasLootItems", WHITE.."[55-60]|r "..L["Lower Blackrock Spire"] },
+    ["LBRSFelguard"] = { L["Burning Felguard"].." ("..L["Rare"]..")", "AtlasLootItems", WHITE.."[55-60]|r "..L["Lower Blackrock Spire"] },
+    ["LBRSTrash"] = { L["Trash Mobs"], "AtlasLootItems", WHITE.."[55-60]|r "..L["Lower Blackrock Spire"] },
+    -- Upper Blackrock Spire
+    ["UBRSEmberseer"] = { L["Pyroguard Emberseer"], "AtlasLootItems", WHITE.."[58-60]|r "..L["Upper Blackrock Spire"] },
+    ["UBRSSolakar"] = { L["Solakar Flamewreath"], "AtlasLootItems", WHITE.."[58-60]|r "..L["Upper Blackrock Spire"] },
+    ["UBRSFlame"] = { L["Father Flame"], "AtlasLootItems", WHITE.."[58-60]|r "..L["Upper Blackrock Spire"] },
+    ["UBRSRunewatcher"] = { L["Jed Runewatcher"].." ("..L["Rare"]..")", "AtlasLootItems", WHITE.."[58-60]|r "..L["Upper Blackrock Spire"] },
+    ["UBRSAnvilcrack"] = { L["Goraluk Anvilcrack"].." ("..L["Rare"]..")", "AtlasLootItems", WHITE.."[58-60]|r "..L["Upper Blackrock Spire"] },
+    ["UBRSRend"] = { L["Warchief Rend Blackhand"], "AtlasLootItems", WHITE.."[58-60]|r "..L["Upper Blackrock Spire"] },
+    ["UBRSGyth"] = { L["Gyth"], "AtlasLootItems", WHITE.."[58-60]|r "..L["Upper Blackrock Spire"] },
+    ["UBRSBeast"] = { L["The Beast"], "AtlasLootItems", WHITE.."[58-60]|r "..L["Upper Blackrock Spire"] },
+    ["UBRSValthalak"] = { L["Lord Valthalak"].." ("..L["Summon"]..")", "AtlasLootItems", WHITE.."[58-60]|r "..L["Upper Blackrock Spire"] },
+    ["UBRSDrakkisath"] = { L["General Drakkisath"], "AtlasLootItems", WHITE.."[58-60]|r "..L["Upper Blackrock Spire"] },
+    ["UBRSTrash"] = { L["Trash Mobs"], "AtlasLootItems", WHITE.."[58-60]|r "..L["Upper Blackrock Spire"] },
+    -- Blackwing Lair
+    ["BWLRazorgore"] = { L["Razorgore the Untamed"], "AtlasLootItems", RED.."[RAID]|r "..L["Blackwing Lair"] },
+    ["BWLVaelastrasz"] = { L["Vaelastrasz the Corrupt"], "AtlasLootItems", RED.."[RAID]|r "..L["Blackwing Lair"] },
+    ["BWLLashlayer"] = { L["Broodlord Lashlayer"], "AtlasLootItems", RED.."[RAID]|r "..L["Blackwing Lair"] },
+    ["BWLFiremaw"] = { L["Firemaw"], "AtlasLootItems", RED.."[RAID]|r "..L["Blackwing Lair"] },
+    ["BWLEzzel"] = { L["Ezzel Darkbrewer"], "AtlasLootItems", RED.."[RAID]|r "..L["Blackwing Lair"] },
+    ["BWLEbonroc"] = { L["Ebonroc"], "AtlasLootItems", RED.."[RAID]|r "..L["Blackwing Lair"] },
+    ["BWLFlamegor"] = { L["Flamegor"], "AtlasLootItems", RED.."[RAID]|r "..L["Blackwing Lair"] },
+    ["BWLChromaggus"] = { L["Chromaggus"], "AtlasLootItems", RED.."[RAID]|r "..L["Blackwing Lair"] },
+    ["BWLNefarian"] = { L["Nefarian"], "AtlasLootItems", RED.."[RAID]|r "..L["Blackwing Lair"] },
+    ["BWLTrashMobs"] = { L["Trash Mobs"], "AtlasLootItems", RED.."[RAID]|r "..L["Blackwing Lair"] },
+    -- The Deadmines
+    ["DMJaredVoss"] = { L["Jared Voss"], "AtlasLootItems", WHITE.."[17-24]|r "..L["The Deadmines"] },
+    ["DMMarisaduPaige"] = { L["Marisa du'Paige"].." ("..L["Rare"]..")", "AtlasLootItems", WHITE.."[17-24]|r "..L["The Deadmines"] },
+    ["DMBrainwashedNoble"] = { L["Brainwashed Noble"].." ("..L["Rare"]..")", "AtlasLootItems", WHITE.."[17-24]|r "..L["The Deadmines"] },
+    ["DMForemanThistlenettle"] = { L["Foreman Thistlenettle"], "AtlasLootItems", WHITE.."[17-24]|r "..L["The Deadmines"] },
+    ["DMRhahkZor"] = { L["Rhahk'Zor"], "AtlasLootItems", WHITE.."[17-24]|r "..L["The Deadmines"] },
+    ["DMMinerJohnson"] = { L["Miner Johnson"].." ("..L["Rare"]..")", "AtlasLootItems", WHITE.."[17-24]|r "..L["The Deadmines"] },
+    ["DMSneed"] = { L["Sneed"], "AtlasLootItems", WHITE.."[17-24]|r "..L["The Deadmines"] },
+    ["DMSneedsShredder"] = { L["Sneed's Shredder"], "AtlasLootItems", WHITE.."[17-24]|r "..L["The Deadmines"] },
+    ["DMGilnid"] = { L["Gilnid"], "AtlasLootItems", WHITE.."[17-24]|r "..L["The Deadmines"] },
+    ["DMHarvester"] = { L["Masterpiece Harvester"], "AtlasLootItems", WHITE.."[17-24]|r "..L["The Deadmines"] },
+    ["DMDefiasGunpowder"] = { L["Defias Gunpowder"], "AtlasLootItems", WHITE.."[17-24]|r "..L["The Deadmines"] },
+    ["DMMrSmite"] = { L["Mr. Smite"], "AtlasLootItems", WHITE.."[17-24]|r "..L["The Deadmines"] },
+    ["DMCookie"] = { L["Cookie"], "AtlasLootItems", WHITE.."[17-24]|r "..L["The Deadmines"] },
+    ["DMCaptainGreenskin"] = { L["Captain Greenskin"], "AtlasLootItems", WHITE.."[17-24]|r "..L["The Deadmines"] },
+    ["DMVanCleef"] = { L["Edwin VanCleef"], "AtlasLootItems", WHITE.."[17-24]|r "..L["The Deadmines"] },
+    ["DMTrash"] = { L["Trash Mobs"], "AtlasLootItems", WHITE.."[17-24]|r "..L["The Deadmines"] },
+    -- Dire Maul East
+    ["DMEPusillin"] = { L["Pusillin"], "AtlasLootItems", WHITE.."[55-60]|r "..L["Dire Maul (East)"] },
+    ["DMEZevrimThornhoof"] = { L["Zevrim Thornhoof"], "AtlasLootItems", WHITE.."[55-60]|r "..L["Dire Maul (East)"] },
+    ["DMEHydro"] = { L["Hydrospawn"], "AtlasLootItems", WHITE.."[55-60]|r "..L["Dire Maul (East)"] },
+    ["DMELethtendris"] = { L["Lethtendris"], "AtlasLootItems", WHITE.."[55-60]|r "..L["Dire Maul (East)"] },
+    ["DMEPimgib"] = { L["Pimgib"], "AtlasLootItems", WHITE.."[55-60]|r "..L["Dire Maul (East)"] },
+    ["DMEAlzzin"] = { L["Alzzin the Wildshaper"], "AtlasLootItems", WHITE.."[55-60]|r "..L["Dire Maul (East)"] },
+    ["DMEIsalien"] = { L["Isalien"], "AtlasLootItems", WHITE.."[55-60]|r "..L["Dire Maul (East)"] },
+    ["DMETrash"] = { L["Trash Mobs"], "AtlasLootItems", WHITE.."[55-60]|r "..L["Dire Maul (East)"] },
+    ["DMEShard"] = { L["Felvine Shard"], "AtlasLootItems", WHITE.."[55-60]|r "..L["Dire Maul (East)"] },
+    ["DMTome"] = { L["A Dusty Tome"], "AtlasLootItems", WHITE.."[55-60]|r "..L["Dire Maul (East)"] },
+    ["DMEBooks"] = { L["Dire Maul Books"], "AtlasLootItems", WHITE.."[55-60]|r "..L["Dire Maul (East)"] },
+    -- Dire Maul North
+    ["DMNGuardMoldar"] = { L["Guard Mol'dar"], "AtlasLootItems", WHITE.."[57-60]|r "..L["Dire Maul (North)"] },
+    ["DMNStomperKreeg"] = { L["Stomper Kreeg"], "AtlasLootItems", WHITE.."[57-60]|r "..L["Dire Maul (North)"] },
+    ["DMNGuardFengus"] = { L["Guard Fengus"], "AtlasLootItems", WHITE.."[57-60]|r "..L["Dire Maul (North)"] },
+    ["DMNThimblejack"] = { L["Knot Thimblejack"], "AtlasLootItems", WHITE.."[57-60]|r "..L["Dire Maul (North)"] },
+    ["DMNGuardSlipkik"] = { L["Guard Slip'kik"], "AtlasLootItems", WHITE.."[57-60]|r "..L["Dire Maul (North)"] },
+    ["DMNCaptainKromcrush"] = { L["Captain Kromcrush"], "AtlasLootItems", WHITE.."[57-60]|r "..L["Dire Maul (North)"] },
+    ["DMNChoRush"] = { L["Cho'Rush the Observer"], "AtlasLootItems", WHITE.."[57-60]|r "..L["Dire Maul (North)"] },
+    ["DMNKingGordok"] = { L["King Gordok"], "AtlasLootItems", WHITE.."[57-60]|r "..L["Dire Maul (North)"] },
+    ["DMNTrash"] = { L["Trash Mobs"], "AtlasLootItems", WHITE.."[57-60]|r "..L["Dire Maul (North)"] },
+    ["DMNTRIBUTERUN"] = { "Tribute Chest", "AtlasLootItems", WHITE.."[57-60]|r "..L["Dire Maul (North)"] },
+    ["DMNBooks"] = { L["Dire Maul Books"], "AtlasLootItems", WHITE.."[57-60]|r "..L["Dire Maul (North)"] },
+    -- Dire Maul West
+    ["DMWTendrisWarpwood"] = { L["Tendris Warpwood"], "AtlasLootItems", WHITE.."[57-60]|r "..L["Dire Maul (West)"] },
+    ["DMWIllyannaRavenoak"] = { L["Illyanna Ravenoak"], "AtlasLootItems", WHITE.."[57-60]|r "..L["Dire Maul (West)"] },
+    ["DMWMagisterKalendris"] = { L["Magister Kalendris"], "AtlasLootItems", WHITE.."[57-60]|r "..L["Dire Maul (West)"] },
+    ["DMWTsuzee"] = { L["Tsu'zee"].." ("..L["Rare"]..")", "AtlasLootItems", WHITE.."[57-60]|r "..L["Dire Maul (West)"] },
+    ["DMWRevanchion"] = { L["Revanchion"].." ("..L["Scourge Invasion"]..")", "AtlasLootItems", WHITE.."[57-60]|r "..L["Dire Maul (West)"] },
+    ["DMWImmolthar"] = { L["Immol'thar"], "AtlasLootItems", WHITE.."[57-60]|r "..L["Dire Maul (West)"] },
+    ["DMWHelnurath"] = { L["Lord Hel'nurath"].." ("..L["Rare"]..")", "AtlasLootItems", WHITE.."[57-60]|r "..L["Dire Maul (West)"] },
+    ["DMWPrinceTortheldrin"] = { L["Prince Tortheldrin"], "AtlasLootItems", WHITE.."[57-60]|r "..L["Dire Maul (West)"] },
+    ["DMWShendralarProvisioner"] = { L["Shen'dralar Provisioner"], "AtlasLootItems", WHITE.."[57-60]|r "..L["Dire Maul (West)"] },
+    ["DMWTrash"] = { L["Trash Mobs"], "AtlasLootItems", WHITE.."[57-60]|r "..L["Dire Maul (West)"] },
+    ["DMWBooks"] = { L["Dire Maul Books"], "AtlasLootItems", WHITE.."[57-60]|r "..L["Dire Maul (West)"] },
+    -- Gnomeregan
+    ["GnNamdoBizzfizzle"] = { L["Namdo Bizzfizzle"], "AtlasLootItems", WHITE.."[29-38]|r "..L["Gnomeregan"] },
+    ["GnTechbot"] = { L["Techbot"], "AtlasLootItems", WHITE.."[29-38]|r "..L["Gnomeregan"] },
+    ["GnGrubbis"] = { L["Grubbis"], "AtlasLootItems", WHITE.."[29-38]|r "..L["Gnomeregan"] },
+    ["GnViscousFallout"] = { L["Viscous Fallout"], "AtlasLootItems", WHITE.."[29-38]|r "..L["Gnomeregan"] },
+    ["GnElectrocutioner6000"] = { L["Electrocutioner 6000"], "AtlasLootItems", WHITE.."[29-38]|r "..L["Gnomeregan"] },
+    ["GnCrowdPummeler960"] = { L["Crowd Pummeler 9-60"], "AtlasLootItems", WHITE.."[29-38]|r "..L["Gnomeregan"] },
+    ["GnDIAmbassador"] = { L["Dark Iron Ambassador"].." ("..L["Rare"]..")", "AtlasLootItems", WHITE.."[29-38]|r "..L["Gnomeregan"] },
+    ["GnMekgineerThermaplugg"] = { L["Mekgineer Thermaplugg"], "AtlasLootItems", WHITE.."[29-38]|r "..L["Gnomeregan"] },
+    ["GnTrash"] = { L["Trash Mobs"], "AtlasLootItems", WHITE.."[29-38]|r "..L["Gnomeregan"] },
+    ["GnOutsideTrash"] = { L["Trash Mobs"].." ("..L["Entrance"]..")", "AtlasLootItems", WHITE.."[29-38]|r "..L["Gnomeregan"] },
+    ["GnPunchographA"] = { L["Matrix Punchograph 3005-A"], "AtlasLootItems", WHITE.."[29-38]|r "..L["Gnomeregan"] },
+    ["GnPunchographB"] = { L["Matrix Punchograph 3005-B"], "AtlasLootItems", WHITE.."[29-38]|r "..L["Gnomeregan"] },
+    ["GnPunchographC"] = { L["Matrix Punchograph 3005-C"], "AtlasLootItems", WHITE.."[29-38]|r "..L["Gnomeregan"] },
+    ["GnPunchographD"] = { L["Matrix Punchograph 3005-D"], "AtlasLootItems", WHITE.."[29-38]|r "..L["Gnomeregan"] },
+    -- Maraudon
+    ["MaraNamelesProphet"] = { L["The Nameles Prophet"], "AtlasLootItems", WHITE.."[45-55]|r "..L["Maraudon"] },
+    ["MaraKhanKolk"] = { L["Kolk (The First Khan)"], "AtlasLootItems", WHITE.."[45-55]|r "..L["Maraudon"] },
+    ["MaraKhanGelk"] = { L["Gelk (The Second Khan)"], "AtlasLootItems", WHITE.."[45-55]|r "..L["Maraudon"] },
+    ["MaraKhanMagra"] = { L["Magra (The Third Khan)"], "AtlasLootItems", WHITE.."[45-55]|r "..L["Maraudon"] },
+    ["MaraKhanVeng"] = { L["Veng (The Fifth Khan)"], "AtlasLootItems", WHITE.."[45-55]|r "..L["Maraudon"] },
+    ["MaraNoxxion"] = { L["Noxxion"], "AtlasLootItems", WHITE.."[45-55]|r "..L["Maraudon"] },
+    ["MaraRazorlash"] = { L["Razorlash"], "AtlasLootItems", WHITE.."[45-55]|r "..L["Maraudon"] },
+    ["MaraKhanMaraudos"] = { L["Maraudos (The Forth Khan)"], "AtlasLootItems", WHITE.."[45-55]|r "..L["Maraudon"] },
+    ["MaraLordVyletongue"] = { L["Lord Vyletongue"], "AtlasLootItems", WHITE.."[45-55]|r "..L["Maraudon"] },
+    ["MaraMeshlok"] = { L["Meshlok the Harvester"].." ("..L["Rare"]..")", "AtlasLootItems", WHITE.."[45-55]|r "..L["Maraudon"] },
+    ["MaraCelebras"] = { L["Celebras the Cursed"], "AtlasLootItems", WHITE.."[45-55]|r "..L["Maraudon"] },
+    ["MaraLandslide"] = { L["Landslide"], "AtlasLootItems", WHITE.."[45-55]|r "..L["Maraudon"] },
+    ["MaraTinkererGizlock"] = { L["Tinkerer Gizlock"], "AtlasLootItems", WHITE.."[45-55]|r "..L["Maraudon"] },
+    ["MaraRotgrip"] = { L["Rotgrip"], "AtlasLootItems", WHITE.."[45-55]|r "..L["Maraudon"] },
+    ["MaraPrincessTheradras"] = { L["Princess Theradras"], "AtlasLootItems", WHITE.."[45-55]|r "..L["Maraudon"] },
+    ["MaraTrash"] = { L["Trash Mobs"], "AtlasLootItems", WHITE.."[45-55]|r "..L["Maraudon"] },
+    -- Molten Core
+    ["MCIncindis"] = { L["Incindis"], "AtlasLootItems", RED.."[RAID]|r "..L["Molten Core"] },
+    ["MCLucifron"] = { L["Lucifron"], "AtlasLootItems", RED.."[RAID]|r "..L["Molten Core"] },
+    ["MCMagmadar"] = { L["Magmadar"], "AtlasLootItems", RED.."[RAID]|r "..L["Molten Core"] },
+    ["MCGehennas"] = { L["Gehennas"], "AtlasLootItems", RED.."[RAID]|r "..L["Molten Core"] },
+    ["MCGarr"] = { L["Garr"], "AtlasLootItems", RED.."[RAID]|r "..L["Molten Core"] },
+    ["MCShazzrah"] = { L["Shazzrah"], "AtlasLootItems", RED.."[RAID]|r "..L["Molten Core"] },
+    ["MCGeddon"] = { L["Baron Geddon"], "AtlasLootItems", RED.."[RAID]|r "..L["Molten Core"] },
+    ["MCGolemagg"] = { L["Golemagg the Incinerator"], "AtlasLootItems", RED.."[RAID]|r "..L["Molten Core"] },
+    ["MCTwins"] = { L["Basalthar & Smoldaris"], "AtlasLootItems", RED.."[RAID]|r "..L["Molten Core"] },
+    ["MCThaurissan"] = { L["Sorcerer-Thane Thaurissan"], "AtlasLootItems", RED.."[RAID]|r "..L["Molten Core"] },
+    ["MCSulfuron"] = { L["Sulfuron Harbinger"], "AtlasLootItems", RED.."[RAID]|r "..L["Molten Core"] },
+    ["MCMajordomo"] = { L["Majordomo Executus"], "AtlasLootItems", RED.."[RAID]|r "..L["Molten Core"] },
+    ["MCRagnaros"] = { L["Ragnaros"], "AtlasLootItems", RED.."[RAID]|r "..L["Molten Core"] },
+    ["MCRANDOMBOSSDROPS"] = { L["Random Boss Loot"], "AtlasLootItems", RED.."[RAID]|r "..L["Molten Core"] },
+    ["MCTrashMobs"] = { L["Trash Mobs"], "AtlasLootItems", RED.."[RAID]|r "..L["Molten Core"] },
+    -- Naxxramas
+    ["NAXPatchwerk"] = { L["Patchwerk"], "AtlasLootItems", RED.."[RAID]|r "..L["Naxxramas"] },
+    ["NAXGrobbulus"] = { L["Grobbulus"], "AtlasLootItems", RED.."[RAID]|r "..L["Naxxramas"] },
+    ["NAXGluth"] = { L["Gluth"], "AtlasLootItems", RED.."[RAID]|r "..L["Naxxramas"] },
+    ["NAXThaddius"] = { L["Thaddius"], "AtlasLootItems", RED.."[RAID]|r "..L["Naxxramas"] },
+    ["NAXAnubRekhan"] = { L["Anub'Rekhan"], "AtlasLootItems", RED.."[RAID]|r "..L["Naxxramas"] },
+    ["NAXGrandWidowFaerlina"] = { L["Grand Widow Faerlina"], "AtlasLootItems", RED.."[RAID]|r "..L["Naxxramas"] },
+    ["NAXMaexxna"] = { L["Maexxna"], "AtlasLootItems", RED.."[RAID]|r "..L["Naxxramas"] },
+    ["NAXInstructorRazuvious"] = { L["Instructor Razuvious"], "AtlasLootItems", RED.."[RAID]|r "..L["Naxxramas"] },
+    ["NAXGothiktheHarvester"] = { L["Gothik the Harvester"], "AtlasLootItems", RED.."[RAID]|r "..L["Naxxramas"] },
+    ["NAXTheFourHorsemen"] = { L["The Four Horsemen"], "AtlasLootItems", RED.."[RAID]|r "..L["Naxxramas"] },
+    ["NAXNoththePlaguebringer"] = { L["Noth the Plaguebringer"], "AtlasLootItems", RED.."[RAID]|r "..L["Naxxramas"] },
+    ["NAXHeigantheUnclean"] = { L["Heigan the Unclean"], "AtlasLootItems", RED.."[RAID]|r "..L["Naxxramas"] },
+    ["NAXLoatheb"] = { L["Loatheb"], "AtlasLootItems", RED.."[RAID]|r "..L["Naxxramas"] },
+    ["NAXSapphiron"] = { L["Sapphiron"], "AtlasLootItems", RED.."[RAID]|r "..L["Naxxramas"] },
+    ["NAXKelThuzard"] = { L["Kel'Thuzad"], "AtlasLootItems", RED.."[RAID]|r "..L["Naxxramas"] },
+    ["NAXTrash"] = { L["Trash Mobs"], "AtlasLootItems", RED.."[RAID]|r "..L["Naxxramas"] },
+    -- Onyxia's Lair
+    ["Axelus"] = { L["Broodcommander Axelus"], "AtlasLootItems", RED.."[RAID]|r "..L["Onyxia's Lair"] },
+    ["Onyxia"] = { L["Onyxia"], "AtlasLootItems", RED.."[RAID]|r "..L["Onyxia's Lair"] },
+    -- Ragefire Chasm
+    ["RFCBazzalan"] = { L["Bazzalan"], "AtlasLootItems", WHITE.."[13-18]|r "..L["Ragefire Chasm"] },
+    ["RFCOggleflint"] = { L["Oggleflint"], "AtlasLootItems", WHITE.."[13-18]|r "..L["Ragefire Chasm"] },
+    ["RFCTaragaman"] = { L["Taragaman the Hungerer"], "AtlasLootItems", WHITE.."[13-18]|r "..L["Ragefire Chasm"] },
+    ["RFCJergosh"] = { L["Jergosh the Invoker"], "AtlasLootItems", WHITE.."[13-18]|r "..L["Ragefire Chasm"] },
+    -- Razorfen Downs
+    ["RFDTutenkash"] = { L["Tuten'kash"], "AtlasLootItems", WHITE.."[36-46]|r "..L["Razorfen Downs"] },
+    ["RFDHenryStern"] = { L["Henry Stern"], "AtlasLootItems", WHITE.."[36-46]|r "..L["Razorfen Downs"] },
+    ["RFDLadyF"] = { L["Lady Falther'ess"].." ("..L["Scourge Invasion"]..")", "AtlasLootItems", WHITE.."[36-46]|r "..L["Razorfen Downs"] },
+    ["RFDMordreshFireEye"] = { L["Mordresh Fire Eye"], "AtlasLootItems", WHITE.."[36-46]|r "..L["Razorfen Downs"] },
+    ["RFDGlutton"] = { L["Glutton"], "AtlasLootItems", WHITE.."[36-46]|r "..L["Razorfen Downs"] },
+    ["RFDDeathProphet"] = { L["Death Prophet Rakameg"], "AtlasLootItems", WHITE.."[36-46]|r "..L["Razorfen Downs"] },
+    ["RFDRagglesnout"] = { L["Ragglesnout"].." ("..L["Rare"]..")", "AtlasLootItems", WHITE.."[36-46]|r "..L["Razorfen Downs"] },
+    ["RFDAmnennar"] = { L["Amnennar the Coldbringer"], "AtlasLootItems", WHITE.."[36-46]|r "..L["Razorfen Downs"] },
+    ["RFDPlaguemaw"] = { L["Plaguemaw the Rotting"], "AtlasLootItems", WHITE.."[36-46]|r "..L["Razorfen Downs"] },
+    ["RFDTrash"] = { L["Trash Mobs"], "AtlasLootItems", WHITE.."[36-46]|r "..L["Razorfen Downs"] },
+    -- Razorfen Kraul
+    ["RFKAggem"] = { L["Aggem Thorncurse"], "AtlasLootItems", WHITE.."[29-38]|r "..L["Razorfen Kraul"] },
+    ["RFKDeathSpeakerJargba"] = { L["Death Speaker Jargba"], "AtlasLootItems", WHITE.."[29-38]|r "..L["Razorfen Kraul"] },
+    ["RFKRazorfenSpearhide"] = { L["Razorfen Spearhide"].." ("..L["Rare"]..")", "AtlasLootItems", WHITE.."[29-38]|r "..L["Razorfen Kraul"] },
+    ["RFKOverlordRamtusk"] = { L["Overlord Ramtusk"], "AtlasLootItems", WHITE.."[29-38]|r "..L["Razorfen Kraul"] },
+    ["RFKAgathelos"] = { L["Agathelos the Raging"], "AtlasLootItems", WHITE.."[29-38]|r "..L["Razorfen Kraul"] },
+    ["RFKBlindHunter"] = { L["Blind Hunter"].." ("..L["Rare"]..")", "AtlasLootItems", WHITE.."[29-38]|r "..L["Razorfen Kraul"] },
+    ["RFKCharlgaRazorflank"] = { L["Charlga Razorflank"], "AtlasLootItems", WHITE.."[29-38]|r "..L["Razorfen Kraul"] },
+    ["RFKEarthcallerHalmgar"] = { L["Earthcaller Halmgar"].." ("..L["Rare"]..")", "AtlasLootItems", WHITE.."[29-38]|r "..L["Razorfen Kraul"] },
+    ["RFKRotthorn"] = { L["Rotthorn"], "AtlasLootItems", WHITE.."[29-38]|r "..L["Razorfen Kraul"] },
+    ["RFKTrash"] = { L["Trash Mobs"], "AtlasLootItems", WHITE.."[29-38]|r "..L["Razorfen Kraul"] },
+    -- The Ruins of Ahn'Qiraj
+    ["AQ20Kurinnaxx"] = { L["Kurinnaxx"], "AtlasLootItems", RED.."[RAID]|r "..L["Ruins of Ahn'Qiraj"] },
+    ["AQ20Andorov"] = { L["Lieutenant General Andorov"], "AtlasLootItems", RED.."[RAID]|r "..L["Ruins of Ahn'Qiraj"] },
+    ["AQ20CAPTAIN"] = { L["Rajaxx's Captains"], "AtlasLootItems", RED.."[RAID]|r "..L["Ruins of Ahn'Qiraj"] },
+    ["AQ20Rajaxx"] = { L["General Rajaxx"], "AtlasLootItems", RED.."[RAID]|r "..L["Ruins of Ahn'Qiraj"] },
+    ["AQ20Moam"] = { L["Moam"], "AtlasLootItems", RED.."[RAID]|r "..L["Ruins of Ahn'Qiraj"] },
+    ["AQ20Buru"] = { L["Buru the Gorger"], "AtlasLootItems", RED.."[RAID]|r "..L["Ruins of Ahn'Qiraj"] },
+    ["AQ20Ayamiss"] = { L["Ayamiss the Hunter"], "AtlasLootItems", RED.."[RAID]|r "..L["Ruins of Ahn'Qiraj"] },
+    ["AQ20Ossirian"] = { L["Ossirian the Unscarred"], "AtlasLootItems", RED.."[RAID]|r "..L["Ruins of Ahn'Qiraj"] },
+    ["AQ20Trash"] = { L["Trash Mobs"], "AtlasLootItems", RED.."[RAID]|r "..L["Ruins of Ahn'Qiraj"] },
+    ["AQ20ClassBooks"] = { L["Class Books"], "AtlasLootItems", RED.."[RAID]|r "..L["Ruins of Ahn'Qiraj"] },
+    ["AQ20Enchants"] = { L["Enchants"], "AtlasLootItems", RED.."[RAID]|r "..L["Ruins of Ahn'Qiraj"] },
+    -- Scarlet Monestery - Armory
+    ["SMHerod"] = { L["Herod"], "AtlasLootItems", WHITE.."[32-41]|r "..L["Scarlet Monastery (Armory)"] },
+    ["SMQuartermaster"] = { L["Armory Quartermaster Daghelm"], "AtlasLootItems", WHITE.."[32-41]|r "..L["Scarlet Monastery (Armory)"] },
+    ["SMATrash"] = { L["Trash Mobs"], "AtlasLootItems", WHITE.."[32-41]|r "..L["Scarlet Monastery (Armory)"] },
+    -- Scarlet Monestery - Cathedral
+    ["SMFairbanks"] = { L["High Inquisitor Fairbanks"], "AtlasLootItems", WHITE.."[35-45]|r "..L["Scarlet Monastery (Cathedral)"] },
+    ["SMMograine"] = { L["Scarlet Commander Mograine"], "AtlasLootItems", WHITE.."[35-45]|r "..L["Scarlet Monastery (Cathedral)"] },
+    ["SMWhitemane"] = { L["High Inquisitor Whitemane"], "AtlasLootItems", WHITE.."[35-45]|r "..L["Scarlet Monastery (Cathedral)"] },
+    ["SMCTrash"] = { L["Trash Mobs"], "AtlasLootItems", WHITE.."[35-45]|r "..L["Scarlet Monastery (Cathedral)"] },
+    -- Scarlet Monestery - Graveyard
+    ["SMVishas"] = { L["Interrogator Vishas"], "AtlasLootItems", WHITE.."[27-36]|r "..L["Scarlet Monastery (Graveyard)"] },
+    ["SMDukeDreadmoore"] = { L["Duke Dreadmoore"], "AtlasLootItems", WHITE.."[27-36]|r "..L["Scarlet Monastery (Graveyard)"] },
+    ["SMScorn"] = { L["Scorn"].." ("..L["Scourge Invasion"]..")", "AtlasLootItems", WHITE.."[27-36]|r "..L["Scarlet Monastery (Graveyard)"] },
+    ["SMIronspine"] = { L["Ironspine"].." ("..L["Rare"]..")", "AtlasLootItems", WHITE.."[27-36]|r "..L["Scarlet Monastery (Graveyard)"] },
+    ["SMAzshir"] = { L["Azshir the Sleepless"].." ("..L["Rare"]..")", "AtlasLootItems", WHITE.."[27-36]|r "..L["Scarlet Monastery (Graveyard)"] },
+    ["SMFallenChampion"] = { L["Fallen Champion"].." ("..L["Rare"]..")", "AtlasLootItems", WHITE.."[27-36]|r "..L["Scarlet Monastery (Graveyard)"] },
+    ["SMBloodmageThalnos"] = { L["Bloodmage Thalnos"], "AtlasLootItems", WHITE.."[27-36]|r "..L["Scarlet Monastery (Graveyard)"] },
+    ["SMGTrash"] = { L["Trash Mobs"], "AtlasLootItems", WHITE.."[27-36]|r "..L["Scarlet Monastery (Graveyard)"] },
+    -- Scarlet Monestery - Library
+    ["SMHoundmasterLoksey"] = { L["Houndmaster Loksey"], "AtlasLootItems", WHITE.."[28-39]|r "..L["Scarlet Monastery (Library)"] },
+    ["SMBrotherWystan"] = { L["Brother Wystan"], "AtlasLootItems", WHITE.."[28-39]|r "..L["Scarlet Monastery (Library)"] },
+    ["SMDoan"] = { L["Arcanist Doan"], "AtlasLootItems", WHITE.."[28-39]|r "..L["Scarlet Monastery (Library)"] },
+    ["SMDoansBox"] = { L["Doan's Strongbox"], "AtlasLootItems", WHITE.."[28-39]|r "..L["Scarlet Monastery (Library)"] },
+    ["SMLTrash"] = { L["Trash Mobs"], "AtlasLootItems", WHITE.."[28-39]|r "..L["Scarlet Monastery (Library)"] },
+    -- Scholomance
+    ["SCHOLOBlood"] = { L["Blood Steward of Kirtonos"], "AtlasLootItems", WHITE.."[58-60]|r "..L["Scholomance"] },
+    ["SCHOLOKirtonostheHerald"] = { L["Kirtonos the Herald"], "AtlasLootItems", WHITE.."[58-60]|r "..L["Scholomance"] },
+    ["SCHOLOJandiceBarov"] = { L["Jandice Barov"], "AtlasLootItems", WHITE.."[58-60]|r "..L["Scholomance"] },
+    ["SCHOLOLordBlackwood"] = { L["Lord Blackwood"].." ("..L["Scourge Invasion"]..")", "AtlasLootItems", WHITE.."[58-60]|r "..L["Scholomance"] },
+    ["SCHOLORattlegore"] = { L["Rattlegore"], "AtlasLootItems", WHITE.."[58-60]|r "..L["Scholomance"] },
+    ["SCHOLODeathKnight"] = { L["Death Knight Darkreaver"], "AtlasLootItems", WHITE.."[58-60]|r "..L["Scholomance"] },
+    ["SCHOLOMarduk"] = { L["Marduk Blackpool"], "AtlasLootItems", WHITE.."[58-60]|r "..L["Scholomance"] },
+    ["SCHOLOVectus"] = { L["Vectus"], "AtlasLootItems", WHITE.."[58-60]|r "..L["Scholomance"] },
+    ["SCHOLORasFrostwhisper"] = { L["Ras Frostwhisper"], "AtlasLootItems", WHITE.."[58-60]|r "..L["Scholomance"] },
+    ["SCHOLOKormok"] = { L["Kormok"], "AtlasLootItems", WHITE.."[58-60]|r "..L["Scholomance"] },
+    ["SCHOLOInstructorMalicia"] = { L["Instructor Malicia"], "AtlasLootItems", WHITE.."[58-60]|r "..L["Scholomance"] },
+    ["SCHOLODoctorTheolenKrastinov"] = { L["Doctor Theolen Krastinov"], "AtlasLootItems", WHITE.."[58-60]|r "..L["Scholomance"] },
+    ["SCHOLOLorekeeperPolkelt"] = { L["Lorekeeper Polkelt"], "AtlasLootItems", WHITE.."[58-60]|r "..L["Scholomance"] },
+    ["SCHOLOTheRavenian"] = { L["The Ravenian"], "AtlasLootItems", WHITE.."[58-60]|r "..L["Scholomance"] },
+    ["SCHOLOLordAlexeiBarov"] = { L["Lord Alexei Barov"], "AtlasLootItems", WHITE.."[58-60]|r "..L["Scholomance"] },
+    ["SCHOLOLadyIlluciaBarov"] = { L["Lady Illucia Barov"], "AtlasLootItems", WHITE.."[58-60]|r "..L["Scholomance"] },
+    ["SCHOLODarkmasterGandling"] = { L["Darkmaster Gandling"], "AtlasLootItems", WHITE.."[58-60]|r "..L["Scholomance"] },
+    ["SCHOLOTrash"] = { L["Trash Mobs"], "AtlasLootItems", WHITE.."[58-60]|r "..L["Scholomance"] },
+    -- Shadowfang Keep
+    ["SFKRethilgore"] = { L["Rethilgore"], "AtlasLootItems", WHITE.."[22-30]|r "..L["Shadowfang Keep"] },
+    ["SFKFelSteed"] = { L["Fel Steed"], "AtlasLootItems", WHITE.."[22-30]|r "..L["Shadowfang Keep"] },
+    ["SFKJordansHammer"] = { L["Jordan's Hammer"], "AtlasLootItems", WHITE.."[22-30]|r "..L["Shadowfang Keep"] },
+    ["SFKRazorclawtheButcher"] = { L["Razorclaw the Butcher"], "AtlasLootItems", WHITE.."[22-30]|r "..L["Shadowfang Keep"] },
+    ["SFKSilverlaine"] = { L["Baron Silverlaine"], "AtlasLootItems", WHITE.."[22-30]|r "..L["Shadowfang Keep"] },
+    ["SFKSpringvale"] = { L["Commander Springvale"], "AtlasLootItems", WHITE.."[22-30]|r "..L["Shadowfang Keep"] },
+    ["SFKSever"] = { L["Sever"].." ("..L["Scourge Invasion"]..")", "AtlasLootItems", WHITE.."[22-30]|r "..L["Shadowfang Keep"] },
+    ["SFKOdotheBlindwatcher"] = { L["Odo the Blindwatcher"], "AtlasLootItems", WHITE.."[22-30]|r "..L["Shadowfang Keep"] },
+    ["SFKFenrustheDevourer"] = { L["Fenrus the Devourer"], "AtlasLootItems", WHITE.."[22-30]|r "..L["Shadowfang Keep"] },
+    ["SFKBookofUr"] = { L["The Book of Ur"], "AtlasLootItems", WHITE.."[22-30]|r "..L["Shadowfang Keep"] },
+    ["SFKArugalsVoidwalker"] = { L["Arugal's Voidwalker"], "AtlasLootItems", WHITE.."[22-30]|r "..L["Shadowfang Keep"] },
+    ["SFKWolfMasterNandos"] = { L["Wolf Master Nandos"], "AtlasLootItems", WHITE.."[22-30]|r "..L["Shadowfang Keep"] },
+    ["SFKArchmageArugal"] = { L["Archmage Arugal"], "AtlasLootItems", WHITE.."[22-30]|r "..L["Shadowfang Keep"] },
+    ["SFKDeathswornCaptain"] = { L["Deathsworn Captain"].." ("..L["Rare"]..")", "AtlasLootItems", WHITE.."[22-30]|r "..L["Shadowfang Keep"] },
+    ["SFKPrelate"] = { L["Prelate Ironmane"], "AtlasLootItems", WHITE.."[22-30]|r "..L["Shadowfang Keep"] },
+    ["SFKTrash"] = { L["Trash Mobs"], "AtlasLootItems", WHITE.."[22-30]|r "..L["Shadowfang Keep"] },
+    -- The Stockade
+    ["SWStTargorr"] = { L["Targorr the Dread"], "AtlasLootItems", WHITE.."[22-30]|r "..L["The Stockade"] },
+    ["SWStKamDeepfury"] = { L["Kam Deepfury"], "AtlasLootItems", WHITE.."[22-30]|r "..L["The Stockade"] },
+    ["SWStHamhock"] = { L["Hamhock"], "AtlasLootItems", WHITE.."[22-30]|r "..L["The Stockade"] },
+    ["SWStDextren"] = { L["Dextren Ward"], "AtlasLootItems", WHITE.."[22-30]|r "..L["The Stockade"] },
+    ["SWStBazil"] = { L["Bazil Thredd"], "AtlasLootItems", WHITE.."[22-30]|r "..L["The Stockade"] },
+    ["SWStBruegalIronknuckle"] = { L["Bruegal Ironknuckle"].." ("..L["Rare"]..")", "AtlasLootItems", WHITE.."[22-30]|r "..L["The Stockade"] },
+    ["SWStTrash"] = { L["Trash Mobs"], "AtlasLootItems", WHITE.."[22-30]|r "..L["The Stockade"] },
+    -- Stratholme
+    ["STRATSkull"] = { L["Skul"].." ("..L["Rare"]..")", "AtlasLootItems", WHITE.."[58-60]|r "..L["Stratholme"] },
+    ["STRATStratholmeCourier"] = { L["Stratholme Courier"], "AtlasLootItems", WHITE.."[58-60]|r "..L["Stratholme"] },
+    ["STRATPostmaster"] = { L["Postmaster Malown"], "AtlasLootItems", WHITE.."[58-60]|r "..L["Stratholme"] },
+    ["STRATFrasSiabi"] = { L["Fras Siabi"], "AtlasLootItems", WHITE.."[58-60]|r "..L["Stratholme"] },
+    ["STRATAtiesh"] = { "Atiesh", "AtlasLootItems", WHITE.."[58-60]|r "..L["Stratholme"] },
+    ["STRATBalzaphon"] = { L["Balzaphon"].." ("..L["Scourge Invasion"]..")", "AtlasLootItems", WHITE.."[58-60]|r "..L["Stratholme"] },
+    ["STRATHearthsingerForresten"] = { L["Hearthsinger Forresten"].." ("..L["Rare"]..")", "AtlasLootItems", WHITE.."[58-60]|r "..L["Stratholme"] },
+    ["STRATTheUnforgiven"] = { L["The Unforgiven"], "AtlasLootItems", WHITE.."[58-60]|r "..L["Stratholme"] },
+    ["STRATTimmytheCruel"] = { L["Timmy the Cruel"], "AtlasLootItems", WHITE.."[58-60]|r "..L["Stratholme"] },
+    ["STRATMalor"] = { L["Malor the Zealous"], "AtlasLootItems", WHITE.."[58-60]|r "..L["Stratholme"] },
+    ["STRATMalorsStrongbox"] = { L["Malor's Strongbox"], "AtlasLootItems", WHITE.."[58-60]|r "..L["Stratholme"] },
+    ["STRATCrimsonHammersmith"] = { L["Crimson Hammersmith"].." ("..L["Summon"]..")", "AtlasLootItems", WHITE.."[58-60]|r "..L["Stratholme"] },
+    ["STRATBSPlansSerenity"] = { L["Plans: Serenity"], "AtlasLootItems", WHITE.."[58-60]|r "..L["Stratholme"] },
+    ["STRATCannonMasterWilley"] = { L["Cannon Master Willey"], "AtlasLootItems", WHITE.."[58-60]|r "..L["Stratholme"] },
+    ["STRATArchivistGalford"] = { L["Archivist Galford"], "AtlasLootItems", WHITE.."[58-60]|r "..L["Stratholme"] },
+    ["STRATBalnazzar"] = { L["Balnazzar"], "AtlasLootItems", WHITE.."[58-60]|r "..L["Stratholme"] },
+    ["STRATSothosJarien"] = { L["Sothos"].." & "..L["Jarien"], "AtlasLootItems", WHITE.."[58-60]|r "..L["Stratholme"] },
+    ["STRATStonespine"] = { L["Stonespine"].." ("..L["Rare"]..")", "AtlasLootItems", WHITE.."[58-60]|r "..L["Stratholme"] },
+    ["STRATNerubenkan"] = { L["Nerub'enkan"], "AtlasLootItems", WHITE.."[58-60]|r "..L["Stratholme"] },
+    ["STRATBaronessAnastari"] = { L["Baroness Anastari"], "AtlasLootItems", WHITE.."[58-60]|r "..L["Stratholme"] },
+    ["STRATBlackGuardSwordsmith"] = { L["Black Guard Swordsmith"].." ("..L["Summon"]..")", "AtlasLootItems", WHITE.."[58-60]|r "..L["Stratholme"] },
+    ["STRATBSPlansCorruption"] = { L["Plans: Corruption"], "AtlasLootItems", WHITE.."[58-60]|r "..L["Stratholme"] },
+    ["STRATMalekithePallid"] = { L["Maleki the Pallid"], "AtlasLootItems", WHITE.."[58-60]|r "..L["Stratholme"] },
+    ["STRATMagistrateBarthilas"] = { L["Magistrate Barthilas"], "AtlasLootItems", WHITE.."[58-60]|r "..L["Stratholme"] },
+    ["STRATRamsteintheGorger"] = { L["Ramstein the Gorger"], "AtlasLootItems", WHITE.."[58-60]|r "..L["Stratholme"] },
+    ["STRATBaronRivendare"] = { L["Baron Rivendare"], "AtlasLootItems", WHITE.."[58-60]|r "..L["Stratholme"] },
+    ["STRATTrash"] = { L["Trash Mobs"], "AtlasLootItems", WHITE.."[58-60]|r "..L["Stratholme"] },
+    -- Sunken Temple
+    ["STSpawnOfHakkar"] = { L["Spawn of Hakkar"], "AtlasLootItems", WHITE.."[50-60]|r "..L["The Sunken Temple"] },
+    ["STBalconyMinibosses"] = { L["Balcony Minibosses"], "AtlasLootItems", WHITE.."[50-60]|r "..L["The Sunken Temple"] },
+    ["STAtalalarion"] = { L["Atal'alarion"], "AtlasLootItems", WHITE.."[50-60]|r "..L["The Sunken Temple"] },
+    ["STDreamscythe"] = { L["Dreamscythe"], "AtlasLootItems", WHITE.."[50-60]|r "..L["The Sunken Temple"] },
+    ["STWeaver"] = { L["Weaver"], "AtlasLootItems", WHITE.."[50-60]|r "..L["The Sunken Temple"] },
+    ["STAvatarofHakkar"] = { L["Avatar of Hakkar"], "AtlasLootItems", WHITE.."[50-60]|r "..L["The Sunken Temple"] },
+    ["STJammalan"] = { L["Jammal'an the Prophet"], "AtlasLootItems", WHITE.."[50-60]|r "..L["The Sunken Temple"] },
+    ["STOgom"] = { L["Ogom the Wretched"], "AtlasLootItems", WHITE.."[50-60]|r "..L["The Sunken Temple"] },
+    ["STMorphaz"] = { L["Morphaz"], "AtlasLootItems", WHITE.."[50-60]|r "..L["The Sunken Temple"] },
+    ["STHazzas"] = { L["Hazzas"], "AtlasLootItems", WHITE.."[50-60]|r "..L["The Sunken Temple"] },
+    ["STEranikus"] = { L["Shade of Eranikus"], "AtlasLootItems", WHITE.."[50-60]|r "..L["The Sunken Temple"] },
+    ["STTrash"] = { L["Trash Mobs"], "AtlasLootItems", WHITE.."[50-60]|r "..L["The Sunken Temple"] },
+    -- Hateforge Quarry
+    ["HQHighForemanBargulBlackhammer"] = { L["High Foreman Bargul Blackhammer"], "AtlasLootItems", WHITE.."[50-60]|r "..L["Hateforge Quarry"] },
+    ["HQEngineerFiggles"] = { L["Engineer Figgles"], "AtlasLootItems", WHITE.."[50-60]|r "..L["Hateforge Quarry"] },
+    ["HQCorrosis"] = { L["Corrosis"], "AtlasLootItems", WHITE.."[50-60]|r "..L["Hateforge Quarry"] },
+    ["HQHatereaverAnnihilator"] = { L["Hatereaver Annihilator"], "AtlasLootItems", WHITE.."[50-60]|r "..L["Hateforge Quarry"] },
+    ["HQHargeshDoomcaller"] = { L["Har'gesh Doomcaller"], "AtlasLootItems", WHITE.."[50-60]|r "..L["Hateforge Quarry"] },
+    ["HQTrash"] = { L["Trash Mobs"], "AtlasLootItems", WHITE.."[50-60]|r "..L["Hateforge Quarry"] },
+    -- The Cresant Grove
+    ["TCGGrovetenderEngryss"] = { L["Grovetender Engryss"], "AtlasLootItems", WHITE.."[32-38]|r "..L["The Crescent Grove"] },
+    ["TCGKeeperRanathos"] = { L["Keeper Ranathos"], "AtlasLootItems", WHITE.."[32-38]|r "..L["The Crescent Grove"] },
+    ["TCGHighPriestessAlathea"] = { L["High Priestess A'lathea"], "AtlasLootItems", WHITE.."[32-38]|r "..L["The Crescent Grove"] },
+    ["TCGFenektistheDeceiver"] = { L["Fenektis the Deceiver"], "AtlasLootItems", WHITE.."[32-38]|r "..L["The Crescent Grove"] },
+    ["TCGMasterRaxxieth"] = { L["Master Raxxieth"], "AtlasLootItems", WHITE.."[32-38]|r "..L["The Crescent Grove"] },
+    ["TCGTrash"] = { L["Trash Mobs"], "AtlasLootItems", WHITE.."[32-38]|r "..L["The Crescent Grove"] },
+    -- Karazhan Crypt
+    ["KCMarrowspike"] = { L["Marrowspike"], "AtlasLootItems", WHITE.."[60]|r "..L["Karazhan Crypt"] },
+    ["KCHivaxxis"] = { L["Hivaxxis"], "AtlasLootItems", WHITE.."[60]|r "..L["Karazhan Crypt"] },
+    ["KCCorpsemuncher"] = { L["Corpsemuncher"], "AtlasLootItems", WHITE.."[60]|r "..L["Karazhan Crypt"] },
+    ["KCGuardCaptainGort"] = { L["Guard Captain Gort"], "AtlasLootItems", WHITE.."[60]|r "..L["Karazhan Crypt"] },
+    ["KCArchlichEnkhraz"] = { L["Archlich Enkhraz"], "AtlasLootItems", WHITE.."[60]|r "..L["Karazhan Crypt"] },
+    ["KCCommanderAndreon"] = { L["Commander Andreon"], "AtlasLootItems", WHITE.."[60]|r "..L["Karazhan Crypt"] },
+    ["KCAlarus"] = { L["Alarus"], "AtlasLootItems", WHITE.."[60]|r "..L["Karazhan Crypt"] },
+    ["KCTreasure"] = { L["Half-Buried Treasure Chest"], "AtlasLootItems", WHITE.."[60]|r "..L["Karazhan Crypt"] },
+    ["KCTrash"] = { L["Trash Mobs"], "AtlasLootItems", WHITE.."[60]|r "..L["Karazhan Crypt"] },
+    -- Caverns of Time: Black Morass
+    ["COTBMChronar"] = { L["Chronar"], "AtlasLootItems", WHITE.."[60]|r "..L["Caverns of Time: Black Morass"] },
+    ["COTBMEpidamu"] = { L["Epidamu"], "AtlasLootItems", WHITE.."[60]|r "..L["Caverns of Time: Black Morass"] },
+    ["COTBMDriftingAvatar"] = { L["Drifting Avatar of Sand"], "AtlasLootItems", WHITE.."[60]|r "..L["Caverns of Time: Black Morass"] },
+    ["COTBMTimeLordEpochronos"] = { L["Time-Lord Epochronos"], "AtlasLootItems", WHITE.."[60]|r "..L["Caverns of Time: Black Morass"] },
+    ["COTBMMossheart"] = { L["Mossheart"], "AtlasLootItems", WHITE.."[60]|r "..L["Caverns of Time: Black Morass"] },
+    ["COTBMRotmaw"] = { L["Rotmaw"], "AtlasLootItems", WHITE.."[60]|r "..L["Caverns of Time: Black Morass"] },
+    ["COTBMAntnormi"] = { L["Antnormi"], "AtlasLootItems", WHITE.."[60]|r "..L["Caverns of Time: Black Morass"] },
+    ["COTTrash"] = { L["Trash Mobs"], "AtlasLootItems", WHITE.."[60]|r "..L["Caverns of Time: Black Morass"] },
+    ["COTBMInfiniteChromie"] = { L["Infinite Chromie"], "AtlasLootItems", WHITE.."[60]|r "..L["Caverns of Time: Black Morass"] },
+    -- Stormwind Vault
+    ["SWVAszoshGrimflame"] = { L["Aszosh Grimflame"], "AtlasLootItems", WHITE.."[60]|r "..L["Stormwind Vault"] },
+    ["SWVThamGrarr"] = { L["Tham'Grarr"], "AtlasLootItems", WHITE.."[60]|r "..L["Stormwind Vault"] },
+    ["SWVBlackBride"] = { L["Black Bride"], "AtlasLootItems", WHITE.."[60]|r "..L["Stormwind Vault"] },
+    ["SWVDamian"] = { L["Damian"], "AtlasLootItems", WHITE.."[60]|r "..L["Stormwind Vault"] },
+    ["SWVVolkanCruelblade"] = { L["Volkan Cruelblade"], "AtlasLootItems", WHITE.."[60]|r "..L["Stormwind Vault"] },
+    ["SWVVaultArmoryEquipment"] = { L["Arc'tiras"], "AtlasLootItems", WHITE.."[60]|r "..L["Stormwind Vault"] },
+    ["SWVTrash"] = { L["Trash Mobs"], "AtlasLootItems", WHITE.."[60]|r "..L["Stormwind Vault"] },
+    -- Temple of Ahn'Qiraj
+    ["AQ40Skeram"] = { L["The Prophet Skeram"], "AtlasLootItems", RED.."[RAID]|r "..L["Temple of Ahn'Qiraj"] },
+    ["AQ40Trio"] = { L["The Bug Family"], "AtlasLootItems", RED.."[RAID]|r "..L["Temple of Ahn'Qiraj"] },
+    ["AQ40Sartura"] = { L["Battleguard Sartura"], "AtlasLootItems", RED.."[RAID]|r "..L["Temple of Ahn'Qiraj"] },
+    ["AQ40Fankriss"] = { L["Fankriss the Unyielding"], "AtlasLootItems", RED.."[RAID]|r "..L["Temple of Ahn'Qiraj"] },
+    ["AQ40Viscidus"] = { L["Viscidus"], "AtlasLootItems", RED.."[RAID]|r "..L["Temple of Ahn'Qiraj"] },
+    ["AQ40Huhuran"] = { L["Princess Huhuran"], "AtlasLootItems", RED.."[RAID]|r "..L["Temple of Ahn'Qiraj"] },
+    ["AQ40Emperors"] = { L["The Twin Emperors"], "AtlasLootItems", RED.."[RAID]|r "..L["Temple of Ahn'Qiraj"] },
+    ["AQ40Ouro"] = { L["Ouro"], "AtlasLootItems", RED.."[RAID]|r "..L["Temple of Ahn'Qiraj"] },
+    ["AQ40CThun"] = { L["C'Thun"], "AtlasLootItems", RED.."[RAID]|r "..L["Temple of Ahn'Qiraj"] },
+    ["AQ40Trash1"] = { L["Trash Mobs"], "AtlasLootItems", RED.."[RAID]|r "..L["Temple of Ahn'Qiraj"] },
+    ["AQ40Trash2"] = { L["Trash Mobs"], "AtlasLootItems", RED.."[RAID]|r "..L["Temple of Ahn'Qiraj"] },
+    ["AQOpening"] = { L["AQ Opening Quest Chain"], "AtlasLootItems", RED.."[RAID]|r "..L["Temple of Ahn'Qiraj"] },
+    ["AQEnchants"] = { L["AQ Enchants"], "AtlasLootItems", RED.."[RAID]|r "..L["Temple of Ahn'Qiraj"] },
+    -- Uldaman
+    ["UldMagreganDeepshadow"] = { L["Magregan Deepshadow"], "AtlasLootItems", WHITE.."[40-51]|r "..L["Uldaman"] },
+    ["UldTabletofRyuneh"] = { L["Tablet of Ryun'eh"], "AtlasLootItems", WHITE.."[40-51]|r "..L["Uldaman"] },
+    ["UldKromStoutarmChest"] = { L["Krom Stoutarm's Chest"], "AtlasLootItems", WHITE.."[40-51]|r "..L["Uldaman"] },
+    ["UldGarrettFamilyChest"] = { L["Garrett Family Chest"], "AtlasLootItems", WHITE.."[40-51]|r "..L["Uldaman"] },
+    ["UldShovelphlange"] = { L["Digmaster Shovelphlange"].." ("..L["Rare"]..")", "AtlasLootItems", WHITE.."[40-51]|r "..L["Uldaman"] },
+    ["UldRevelosh"] = { L["Revelosh"], "AtlasLootItems", WHITE.."[40-51]|r "..L["Uldaman"] },
+    ["UldEric"] = { L["Eric 'The Swift'"], "AtlasLootItems", WHITE.."[40-51]|r "..L["Uldaman"] },
+    ["UldOlaf"] = { L["Olaf"], "AtlasLootItems", WHITE.."[40-51]|r "..L["Uldaman"] },
+    ["UldBaelog"] = { L["Baelog"], "AtlasLootItems", WHITE.."[40-51]|r "..L["Uldaman"] },
+    ["UldBaelogsChest"] = { L["Baelog's Chest"], "AtlasLootItems", WHITE.."[40-51]|r "..L["Uldaman"] },
+    ["UldIronaya"] = { L["Ironaya"], "AtlasLootItems", WHITE.."[40-51]|r "..L["Uldaman"] },
+    ["UldObsidianSentinel"] = { L["Obsidian Sentinel"], "AtlasLootItems", WHITE.."[40-51]|r "..L["Uldaman"] },
+    ["UldAncientStoneKeeper"] = { L["Ancient Stone Keeper"], "AtlasLootItems", WHITE.."[40-51]|r "..L["Uldaman"] },
+    ["UldGalgannFirehammer"] = { L["Galgann Firehammer"], "AtlasLootItems", WHITE.."[40-51]|r "..L["Uldaman"] },
+    ["UldTabletofWill"] = { L["Tablet of Will"], "AtlasLootItems", WHITE.."[40-51]|r "..L["Uldaman"] },
+    ["UldShadowforgeCache"] = { L["Shadowforge Cache"], "AtlasLootItems", WHITE.."[40-51]|r "..L["Uldaman"] },
+    ["UldGrimlok"] = { L["Grimlok"], "AtlasLootItems", WHITE.."[40-51]|r "..L["Uldaman"] },
+    ["UldArchaedas"] = { L["Archaedas"], "AtlasLootItems", WHITE.."[40-51]|r "..L["Uldaman"] },
+    ["UldTrash"] = { L["Trash Mobs"], "AtlasLootItems", WHITE.."[40-51]|r "..L["Uldaman"] },
+    -- Gilneas City
+    ["GCMatthiasHoltz"] = { L["Matthias Holtz"], "AtlasLootItems", WHITE.."[42-50]|r "..L["Gilneas City"] },
+    ["GCPackmasterRagetooth"] = { L["Packmaster Ragetooth"], "AtlasLootItems", WHITE.."[42-50]|r "..L["Gilneas City"] },
+    ["GCJudgeSutherland"] = { L["Judge Sutherland"], "AtlasLootItems", WHITE.."[42-50]|r "..L["Gilneas City"] },
+    ["GCDustivanBlackcowl"] = { L["Dustivan Blackcowl"], "AtlasLootItems", WHITE.."[42-50]|r "..L["Gilneas City"] },
+    ["GCMarshalMagnusGreystone"] = { L["Marshal Magnus Greystone"], "AtlasLootItems", WHITE.."[42-50]|r "..L["Gilneas City"] },
+    ["GCHorsemasterLevvin"] = { L["Horsemaster Levvin"], "AtlasLootItems", WHITE.."[42-50]|r "..L["Gilneas City"] },
+    ["GCHarlowFamilyChest"] = { L["Harlow Family Chest"], "AtlasLootItems", WHITE.."[42-50]|r "..L["Gilneas City"] },
+    ["GCGennGreymane"] = { L["Genn Greymane"], "AtlasLootItems", WHITE.."[42-50]|r "..L["Gilneas City"] },
+    ["GCTrash"] = { L["Trash Mobs"], "AtlasLootItems", WHITE.."[42-50]|r "..L["Gilneas City"] },
+    -- Wailing Caverns
+    ["WCKalldanFelmoon"] = { L["Kalldan Felmoon"], "AtlasLootItems", WHITE.."[17-24]|r "..L["Wailing Caverns"] },
+    ["WCMadMagglish"] = { L["Mad Magglish"], "AtlasLootItems", WHITE.."[17-24]|r "..L["Wailing Caverns"] },
+    ["WCTrigoretheLasher"] = { L["Trigore the Lasher"].." ("..L["Rare"]..")", "AtlasLootItems", WHITE.."[17-24]|r "..L["Wailing Caverns"] },
+    ["WCBoahn"] = { L["Boahn"].." ("..L["Rare"]..")", "AtlasLootItems", WHITE.."[17-24]|r "..L["Wailing Caverns"] },
+    ["WCLordCobrahn"] = { L["Lord Cobrahn"], "AtlasLootItems", WHITE.."[17-24]|r "..L["Wailing Caverns"] },
+    ["WCLadyAnacondra"] = { L["Lady Anacondra"], "AtlasLootItems", WHITE.."[17-24]|r "..L["Wailing Caverns"] },
+    ["WCKresh"] = { L["Kresh"], "AtlasLootItems", WHITE.."[17-24]|r "..L["Wailing Caverns"] },
+    ["WCDeviateFaerieDragon"] = { L["Deviate Faerie Dragon"].." ("..L["Rare"]..")", "AtlasLootItems", WHITE.."[17-24]|r "..L["Wailing Caverns"] },
+    ["WCZandara"] = { L["Zandara Windhoof"], "AtlasLootItems", WHITE.."[17-24]|r "..L["Wailing Caverns"] },
+    ["WCLordPythas"] = { L["Lord Pythas"], "AtlasLootItems", WHITE.."[17-24]|r "..L["Wailing Caverns"] },
+    ["WCSkum"] = { L["Skum"], "AtlasLootItems", WHITE.."[17-24]|r "..L["Wailing Caverns"] },
+    ["WCVangros"] = { L["Vangros"], "AtlasLootItems", WHITE.."[17-24]|r "..L["Wailing Caverns"] },
+    ["WCLordSerpentis"] = { L["Lord Serpentis"], "AtlasLootItems", WHITE.."[17-24]|r "..L["Wailing Caverns"] },
+    ["WCVerdan"] = { L["Verdan the Everliving"], "AtlasLootItems", WHITE.."[17-24]|r "..L["Wailing Caverns"] },
+    ["WCMutanus"] = { L["Mutanus the Devourer"], "AtlasLootItems", WHITE.."[17-24]|r "..L["Wailing Caverns"] },
+    ["WCTrash"] = { L["Trash Mobs"], "AtlasLootItems", WHITE.."[17-24]|r "..L["Wailing Caverns"] },
+    --Zul'Farrak
+    ["ZFAntusul"] = { L["Antu'sul"], "AtlasLootItems", WHITE.."[44-54]|r "..L["Zul'Farrak"] },
+    ["ZFThekatheMartyr"] = { L["Theka the Martyr"], "AtlasLootItems", WHITE.."[44-54]|r "..L["Zul'Farrak"] },
+    ["ZFWitchDoctorZumrah"] = { L["Witch Doctor Zum'rah"], "AtlasLootItems", WHITE.."[44-54]|r "..L["Zul'Farrak"] },
+    ["ZFNekrumGutchewer"] = { L["Nekrum Gutchewer"], "AtlasLootItems", WHITE.."[44-54]|r "..L["Zul'Farrak"] },
+    ["ZFSezzziz"] = { L["Shadowpriest Sezz'ziz"], "AtlasLootItems", WHITE.."[44-54]|r "..L["Zul'Farrak"] },
+    ["ZFDustwraith"] = { L["Dustwraith"].." ("..L["Rare"]..")", "AtlasLootItems", WHITE.."[44-54]|r "..L["Zul'Farrak"] },
+    ["ZFSergeantBly"] = { L["Sergeant Bly"], "AtlasLootItems", WHITE.."[44-54]|r "..L["Zul'Farrak"] },
+    ["ZFSandfury"] = { L["Sandfury Executioner"], "AtlasLootItems", WHITE.."[44-54]|r "..L["Zul'Farrak"] },
+    ["ZFHydromancerVelratha"] = { L["Hydromancer Velratha"], "AtlasLootItems", WHITE.."[44-54]|r "..L["Zul'Farrak"] },
+    ["ZFGahzrilla"] = { L["Gahz'rilla"], "AtlasLootItems", WHITE.."[44-54]|r "..L["Zul'Farrak"] },
+    ["ZFChiefUkorzSandscalp"] = { L["Chief Ukorz Sandscalp"], "AtlasLootItems", WHITE.."[44-54]|r "..L["Zul'Farrak"] },
+    ["ZFZerillis"] = { L["Zerillis"].." ("..L["Rare"]..")", "AtlasLootItems", WHITE.."[44-54]|r "..L["Zul'Farrak"] },
+    ["ZFTrash"] = { L["Trash Mobs"], "AtlasLootItems", WHITE.."[44-54]|r "..L["Zul'Farrak"] },
+    ["ZFZeljeb"] = { L["Zel'jeb the Ancient"], "AtlasLootItems", WHITE.."[44-54]|r "..L["Zul'Farrak"] },
+    ["ZFChampion"] = { L["Champion Razjal the Quick"], "AtlasLootItems", WHITE.."[44-54]|r "..L["Zul'Farrak"] },
+    --Zul'Gurub
+    ["ZGJeklik"] = { L["High Priestess Jeklik"], "AtlasLootItems", RED.."[RAID]|r "..L["Zul'Gurub"] },
+    ["ZGVenoxis"] = { L["High Priest Venoxis"], "AtlasLootItems", RED.."[RAID]|r "..L["Zul'Gurub"] },
+    ["ZGMarli"] = { L["High Priestess Mar'li"], "AtlasLootItems", RED.."[RAID]|r "..L["Zul'Gurub"] },
+    ["ZGMandokir"] = { L["Bloodlord Mandokir"], "AtlasLootItems", RED.."[RAID]|r "..L["Zul'Gurub"] },
+    ["ZGGrilek"] = { L["Gri'lek"], "AtlasLootItems", RED.."[RAID]|r "..L["Zul'Gurub"] },
+    ["ZGHazzarah"] = { L["Hazza'rah"], "AtlasLootItems", RED.."[RAID]|r "..L["Zul'Gurub"] },
+    ["ZGRenataki"] = { L["Renataki"], "AtlasLootItems", RED.."[RAID]|r "..L["Zul'Gurub"] },
+    ["ZGWushoolay"] = { L["Wushoolay"], "AtlasLootItems", RED.."[RAID]|r "..L["Zul'Gurub"] },
+    ["ZGGahzranka"] = { L["Gahz'ranka"], "AtlasLootItems", RED.."[RAID]|r "..L["Zul'Gurub"] },
+    ["ZGThekal"] = { L["High Priest Thekal"], "AtlasLootItems", RED.."[RAID]|r "..L["Zul'Gurub"] },
+    ["ZGArlokk"] = { L["High Priestess Arlokk"], "AtlasLootItems", RED.."[RAID]|r "..L["Zul'Gurub"] },
+    ["ZGJindo"] = { L["Jin'do the Hexxer"], "AtlasLootItems", RED.."[RAID]|r "..L["Zul'Gurub"] },
+    ["ZGHakkar"] = { L["Hakkar"], "AtlasLootItems", RED.."[RAID]|r "..L["Zul'Gurub"] },
+    ["ZGMuddyChurningWaters"] = { L["Muddy Churning Waters"], "AtlasLootItems", RED.."[RAID]|r "..L["Zul'Gurub"] },
+    ["ZGJinxedHoodooPile"] = { L["Jinxed Hoodoo Pile"], "AtlasLootItems", RED.."[RAID]|r "..L["Zul'Gurub"] },
+    ["ZGShared"] = { L["Shared Priest Drops"], "AtlasLootItems", RED.."[RAID]|r "..L["Zul'Gurub"] },
+    ["ZGTrash1"] = { L["Trash Mobs"], "AtlasLootItems", RED.."[RAID]|r "..L["Zul'Gurub"] },
+    ["ZGTrash2"] = { L["Trash Mobs"], "AtlasLootItems", RED.."[RAID]|r "..L["Zul'Gurub"] },
+    ["ZGEnchants"] = { L["Enchants"], "AtlasLootItems", RED.."[RAID]|r "..L["Zul'Gurub"] },
+    --Emerald Sanctum
+    ["ESErennius"] = { L["Erennius"], "AtlasLootItems", RED.."[RAID]|r "..L["Emerald Sanctum"] },
+    ["ESSolnius1"] = { L["Solnius the Awakener"], "AtlasLootItems", RED.."[RAID]|r "..L["Emerald Sanctum"] },
+    ["ESHardMode"] = { L["Favor of Erennius"], "AtlasLootItems", RED.."[RAID]|r "..L["Emerald Sanctum"] },
+    ["ESTrash"] = { L["Trash Mobs"], "AtlasLootItems", RED.."[RAID]|r "..L["Emerald Sanctum"] },
+    --Lower Karazhan Halls
+    ["LKHRolfen"] = { L["Master Blacksmith Rolfen"], "AtlasLootItems", RED.."[RAID]|r "..L["Lower Karazhan Halls"] },
+    ["LKHBroodQueenAraxxna"] = { L["Brood Queen Araxxna"], "AtlasLootItems", RED.."[RAID]|r "..L["Lower Karazhan Halls"] },
+    ["LKHGrizikil"] = { L["Grizikil"], "AtlasLootItems", RED.."[RAID]|r "..L["Lower Karazhan Halls"] },
+    ["LKHClawlordHowlfang"] = { L["Clawlord Howlfang"], "AtlasLootItems", RED.."[RAID]|r "..L["Lower Karazhan Halls"] },
+    ["LKHLordBlackwaldII"] = { L["Lord Blackwald II"], "AtlasLootItems", RED.."[RAID]|r "..L["Lower Karazhan Halls"] },
+    ["LKHMoroes"] = { L["Moroes"], "AtlasLootItems", RED.."[RAID]|r "..L["Lower Karazhan Halls"] },
+    ["LKHTrash"] = { L["Trash Mobs"], "AtlasLootItems", RED.."[RAID]|r "..L["Lower Karazhan Halls"] },
+    ["LKHEnchants"] = { L["Enchants"], "AtlasLootItems", RED.."[RAID]|r "..L["Lower Karazhan Halls"] },
+    -- Upper Karazhan Halls
+    ["UKHGnarlmoon"] = { L["Keeper Gnarlmoon"], "AtlasLootItems", RED.."[RAID]|r "..L["Upper Karazhan Halls"] },
+    ["UKHIncantagos"] = { L["Ley-Watcher Incantagos"], "AtlasLootItems", RED.."[RAID]|r "..L["Upper Karazhan Halls"] },
+    ["UKHAnomalus"] = { L["Anomalus"], "AtlasLootItems", RED.."[RAID]|r "..L["Upper Karazhan Halls"] },
+    ["UKHEcho"] = { L["Echo of Medivh"], "AtlasLootItems", RED.."[RAID]|r "..L["Upper Karazhan Halls"] },
+    ["UKHKing"] = { L["King (Chess fight)"], "AtlasLootItems", RED.."[RAID]|r "..L["Upper Karazhan Halls"] },
+    ["UKHSanvTasdal"] = { L["Sanv Tas'dal"], "AtlasLootItems", RED.."[RAID]|r "..L["Upper Karazhan Halls"] },
+    ["UKHKruul"] = { L["Kruul"], "AtlasLootItems", RED.."[RAID]|r "..L["Upper Karazhan Halls"] },
+    ["UKHRupturan"] = { L["Rupturan the Broken"], "AtlasLootItems", RED.."[RAID]|r "..L["Upper Karazhan Halls"] },
+    ["UKHMephistroth"] = { L["Mephistroth"], "AtlasLootItems", RED.."[RAID]|r "..L["Upper Karazhan Halls"] },
+    ["UKHTrash"] = { L["Trash Mobs"], "AtlasLootItems", RED.."[RAID]|r "..L["Upper Karazhan Halls"] },
+    -- Dragonmaw Retreat
+    ["DMRGowlfang"] = { L["Gowlfang"], "AtlasLootItems", WHITE.."[26-35]|r "..L["Dragonmaw Retreat"] },
+    ["DMRBroodmother"] = { L["Cavernweb Broodmother"], "AtlasLootItems", WHITE.."[26-35]|r "..L["Dragonmaw Retreat"] },
+    ["DMRWebMaster"] = { L["Web Master Torkon"], "AtlasLootItems", WHITE.."[26-35]|r "..L["Dragonmaw Retreat"] },
+    ["DMRGarlok"] = { L["Garlok Flamekeeper"], "AtlasLootItems", WHITE.."[26-35]|r "..L["Dragonmaw Retreat"] },
+    ["DMROverlord"] = { L["Overlord Blackheart"], "AtlasLootItems", WHITE.."[26-35]|r "..L["Dragonmaw Retreat"] },
+    ["DMRElderHollowblood"] = { L["Elder Hollowblood"], "AtlasLootItems", WHITE.."[26-35]|r "..L["Dragonmaw Retreat"] },
+    ["DMRHalgan"] = { L["Halgan Redbrand"], "AtlasLootItems", WHITE.."[26-35]|r "..L["Dragonmaw Retreat"] },
+    ["DMRSlagfist"] = { L["Slagfist Destroyer"], "AtlasLootItems", WHITE.."[26-35]|r "..L["Dragonmaw Retreat"] },
+    ["DMRSearistrasz"] = { L["Searistrasz"], "AtlasLootItems", WHITE.."[26-35]|r "..L["Dragonmaw Retreat"] },
+    ["DMRZuluhed"] = { L["Zuluhed the Whacked"], "AtlasLootItems", WHITE.."[26-35]|r "..L["Dragonmaw Retreat"] },
+    ["DMRTrash"] = { L["Trash Mobs"], "AtlasLootItems", WHITE.."[26-35]|r "..L["Dragonmaw Retreat"] },
+    -- Stormwrought Ruins
+    ["SWROronok"] = { L["Oronok Torn-Heart"], "AtlasLootItems", WHITE.."[32-44]|r "..L["Stormwrought Ruins"] },
+    ["SWRDagar"] = { L["Dagar the Glutton"], "AtlasLootItems", WHITE.."[32-44]|r "..L["Stormwrought Ruins"] },
+    ["SWRDukeBalor"] = { L["Duke Balor the IV"], "AtlasLootItems", WHITE.."[32-44]|r "..L["Stormwrought Ruins"] },
+    ["SWRLibrarian"] = { L["Librarian Theodorus"], "AtlasLootItems", WHITE.."[32-44]|r "..L["Stormwrought Ruins"] },
+    ["SWRChieftain"] = { L["Chieftain Stormsong"], "AtlasLootItems", WHITE.."[32-44]|r "..L["Stormwrought Ruins"] },
+    ["SWRDeathlord"] = { L["Deathlord Tidebane"], "AtlasLootItems", WHITE.."[32-44]|r "..L["Stormwrought Ruins"] },
+    ["SWRSubjugator"] = { L["Subjugator Halthas Shadecrest"], "AtlasLootItems", WHITE.."[32-44]|r "..L["Stormwrought Ruins"] },
+    ["SWRMycellakos"] = { L["Mycellakos"], "AtlasLootItems", WHITE.."[32-44]|r "..L["Stormwrought Ruins"] },
+    ["SWREldermaw"] = { L["Eldermaw the Primordial"], "AtlasLootItems", WHITE.."[32-44]|r "..L["Stormwrought Ruins"] },
+    ["SWRLadyDrazare"] = { L["Lady Drazare"], "AtlasLootItems", WHITE.."[32-44]|r "..L["Stormwrought Ruins"] },
+    ["SWRMergothid"] = { L["Mergothid"], "AtlasLootItems", WHITE.."[32-44]|r "..L["Stormwrought Ruins"] },
+    ["SWRRemains"] = { L["Remains of the Innocent"], "AtlasLootItems", WHITE.."[32-44]|r "..L["Stormwrought Ruins"] },
+    ["SWRTrash"] = { L["Trash Mobs"], "AtlasLootItems", WHITE.."[32-44]|r "..L["Stormwrought Ruins"] },
+    ------------
+    --- Sets ---
+    ------------
+    --Vanilla WoW Sets
+    ["DEADMINES"] = { L["The Deadmines"], "AtlasLootSetItems" },
+    ["WAILING"] = { L["Wailing Caverns"], "AtlasLootSetItems" },
+    ["SCARLET"] = { L["Scarlet Monastery"], "AtlasLootSetItems" },
+    ["BLACKROCKD"] = { L["Blackrock Depths"], "AtlasLootSetItems" },
+    ["IRONWEAVE"] = { "High Level Dungeons", "AtlasLootSetItems" },
+    ["ScholoCloth"] = { L["Scholomance"], "AtlasLootSetItems" },
+    ["ScholoLeather"] = { L["Scholomance"], "AtlasLootSetItems" },
+    ["ScholoMail"] = { L["Scholomance"], "AtlasLootSetItems" },
+    ["ScholoPlate"] = { L["Scholomance"], "AtlasLootSetItems" },
+    ["STRAT"] = { L["Stratholme"], "AtlasLootSetItems" },
+    ["SpiderKiss"] = { L["Lower Blackrock Spire"], "AtlasLootSetItems" },
+    ["DalRend"] = { L["Upper Blackrock Spire"], "AtlasLootSetItems" },
+    ["ZGRings"] = { L["Zul'Gurub"], "AtlasLootSetItems" },
+    ["ShardOfGods"] = { L["Ragnaros"].."/"..L["Onyxia"], "AtlasLootSetItems" },
+    ["SpiritofEskhandar"] = { L["Set: "]..L["Spirit of Eskhandar"], "AtlasLootSetItems" },
+    ["HakkariBlades"] = { L["Zul'Gurub"]..L["The Twin Blades of Hakkari"], "AtlasLootSetItems" },
+    ["PrimalBlessing"] = { L["Zul'Gurub"]..L["Primal Blessing"], "AtlasLootSetItems" },
+    ["ScourgeInvasion"] = { L["Scourge Invasion"], "AtlasLootSetItems" },
+    ["Legendaries"] = { L["Legendary Items"], "AtlasLootSetItems" },
+    ["RareMounts"] = { L["Rare Mounts"], "AtlasLootSetItems" },
+    ["Tabards"] = { L["Tabards"], "AtlasLootSetItems" },
+    ["RarePets1"] = { L["Rare Pets"], "AtlasLootSetItems" },
+    ["RarePets2"] = { L["Rare Pets"], "AtlasLootSetItems" },
+    --Crafted Sets - Blacksmithing
+    ["SteelPlate"] = { L["Steel Plate"], "AtlasLootCrafting" },
+    ["ImperialPlate"] = { L["Imperial Plate"], "AtlasLootCrafting" },
+    ["TheDarksoul"] = { L["The Darksoul"], "AtlasLootCrafting" },
+    ["BloodsoulEmbrace"] = { L["Bloodsoul Embrace"], "AtlasLootCrafting" },
+    --Crafted Sets - Tailoring
+    ["AugerersAttire"] = { L["Augerer's Attire"], "AtlasLootCrafting" },
+    ["ShadoweaveSet"] = { L["Shadoweave"], "AtlasLootCrafting" },
+    ["DivinersGarments"] = { L["Diviner's Garments"], "AtlasLootCrafting" },
+    ["PillagersGarb"] = { L["Pillager's Garb"], "AtlasLootCrafting" },
+    ["BloodvineG"] = { L["Bloodvine Garb"], "AtlasLootCrafting" },
+    ["MoonclothSet"] = { L["Mooncloth Regalia"], "AtlasLootCrafting" },
+    --Crafted Sets - Leatherworking
+    ["GriftersArmor"] = { L["Grifter's Armor"], "AtlasLootCrafting" },
+    ["PrimalistsTrappings"] = { L["Primalist's Trappings"], "AtlasLootCrafting" },
+    ["VolcanicArmor"] = { L["Volcanic Armor"], "AtlasLootCrafting" },
+    ["IronfeatherArmor"] = { L["Ironfeather Armor"], "AtlasLootCrafting" },
+    ["StormshroudArmor"] = { L["Stormshroud Armor"], "AtlasLootCrafting" },
+    ["DevilsaurArmor"] = { L["Devilsaur Armor"], "AtlasLootCrafting" },
+    ["BloodTigerH"] = { L["Blood Tiger Harness"], "AtlasLootCrafting" },
+    ["PrimalBatskin"] = { L["Primal Batskin"], "AtlasLootCrafting" },
+    ["RedDragonM"] = { L["Red Dragon Mail"], "AtlasLootCrafting" },
+    ["GreenDragonM"] = { L["Green Dragon Mail"], "AtlasLootCrafting" },
+    ["BlueDragonM"] = { L["Blue Dragon Mail"], "AtlasLootCrafting" },
+    ["BlackDragonM"] = { L["Black Dragon Mail"], "AtlasLootCrafting" },
+    --ZG Sets
+    ["ZGDruid"] = { L["Class Set"], "AtlasLootSetItems" },
+    ["ZGHunter"] = { L["Class Set"], "AtlasLootSetItems" },
+    ["ZGMage"] = { L["Class Set"], "AtlasLootSetItems" },
+    ["ZGPaladin"] = { L["Class Set"], "AtlasLootSetItems" },
+    ["ZGPriest"] = { L["Class Set"], "AtlasLootSetItems" },
+    ["ZGRogue"] = { L["Class Set"], "AtlasLootSetItems" },
+    ["ZGShaman"] = { L["Class Set"], "AtlasLootSetItems" },
+    ["ZGWarlock"] = { L["Class Set"], "AtlasLootSetItems" },
+    ["ZGWarrior"] = { L["Class Set"], "AtlasLootSetItems" },
+    --AQ20 Sets
+    ["AQ20Mage"] = { L["Class Set"], "AtlasLootSetItems" },
+    ["AQ20Warlock"] = { L["Class Set"], "AtlasLootSetItems" },
+    ["AQ20Priest"] = { L["Class Set"], "AtlasLootSetItems" },
+    ["AQ20Rogue"] = { L["Class Set"], "AtlasLootSetItems" },
+    ["AQ20Druid"] = { L["Class Set"], "AtlasLootSetItems" },
+    ["AQ20Hunter"] = { L["Class Set"], "AtlasLootSetItems" },
+    ["AQ20Paladin"] = { L["Class Set"], "AtlasLootSetItems" },
+    ["AQ20Shaman"] = { L["Class Set"], "AtlasLootSetItems" },
+    ["AQ20Warrior"] = { L["Class Set"], "AtlasLootSetItems" },
+    --AQ40 Sets
+    ["AQ40Mage"] = { L["Tier 2.5"].." "..L["Set"], "AtlasLootSetItems" },
+    ["AQ40Priest"] = { L["Tier 2.5"].." "..L["Set"], "AtlasLootSetItems" },
+    ["AQ40Warlock"] = { L["Tier 2.5"].." "..L["Set"], "AtlasLootSetItems" },
+    ["AQ40Rogue"] = { L["Tier 2.5"].." "..L["Set"], "AtlasLootSetItems" },
+    ["AQ40Druid"] = { L["Tier 2.5"].." "..L["Set"], "AtlasLootSetItems" },
+    ["AQ40Shaman"] = { L["Tier 2.5"].." "..L["Set"], "AtlasLootSetItems" },
+    ["AQ40Hunter"] = { L["Tier 2.5"].." "..L["Set"], "AtlasLootSetItems" },
+    ["AQ40Warrior"] = { L["Tier 2.5"].." "..L["Set"], "AtlasLootSetItems" },
+    ["AQ40Paladin"] = { L["Tier 2.5"].." "..L["Set"], "AtlasLootSetItems" },
+    --Dungeon Set 1/2
+    ["T0Druid"] = { L["Druid"].." "..L["Dungeon Set"], "AtlasLootSetItems" },
+    ["T0Hunter"] = { L["Hunter"].." "..L["Dungeon Set"], "AtlasLootSetItems" },
+    ["T0Mage"] = { L["Mage"].." "..L["Dungeon Set"], "AtlasLootSetItems" },
+    ["T0Paladin"] = { L["Paladin"].." "..L["Dungeon Set"], "AtlasLootSetItems" },
+    ["T0Priest"] = { L["Priest"].." "..L["Dungeon Set"], "AtlasLootSetItems" },
+    ["T0Rogue"] = { L["Rogue"].." "..L["Dungeon Set"], "AtlasLootSetItems" },
+    ["T0Shaman"] = { L["Shaman"].." "..L["Dungeon Set"], "AtlasLootSetItems" },
+    ["T0Warlock"] = { L["Warlock"].." "..L["Dungeon Set"], "AtlasLootSetItems" },
+    ["T0Warrior"] = { L["Warrior"].." "..L["Dungeon Set"], "AtlasLootSetItems" },
+    --T1Sets
+    ["T1Druid"] = { L["Tier 1"].." "..L["Set"], "AtlasLootSetItems" },
+    ["T1Hunter"] = { L["Tier 1"].." "..L["Set"], "AtlasLootSetItems" },
+    ["T1Mage"] = { L["Tier 1"].." "..L["Set"], "AtlasLootSetItems" },
+    ["T1Paladin"] = { L["Tier 1"].." "..L["Set"], "AtlasLootSetItems" },
+    ["T1Priest"] = { L["Tier 1"].." "..L["Set"], "AtlasLootSetItems" },
+    ["T1Rogue"] = { L["Tier 1"].." "..L["Set"], "AtlasLootSetItems" },
+    ["T1Shaman"] = { L["Tier 1"].." "..L["Set"], "AtlasLootSetItems" },
+    ["T1Warlock"] = { L["Tier 1"].." "..L["Set"], "AtlasLootSetItems" },
+    ["T1Warrior"] = { L["Tier 1"].." "..L["Set"], "AtlasLootSetItems" },
+    --T2Sets
+    ["T2Druid"] = { L["Tier 2"].." "..L["Set"], "AtlasLootSetItems" },
+    ["T2Hunter"] = { L["Tier 2"].." "..L["Set"], "AtlasLootSetItems" },
+    ["T2Mage"] = { L["Tier 2"].." "..L["Set"], "AtlasLootSetItems" },
+    ["T2Paladin"] = { L["Tier 2"].." "..L["Set"], "AtlasLootSetItems" },
+    ["T2Priest"] = { L["Tier 2"].." "..L["Set"], "AtlasLootSetItems" },
+    ["T2Rogue"] = { L["Tier 2"].." "..L["Set"], "AtlasLootSetItems" },
+    ["T2Shaman"] = { L["Tier 2"].." "..L["Set"], "AtlasLootSetItems" },
+    ["T2Warlock"] = { L["Tier 2"].." "..L["Set"], "AtlasLootSetItems" },
+    ["T2Warrior"] = { L["Tier 2"].." "..L["Set"], "AtlasLootSetItems" },
+    --T3 Sets
+    ["T3Druid"] = { L["Tier 3"].." "..L["Set"], "AtlasLootSetItems" },
+    ["T3Hunter"] = { L["Tier 3"].." "..L["Set"], "AtlasLootSetItems" },
+    ["T3Mage"] = { L["Tier 3"].." "..L["Set"], "AtlasLootSetItems" },
+    ["T3Paladin"] = { L["Tier 3"].." "..L["Set"], "AtlasLootSetItems" },
+    ["T3Priest"] = { L["Tier 3"].." "..L["Set"], "AtlasLootSetItems" },
+    ["T3Rogue"] = { L["Tier 3"].." "..L["Set"], "AtlasLootSetItems" },
+    ["T3Shaman"] = { L["Tier 3"].." "..L["Set"], "AtlasLootSetItems" },
+    ["T3Warlock"] = { L["Tier 3"].." "..L["Set"], "AtlasLootSetItems" },
+    ["T3Warrior"] = { L["Tier 3"].." "..L["Set"], "AtlasLootSetItems" },
+    --T3.5 Sets
+    ["T35Druid"] = { L["Tier 3.5"].." "..L["Set"], "AtlasLootSetItems" },
+    ["T35Hunter"] = { L["Tier 3.5"].." "..L["Set"], "AtlasLootSetItems" },
+    ["T35Mage"] = { L["Tier 3.5"].." "..L["Set"], "AtlasLootSetItems" },
+    ["T35Paladin"] = { L["Tier 3.5"].." "..L["Set"], "AtlasLootSetItems" },
+    ["T35Priest"] = { L["Tier 3.5"].." "..L["Set"], "AtlasLootSetItems" },
+    ["T35Rogue"] = { L["Tier 3.5"].." "..L["Set"], "AtlasLootSetItems" },
+    ["T35Shaman"] = { L["Tier 3.5"].." "..L["Set"], "AtlasLootSetItems" },
+    ["T35Warlock"] = { L["Tier 3.5"].." "..L["Set"], "AtlasLootSetItems" },
+    ["T35Warrior"] = { L["Tier 3.5"].." "..L["Set"], "AtlasLootSetItems" },
+    ------------------------
+    --- Misc Collections ---
+    ------------------------
+    ["CraftedWeapons1"] = { L["Crafted Epic Weapons"], "AtlasLootCrafting" },
+    ["WorldEpics1"] = { L["World Epics"].." - "..L["Level 30-39"], "AtlasLootSetItems" },
+    ["WorldEpics2"] = { L["World Epics"].." - "..L["Level 40-49"], "AtlasLootSetItems" },
+    ["WorldEpics3"] = { L["World Epics"].." - "..L["Level 50-60"], "AtlasLootSetItems" },
+    --------------------
+    --- World Bosses ---
+    --------------------
+    ["AAzuregos"] = { L["Azuregos"], "AtlasLootWBItems" },
+    ["ASpiritA"] = { L["Spirit of Azuregos"], "AtlasLootWBItems" },
+    ["Nerubian"] = { L["Nerubian Overseer"], "AtlasLootWBItems" },
+    ["Reaver"] = { L["Dark Reaver of Karazhan"], "AtlasLootWBItems" },
+    ["Ostarius"] = { L["Ostarius"], "AtlasLootWBItems" },
+    ["Concavius"] = { L["Concavius"], "AtlasLootWBItems" },
+    ["CowKing"] = { L["Moo"], "AtlasLootWBItems" },
+    ["KKazzak"] = { L["Lord Kazzak"], "AtlasLootWBItems" },
+    ["DEmeriss"] = { L["Emeriss"], "AtlasLootWBItems" },
+    ["DLethon"] = { L["Lethon"], "AtlasLootWBItems" },
+    ["DTaerar"] = { L["Taerar"], "AtlasLootWBItems" },
+    ["DYsondre"] = { L["Ysondre"], "AtlasLootWBItems" },
+    ["DTrash"] = { L["Trash Mobs"], "AtlasLootWBItems" },
+    ["Clackora"] = { L["Cla'ckora"], "AtlasLootWBItems" },
+    -------------------
+    --- Rare Spawns ---
+    -------------------
+    ["Tarangos"] = { L["Tarangos"], "AtlasLootWBItems" },
+    ["Kargron"] = { L["Blademaster Kargron"], "AtlasLootWBItems" },
+    ["Xalvic"] = { L["Xalvic Blackclaw"], "AtlasLootWBItems" },
+    ["Mallon"] = { L["Mallon The Moontouched"], "AtlasLootWBItems" },
+    ["Grugthok"] = { L["Grug'thok the Seer"], "AtlasLootWBItems" },
+    ["WanderingKnight"] = { L["The Wandering Knight"], "AtlasLootWBItems" },
+    ["CrusaderLarsarius"] = { L["Crusader Larsarius"], "AtlasLootWBItems" },
+    ["Zareth"] = { L["Zareth Terrorblade"], "AtlasLootWBItems" },
+    ["Jalakar"] = { L["Jal'akar"], "AtlasLootWBItems" },
+    ["Ashbeard"] = { L["Explorer Ashbeard"], "AtlasLootWBItems" },
+    ["AdmiralBareanWestwind"] = { L["Admiral Barean Westwind"], "AtlasLootWBItems" },
+    ["EarthcallerRezengal"] = { L["Earthcaller Rezengal"], "AtlasLootWBItems" },
+    ["ShadeMage"] = { L["Shade Mage"], "AtlasLootWBItems" },
+    ["GraypawAlpha"] = { L["Graypaw Alpha"], "AtlasLootWBItems" },
+    ["Blazespark"] = { L["Blazespark"], "AtlasLootWBItems" },
+    ["WitchDoctorTanzo"] = { L["Witch Doctor Tan'zo"], "AtlasLootWBItems" },
+    ["Dawnhowl"] = { L["Dawnhowl"], "AtlasLootWBItems" },
+    ["MaltimorsPrototype"] = { L["Maltimor's Prototype"], "AtlasLootWBItems" },
+    ["Bonecruncher"] = { L["Bonecruncher"], "AtlasLootWBItems" },
+    ["Duskskitter"] = { L["Duskskitter"], "AtlasLootWBItems" },
+    ["BaronPerenolde"] = { L["Baron Perenolde"], "AtlasLootWBItems" },
+    ["Embereye"] = { L["Embereye"], "AtlasLootWBItems" },
+    ["Rukthok"] = { L["Ruk'thok the Pyromancer"], "AtlasLootWBItems" },
+    ["Ripjaw"] = { L["Ripjaw"], "AtlasLootWBItems" },
+    ["Aquitus"] = { L["Aquitus"], "AtlasLootWBItems" },
+    ["FirstbornofArugal"] = { L["Firstborn of Arugal"], "AtlasLootWBItems" },
+    ["Letashaz"] = { L["Letashaz"], "AtlasLootWBItems" },
+    ["MargontheMighty"] = { L["Margon the Mighty"], "AtlasLootWBItems" },
+    ["Stoneshell"] = { L["Stoneshell"], "AtlasLootWBItems" },
+    ["HighvaleSilverback"] = { L["Highvale Silverback"], "AtlasLootWBItems" },
+    ["Azurebeak"] = { L["Azurebeak"], "AtlasLootWBItems" },
+    ["BarkskinFisher"] = { L["Barkskin Fisher"], "AtlasLootWBItems" },
+    ["ShadeflayerGoliath"] = { L["Shadeflayer Goliath"], "AtlasLootWBItems" },
+    ["M0L1Y"] = { L["M-0L1Y"], "AtlasLootWBItems" },
+    ["WidowoftheWoods"] = { L["Widow of the Woods"], "AtlasLootWBItems" },
+    ["KinTozo"] = { L["Kin'Tozo"], "AtlasLootWBItems" },
+    ["ProfessorLysander"] = { L["Professor Lysander"], "AtlasLootWBItems" },
+    --------------
+    --- Events ---
+    --------------
+    ["AbyssalTemplars"] = { L["Abyssal Council"].." - "..L["Templars"], "AtlasLootWorldEvents" },
+    ["AbyssalDukes"] = { L["Abyssal Council"].." - "..L["Dukes"], "AtlasLootWorldEvents" },
+    ["AbyssalLords"] = { L["Abyssal Council"].." - "..L["Lords"], "AtlasLootWorldEvents" },
+    ["ChildrensWeek"] = { L["Children's Week"], "AtlasLootWorldEvents" },
+    ["Halloween1"] = { L["Hallow's End"], "AtlasLootWorldEvents" },
+    ["Halloween2"] = { L["Hallow's End"], "AtlasLootWorldEvents" },
+    ["HarvestFestival"] = { L["Harvest Festival"], "AtlasLootWorldEvents" },
+    ["LunarFestival1"] = { L["Lunar Festival"], "AtlasLootWorldEvents" },
+    ["LunarFestival2"] = { L["Lunar Festival"], "AtlasLootWorldEvents" },
+    ["MidsummerFestival"] = { L["Midsummer Fire Festival"], "AtlasLootWorldEvents" },
+    ["Noblegarden"] = { L["Noblegarden"], "AtlasLootWorldEvents" },
+    ["Valentineday"] = { L["Love is in the Air"], "AtlasLootWorldEvents" },
+    ["Winterviel"] = { L["Feast of Winter Veil"], "AtlasLootWorldEvents" },
+    ["Winterviel1"] = { L["Feast of Winter Veil"], "AtlasLootWorldEvents" },
+    ["Winterviel2"] = { L["Feast of Winter Veil"], "AtlasLootWorldEvents" },
+    ["ElementalInvasion"] = { L["Elemental Invasion"], "AtlasLootWorldEvents" },
+    ["FishingExtravaganza"] = { L["Stranglethorn Fishing Extravaganza"], "AtlasLootWorldEvents" },
+    ["GurubashiArena"] = { L["Gurubashi Arena"], "AtlasLootWorldEvents" },
+    ["ScourgeInvasionEvent1"] = { L["Scourge Invasion"], "AtlasLootWorldEvents" },
+    ["ScourgeInvasionEvent2"] = { L["Scourge Invasion Bosses"], "AtlasLootWorldEvents" },
+    ------------------------
+    --- Classic Factions ---
+    ------------------------
+    --Argent Dawn
+    ["Argent1"] = { L["Argent Dawn"].." - "..L["Token Hand-Ins"], "AtlasLootRepItems" },
+    ["Argent2"] = { L["Argent Dawn"], "AtlasLootRepItems" },
+    ["Argent3"] = { L["Argent Dawn"], "AtlasLootRepItems" },
+    ["Bloodsail1"] = { L["Bloodsail Buccaneers"], "AtlasLootRepItems" },
+    ["AQBroodRings"] = { L["Brood of Nozdormu"], "AtlasLootRepItems" },
+    ["Cenarion1"] = { L["Cenarion Circle"].." - "..L["Friendly"], "AtlasLootRepItems" },
+    ["Cenarion2"] = { L["Cenarion Circle"].." - "..L["Honored"], "AtlasLootRepItems" },
+    ["Cenarion3"] = { L["Cenarion Circle"].." - "..L["Revered"], "AtlasLootRepItems" },
+    ["Cenarion4"] = { L["Cenarion Circle"].." - "..L["Exalted"], "AtlasLootRepItems" },
+    ["Darkmoon"] = { L["Darkmoon Faire"], "AtlasLootRepItems" },
+    ["Defilers"] = { L["The Defilers"], "AtlasLootRepItems" },
+    ["Frostwolf1"] = { L["Frostwolf Clan"], "AtlasLootRepItems" },
+    ["WaterLords1"] = { L["Hydraxian Waterlords"], "AtlasLootRepItems" },
+    ["GelkisClan1"] = { L["Gelkis Clan Centaur"], "AtlasLootRepItems" },
+    ["LeagueofArathor"] = { L["The League of Arathor"], "AtlasLootRepItems" },
+    ["MagramClan1"] = { L["Magram Clan Centaur"], "AtlasLootRepItems" },
+    ["Stormpike1"] = { L["Stormpike Guard"], "AtlasLootRepItems" },
+    ["Thorium1"] = { L["Thorium Brotherhood"].." - "..L["Friendly"].."/"..L["Honored"], "AtlasLootRepItems" },
+    ["Thorium2"] = { L["Thorium Brotherhood"].." - "..L["Revered"].."/"..L["Exalted"], "AtlasLootRepItems" },
+    ["Timbermaw"] = { L["Timbermaw Hold"], "AtlasLootRepItems" },
+    ["Wardens1"] = { L["Wardens of Time"].." - "..L["Friendly"].." & "..L["Honored"], "AtlasLootRepItems" },
+    ["Wardens2"] = { L["Wardens of Time"].." - "..L["Revered"].." & "..L["Exalted"], "AtlasLootRepItems" },
+    ["Wintersaber1"] = { L["Wintersaber Trainers"], "AtlasLootRepItems" },
+    ["Zandalar1"] = { L["Zandalar Tribe"].." - "..L["Friendly"].."/"..L["Honored"], "AtlasLootRepItems" },
+    ["Zandalar2"] = { L["Zandalar Tribe"].." - "..L["Revered"].."/"..L["Exalted"], "AtlasLootRepItems" },
+    ["Helf"] = { L["Silvermoon Remnant"], "AtlasLootRepItems" },
+    ["Helf2"] = { L["Silvermoon Remnant"], "AtlasLootRepItems" },
+    ["Helf3"] = { L["Silvermoon Remnant"], "AtlasLootRepItems" },
+    ["Revantusk"] = { L["Revantusk Trolls"], "AtlasLootRepItems" },
+    ["Revantusk2"] = { L["Revantusk Trolls"], "AtlasLootRepItems" },
+    ["Revantusk3"] = { L["Revantusk Trolls"], "AtlasLootRepItems" },
+    ["Ironforge"] = { L["Ironforge"], "AtlasLootRepItems" },
+    ["Darnassus"] = { L["Darnassus"], "AtlasLootRepItems" },
+    ["Stormwind"] = { L["Stormwind"], "AtlasLootRepItems" },
+    ["GnomereganExiles"] = { L["Gnomeregan Exiles"], "AtlasLootRepItems" },
+    ["DarkspearTrolls"] = { L["Darkspear Trolls"], "AtlasLootRepItems" },
+    ["DurotarLaborUnion"] = { L["Durotar Labor Union"], "AtlasLootRepItems" },
+    ["Undercity"] = { L["Undercity"], "AtlasLootRepItems" },
+    ["Orgrimmar"] = { L["Orgrimmar"], "AtlasLootRepItems" },
+    ["ThunderBluff"] = { L["Thunder Bluff"], "AtlasLootRepItems" },
+    ["Dalaran"] = { L["Dalaran"], "AtlasLootRepItems" },
+    ["Wildhammer"] = { L["Wildhammer Clan"], "AtlasLootRepItems" },
+    ["Shendralar"] = { L["Shen'dralar"], "AtlasLootRepItems" },
+    ["EarthenRing"] = { L["Earthen Ring"], "AtlasLootRepItems" },
+    ["DraeneiExiles"] = { L["Draenei Exiles"], "AtlasLootRepItems" },
+    --------------
+    --- Trades ---
+    --------------
+    --Alchemy
+    ["AlchemyApprentice1"] = { L["Alchemy"]..": "..L["Apprentice"], "AtlasLootCrafting" },
+    ["AlchemyJourneyman1"] = { L["Alchemy"]..": "..L["Journeyman"], "AtlasLootCrafting" },
+    ["AlchemyExpert1"] = { L["Alchemy"]..": "..L["Expert"], "AtlasLootCrafting" },
+    ["AlchemyArtisan1"] = { L["Alchemy"]..": "..L["Artisan"], "AtlasLootCrafting" },
+    ["AlchemyArtisan2"] = { L["Alchemy"]..": "..L["Artisan"], "AtlasLootCrafting" },
+    ["AlchemyArtisan3"] = { L["Alchemy"]..": "..L["Artisan"], "AtlasLootCrafting" },
+    ["AlchemyFlasks1"] = { L["Alchemy"]..": "..L["Flasks"], "AtlasLootCrafting" },
+    ["AlchemyProtectionPots1"] = { L["Alchemy"]..": "..L["Protection Potions"], "AtlasLootCrafting" },
+    ["AlchemyHealingAndMana1"] = { L["Alchemy"]..": "..L["Health and Mana Potions"], "AtlasLootCrafting" },
+    ["AlchemyTransmutes1"] = { L["Alchemy"]..": "..L["Transmutes"], "AtlasLootCrafting" },
+    ["AlchemyDefensive1"] = { L["Alchemy"]..": "..L["Defensive Potions"], "AtlasLootCrafting" },
+    ["AlchemyOffensive1"] = { L["Alchemy"]..": "..L["Offensive Potions"], "AtlasLootCrafting" },
+    ["AlchemyOffensive2"] = { L["Alchemy"]..": "..L["Offensive Potions"], "AtlasLootCrafting" },
+    ["AlchemyMisc1"] = { L["Alchemy"]..": "..L["Miscellaneous"], "AtlasLootCrafting" },
+    --BlackSmithing
+    ["SmithingApprentice1"] = { L["Blacksmithing"]..": "..L["Apprentice"], "AtlasLootCrafting" },
+    ["SmithingJourneyman1"] = { L["Blacksmithing"]..": "..L["Journeyman"], "AtlasLootCrafting" },
+    ["SmithingJourneyman2"] = { L["Blacksmithing"]..": "..L["Journeyman"], "AtlasLootCrafting" },
+    ["SmithingExpert1"] = { L["Blacksmithing"]..": "..L["Expert"], "AtlasLootCrafting" },
+    ["SmithingExpert2"] = { L["Blacksmithing"]..": "..L["Expert"], "AtlasLootCrafting" },
+    ["SmithingExpert3"] = { L["Blacksmithing"]..": "..L["Expert"], "AtlasLootCrafting" },
+    ["SmithingArtisan1"] = { L["Blacksmithing"]..": "..L["Artisan"], "AtlasLootCrafting" },
+    ["SmithingArtisan2"] = { L["Blacksmithing"]..": "..L["Artisan"], "AtlasLootCrafting" },
+    ["SmithingArtisan3"] = { L["Blacksmithing"]..": "..L["Artisan"], "AtlasLootCrafting" },
+    ["SmithingArtisan4"] = { L["Blacksmithing"]..": "..L["Artisan"], "AtlasLootCrafting" },
+    ["Armorsmith1"] = { L["Blacksmithing"]..": "..L["Armorsmith"], "AtlasLootCrafting" },
+    ["Weaponsmith1"] = { L["Blacksmithing"]..": "..L["Weaponsmith"], "AtlasLootCrafting" },
+    ["Axesmith1"] = { L["Blacksmithing"]..": "..L["Master Axesmith"], "AtlasLootCrafting" },
+    ["Hammersmith1"] = { L["Blacksmithing"]..": "..L["Master Hammersmith"], "AtlasLootCrafting" },
+    ["Swordsmith1"] = { L["Blacksmithing"]..": "..L["Master Swordsmith"], "AtlasLootCrafting" },
+    ["SmithingHelm1"] = { L["Blacksmithing"]..": "..L["Helm"], "AtlasLootCrafting" },
+    ["SmithingShoulders1"] = { L["Blacksmithing"]..": "..L["Shoulders"], "AtlasLootCrafting" },
+    ["SmithingChest1"] = { L["Blacksmithing"]..": "..L["Chest"], "AtlasLootCrafting" },
+    ["SmithingChest2"] = { L["Blacksmithing"]..": "..L["Chest"], "AtlasLootCrafting" },
+    ["SmithingBracers1"] = { L["Blacksmithing"]..": "..L["Bracers"], "AtlasLootCrafting" },
+    ["SmithingGloves1"] = { L["Blacksmithing"]..": "..L["Gloves"], "AtlasLootCrafting" },
+    ["SmithingBelt1"] = { L["Blacksmithing"]..": "..L["Belt"], "AtlasLootCrafting" },
+    ["SmithingPants1"] = { L["Blacksmithing"]..": "..L["Pants"], "AtlasLootCrafting" },
+    ["SmithingBoots1"] = { L["Blacksmithing"]..": "..L["Boots"], "AtlasLootCrafting" },
+    ["SmithingAxes1"] = { L["Blacksmithing"]..": "..L["Axes"], "AtlasLootCrafting" },
+    ["SmithingSwords1"] = { L["Blacksmithing"]..": "..L["Swords"], "AtlasLootCrafting" },
+    ["SmithingMaces1"] = { L["Blacksmithing"]..": "..L["Maces"], "AtlasLootCrafting" },
+    ["SmithingFist1"] = { L["Blacksmithing"]..": "..L["Fist"], "AtlasLootCrafting" },
+    ["SmithingDaggers1"] = { L["Blacksmithing"]..": "..L["Daggers"], "AtlasLootCrafting" },
+    ["SmithingMisc1"] = { L["Blacksmithing"]..": "..L["Misc"], "AtlasLootCrafting" },
+    ["SmithingMisc2"] = { L["Blacksmithing"]..": "..L["Misc"], "AtlasLootCrafting" },
+    ["SmithingBuckles1"] = { L["Blacksmithing"]..": "..L["Belt Buckles"], "AtlasLootCrafting" },
+    --Enchanting
+    ["EnchantingApprentice1"] = { L["Enchanting"]..": "..L["Apprentice"], "AtlasLootCrafting" },
+    ["EnchantingJourneyman1"] = { L["Enchanting"]..": "..L["Journeyman"], "AtlasLootCrafting" },
+    ["EnchantingJourneyman2"] = { L["Enchanting"]..": "..L["Journeyman"], "AtlasLootCrafting" },
+    ["EnchantingExpert1"] = { L["Enchanting"]..": "..L["Expert"], "AtlasLootCrafting" },
+    ["EnchantingExpert2"] = { L["Enchanting"]..": "..L["Expert"], "AtlasLootCrafting" },
+    ["EnchantingArtisan1"] = { L["Enchanting"]..": "..L["Artisan"], "AtlasLootCrafting" },
+    ["EnchantingArtisan2"] = { L["Enchanting"]..": "..L["Artisan"], "AtlasLootCrafting" },
+    ["EnchantingArtisan3"] = { L["Enchanting"]..": "..L["Artisan"], "AtlasLootCrafting" },
+    ["EnchantingCloak1"] = { L["Enchanting"]..": "..L["Cloak"], "AtlasLootCrafting" },
+    ["EnchantingChest1"] = { L["Enchanting"]..": "..L["Chest"], "AtlasLootCrafting" },
+    ["EnchantingBracer1"] = { L["Enchanting"]..": "..L["Bracer"], "AtlasLootCrafting" },
+    ["EnchantingGlove1"] = { L["Enchanting"]..": "..L["Gloves"], "AtlasLootCrafting" },
+    ["EnchantingBoots1"] = { L["Enchanting"]..": "..L["Boots"], "AtlasLootCrafting" },
+    ["Enchanting2HWeapon1"] = { L["Enchanting"]..": "..L["2H Weapon"], "AtlasLootCrafting" },
+    ["EnchantingWeapon1"] = { L["Enchanting"]..": "..L["Weapon"], "AtlasLootCrafting" },
+    ["EnchantingShield1"] = { L["Enchanting"]..": "..L["Shield"], "AtlasLootCrafting" },
+    ["EnchantingMisc1"] = { L["Enchanting"]..": "..L["Misc"], "AtlasLootCrafting" },
+    --Engineering
+    ["EngineeringApprentice1"] = { L["Engineering"]..": "..L["Apprentice"], "AtlasLootCrafting" },
+    ["EngineeringJourneyman1"] = { L["Engineering"]..": "..L["Journeyman"], "AtlasLootCrafting" },
+    ["EngineeringJourneyman2"] = { L["Engineering"]..": "..L["Journeyman"], "AtlasLootCrafting" },
+    ["EngineeringExpert1"] = { L["Engineering"]..": "..L["Expert"], "AtlasLootCrafting" },
+    ["EngineeringExpert2"] = { L["Engineering"]..": "..L["Expert"], "AtlasLootCrafting" },
+    ["EngineeringArtisan1"] = { L["Engineering"]..": "..L["Artisan"], "AtlasLootCrafting" },
+    ["EngineeringArtisan2"] = { L["Engineering"]..": "..L["Artisan"], "AtlasLootCrafting" },
+    ["Gnomish1"] = { L["Gnomish Engineering"], "AtlasLootCrafting" },
+    ["Goblin1"] = { L["Goblin Engineering"], "AtlasLootCrafting" },
+    ["EngineeringEquipment1"] = { L["Engineering"]..": "..L["Equipment"], "AtlasLootCrafting" },
+    ["EngineeringTrinkets1"] = { L["Engineering"]..": "..L["Trinkets"], "AtlasLootCrafting" },
+    ["EngineeringExplosives1"] = { L["Engineering"]..": "..L["Explosives"], "AtlasLootCrafting" },
+    ["EngineeringParts1"] = { L["Engineering"]..": "..L["Parts"], "AtlasLootCrafting" },
+    ["EngineeringMisc1"] = { L["Engineering"]..": "..L["Misc"], "AtlasLootCrafting" },
+    ["EngineeringMisc2"] = { L["Engineering"]..": "..L["Misc"], "AtlasLootCrafting" },
+    ["EngineeringMisc3"] = { L["Engineering"]..": "..L["Misc"], "AtlasLootCrafting" },
+    ["EngineeringWeapons1"] = { L["Engineering"]..": "..L["Misc"], "AtlasLootCrafting" },
+    --Leatherworking
+    ["LeatherApprentice1"] = { L["Leatherworking"]..": "..L["Apprentice"], "AtlasLootCrafting" },
+    ["LeatherJourneyman1"] = { L["Leatherworking"]..": "..L["Journeyman"], "AtlasLootCrafting" },
+    ["LeatherJourneyman2"] = { L["Leatherworking"]..": "..L["Journeyman"], "AtlasLootCrafting" },
+    ["LeatherExpert1"] = { L["Leatherworking"]..": "..L["Expert"], "AtlasLootCrafting" },
+    ["LeatherExpert2"] = { L["Leatherworking"]..": "..L["Expert"], "AtlasLootCrafting" },
+    ["LeatherArtisan1"] = { L["Leatherworking"]..": "..L["Artisan"], "AtlasLootCrafting" },
+    ["LeatherArtisan2"] = { L["Leatherworking"]..": "..L["Artisan"], "AtlasLootCrafting" },
+    ["LeatherArtisan3"] = { L["Leatherworking"]..": "..L["Artisan"], "AtlasLootCrafting" },
+    ["LeatherArtisan4"] = { L["Leatherworking"]..": "..L["Artisan"], "AtlasLootCrafting" },
+    ["Dragonscale1"] = { L["Dragonscale Leatherworking"], "AtlasLootCrafting" },
+    ["Elemental1"] = { L["Elemental Leatherworking"], "AtlasLootCrafting" },
+    ["Tribal1"] = { L["Tribal Leatherworking"], "AtlasLootCrafting" },
+    ["LeatherHelm1"] = { L["Leatherworking"]..": "..L["Helm"], "AtlasLootCrafting" },
+    ["LeatherShoulders1"] = { L["Leatherworking"]..": "..L["Shoulders"], "AtlasLootCrafting" },
+    ["LeatherCloak1"] = { L["Leatherworking"]..": "..L["Cloak"], "AtlasLootCrafting" },
+    ["LeatherChest1"] = { L["Leatherworking"]..": "..L["Chest"], "AtlasLootCrafting" },
+    ["LeatherChest2"] = { L["Leatherworking"]..": "..L["Chest"], "AtlasLootCrafting" },
+    ["LeatherBracers1"] = { L["Leatherworking"]..": "..L["Bracers"], "AtlasLootCrafting" },
+    ["LeatherGloves1"] = { L["Leatherworking"]..": "..L["Gloves"], "AtlasLootCrafting" },
+    ["LeatherGloves2"] = { L["Leatherworking"]..": "..L["Gloves"], "AtlasLootCrafting" },
+    ["LeatherBelt1"] = { L["Leatherworking"]..": "..L["Belt"], "AtlasLootCrafting" },
+    ["LeatherPants1"] = { L["Leatherworking"]..": "..L["Pants"], "AtlasLootCrafting" },
+    ["LeatherPants2"] = { L["Leatherworking"]..": "..L["Pants"], "AtlasLootCrafting" },
+    ["LeatherBoots1"] = { L["Leatherworking"]..": "..L["Boots"], "AtlasLootCrafting" },
+    ["LeatherBags1"] = { L["Leatherworking"]..": "..L["Bags"], "AtlasLootCrafting" },
+    ["LeatherMisc1"] = { L["Leatherworking"]..": "..L["Misc"], "AtlasLootCrafting" },
+    --Mining
+    ["Mining1"] = { L["Mining"], "AtlasLootCrafting" },
+    ["Smelting1"] = { L["Smelting"], "AtlasLootCrafting" },
+    ["Herbalism1"] = { L["Herbalism"], "AtlasLootCrafting" },
+    ["Herbalism2"] = { L["Herbalism"], "AtlasLootCrafting" },
+    --Tailoring
+    ["TailoringApprentice1"] = { L["Tailoring"]..": "..L["Apprentice"], "AtlasLootCrafting" },
+    ["TailoringApprentice2"] = { L["Tailoring"]..": "..L["Apprentice"], "AtlasLootCrafting" },
+    ["TailoringJourneyman1"] = { L["Tailoring"]..": "..L["Journeyman"], "AtlasLootCrafting" },
+    ["TailoringJourneyman2"] = { L["Tailoring"]..": "..L["Journeyman"], "AtlasLootCrafting" },
+    ["TailoringExpert1"] = { L["Tailoring"]..": "..L["Expert"], "AtlasLootCrafting" },
+    ["TailoringExpert2"] = { L["Tailoring"]..": "..L["Expert"], "AtlasLootCrafting" },
+    ["TailoringExpert3"] = { L["Tailoring"]..": "..L["Expert"], "AtlasLootCrafting" },
+    ["TailoringArtisan1"] = { L["Tailoring"]..": "..L["Artisan"], "AtlasLootCrafting" },
+    ["TailoringArtisan2"] = { L["Tailoring"]..": "..L["Artisan"], "AtlasLootCrafting" },
+    ["TailoringArtisan3"] = { L["Tailoring"]..": "..L["Artisan"], "AtlasLootCrafting" },
+    ["TailoringArtisan4"] = { L["Tailoring"]..": "..L["Artisan"], "AtlasLootCrafting" },
+    ["TailoringArtisan5"] = { L["Tailoring"]..": "..L["Artisan"], "AtlasLootCrafting" },
+    ["TailoringHelm1"] = { L["Tailoring"]..": "..L["Helm"], "AtlasLootCrafting" },
+    ["TailoringShoulders1"] = { L["Tailoring"]..": "..L["Shoulders"], "AtlasLootCrafting" },
+    ["TailoringCloak1"] = { L["Tailoring"]..": "..L["Cloak"], "AtlasLootCrafting" },
+    ["TailoringChest1"] = { L["Tailoring"]..": "..L["Chest"], "AtlasLootCrafting" },
+    ["TailoringChest2"] = { L["Tailoring"]..": "..L["Chest"], "AtlasLootCrafting" },
+    ["TailoringBracers1"] = { L["Tailoring"]..": "..L["Bracers"], "AtlasLootCrafting" },
+    ["TailoringGloves1"] = { L["Tailoring"]..": "..L["Gloves"], "AtlasLootCrafting" },
+    ["TailoringGloves2"] = { L["Tailoring"]..": "..L["Gloves"], "AtlasLootCrafting" },
+    ["TailoringBelt1"] = { L["Tailoring"]..": "..L["Belt"], "AtlasLootCrafting" },
+    ["TailoringPants1"] = { L["Tailoring"]..": "..L["Pants"], "AtlasLootCrafting" },
+    ["TailoringBoots1"] = { L["Tailoring"]..": "..L["Boots"], "AtlasLootCrafting" },
+    ["TailoringBags1"] = { L["Tailoring"]..": "..L["Bags"], "AtlasLootCrafting" },
+    ["TailoringShirt1"] = { L["Tailoring"]..": "..L["Shirt"], "AtlasLootCrafting" },
+    ["TailoringMisc1"] = { L["Tailoring"]..": "..L["Misc"], "AtlasLootCrafting" },
+    --Jewelcrafting
+    ["JewelcraftingApprentice1"] = { L["Jewelcrafting"]..": "..L["Apprentice"], "AtlasLootCrafting" },
+    ["JewelcraftingJourneyman1"] = { L["Jewelcrafting"]..": "..L["Journeyman"], "AtlasLootCrafting" },
+    ["JewelcraftingJourneyman2"] = { L["Jewelcrafting"]..": "..L["Journeyman"], "AtlasLootCrafting" },
+    ["JewelcraftingExpert1"] = { L["Jewelcrafting"]..": "..L["Expert"], "AtlasLootCrafting" },
+    ["JewelcraftingExpert2"] = { L["Jewelcrafting"]..": "..L["Expert"], "AtlasLootCrafting" },
+    ["JewelcraftingExpert3"] = { L["Jewelcrafting"]..": "..L["Expert"], "AtlasLootCrafting" },
+    ["JewelcraftingArtisan1"] = { L["Jewelcrafting"]..": "..L["Artisan"], "AtlasLootCrafting" },
+    ["JewelcraftingArtisan2"] = { L["Jewelcrafting"]..": "..L["Artisan"], "AtlasLootCrafting" },
+    ["JewelcraftingArtisan3"] = { L["Jewelcrafting"]..": "..L["Artisan"], "AtlasLootCrafting" },
+    ["JewelcraftingGemstones1"] = { L["Jewelcrafting"]..": "..L["Gemstones"], "AtlasLootCrafting" },
+    ["JewelcraftingRings1"] = { L["Jewelcrafting"]..": "..L["Rings"], "AtlasLootCrafting" },
+    ["JewelcraftingRings2"] = { L["Jewelcrafting"]..": "..L["Rings"], "AtlasLootCrafting" },
+    ["JewelcraftingAmulets1"] = { L["Jewelcrafting"]..": "..L["Amulets"], "AtlasLootCrafting" },
+    ["JewelcraftingAmulets2"] = { L["Jewelcrafting"]..": "..L["Amulets"], "AtlasLootCrafting" },
+    ["JewelcraftingHelm1"] = { L["Jewelcrafting"]..": "..L["Head"], "AtlasLootCrafting" },
+    ["JewelcraftingBracers1"] = { L["Jewelcrafting"]..": "..L["Bracers"], "AtlasLootCrafting" },
+    ["JewelcraftingOffHands1"] = { L["Jewelcrafting"]..": "..L["Off Hand"], "AtlasLootCrafting" },
+    ["JewelcraftingStaves1"] = { L["Jewelcrafting"]..": "..L["Staff"], "AtlasLootCrafting" },
+    ["JewelcraftingTrinkets1"] = { L["Jewelcrafting"]..": "..L["Trinkets"], "AtlasLootCrafting" },
+    ["JewelcraftingMisc1"] = { L["Jewelcrafting"]..": "..L["Misc"], "AtlasLootCrafting" },
+    ["JewelcraftingGemology1"] = { L["Jewelcrafting"]..": "..L["Gemology"], "AtlasLootCrafting" },
+    ["JewelcraftingGoldsmithing1"] = { L["Jewelcrafting"]..": "..L["Goldsmithing"], "AtlasLootCrafting" },
+    --Cooking
+    ["CookingApprentice1"] = { L["Cooking"]..": "..L["Apprentice"], "AtlasLootCrafting" },
+    ["CookingJourneyman1"] = { L["Cooking"]..": "..L["Journeyman"], "AtlasLootCrafting" },
+    ["CookingExpert1"] = { L["Cooking"]..": "..L["Expert"], "AtlasLootCrafting" },
+    ["CookingArtisan1"] = { L["Cooking"]..": "..L["Artisan"], "AtlasLootCrafting" },
+    --FirstAid
+    ["FirstAid1"] = { L["First Aid"], "AtlasLootCrafting" },
+    --Survival
+    ["SurvivalApprentice1"] = { L["Survival"], "AtlasLootCrafting" },
+    ["SurvivalJourneyman1"] = { L["Survival"], "AtlasLootCrafting" },
+    ["SurvivalExpert1"] = { L["Survival"], "AtlasLootCrafting" },
+    ["SurvivalArtisan1"] = { L["Survival"], "AtlasLootCrafting" },
+    ["Gardening1"] = { L["Gardening"], "AtlasLootCrafting" },
+    --Poisons
+    ["Poisons1"] = { L["Poisons"], "AtlasLootCrafting" },
+    -----------
+    --- PvP ---
+    -----------
+    --Blood Ring
+    ["BRRepFriendly"] = { L["Blood Ring"].." - "..L["Friendly"], "AtlasLootBGItems" },
+    ["BRRepHonored"] = { L["Blood Ring"].." - "..L["Honored"], "AtlasLootBGItems" },
+    ["BRRepRevered"] = { L["Blood Ring"].." - "..L["Revered"], "AtlasLootBGItems" },
+    ["BRRepExalted"] = { L["Blood Ring"].." - "..L["Exalted"], "AtlasLootBGItems" },
+    ["BRRepTokens"] = { L["Blood Ring"].." - "..L["Token of Blood Rewards"], "AtlasLootBGItems" },
+    --Alterac Valley
+    ["AVRepFriendly"] = { L["Alterac Valley"].." - "..L["Friendly"], "AtlasLootBGItems" },
+    ["AVRepHonored"] = { L["Alterac Valley"].." - "..L["Honored"], "AtlasLootBGItems" },
+    ["AVRepRevered"] = { L["Alterac Valley"].." - "..L["Revered"], "AtlasLootBGItems" },
+    ["AVRepExalted"] = { L["Alterac Valley"].." - "..L["Exalted"], "AtlasLootBGItems" },
+    ["AVKorrak"] = { L["Alterac Valley"].." - "..L["Korrak the Bloodrager"], "AtlasLootBGItems" },
+    ["AVLokholarIvus"] = { L["Alterac Valley"].." - "..L["Ivus & Lokholar"], "AtlasLootBGItems" },
+    --Arathi Basin
+    ["ABRepFriendly"] = { L["Arathi Basin"].." - "..L["Friendly"], "AtlasLootBGItems" },
+    ["ABRepHonored2029"] = { L["Arathi Basin"].." - "..L["Honored"], "AtlasLootBGItems" },
+    ["ABRepHonored3039"] = { L["Arathi Basin"].." - "..L["Honored"], "AtlasLootBGItems" },
+    ["ABRepHonored4049"] = { L["Arathi Basin"].." - "..L["Honored"], "AtlasLootBGItems" },
+    ["ABRepHonored5059"] = { L["Arathi Basin"].." - "..L["Honored"], "AtlasLootBGItems" },
+    ["ABRepRevered2029"] = { L["Arathi Basin"].." - "..L["Revered"], "AtlasLootBGItems" },
+    ["ABRepRevered3039"] = { L["Arathi Basin"].." - "..L["Revered"], "AtlasLootBGItems" },
+    ["ABRepRevered4049"] = { L["Arathi Basin"].." - "..L["Revered"], "AtlasLootBGItems" },
+    ["ABRepRevered5059"] = { L["Arathi Basin"].." - "..L["Revered"], "AtlasLootBGItems" },
+    ["ABRepExalted"] = { L["Arathi Basin"].." - "..L["Exalted"], "AtlasLootBGItems" },
+    --Warsong Gulch
+    ["WSGRepFriendly"] = { L["Warsong Gulch"].." - "..L["Friendly"], "AtlasLootBGItems" },
+    ["WSGRepHonored1019"] = { L["Warsong Gulch"].." - "..L["Honored"], "AtlasLootBGItems" },
+    ["WSGRepHonored2029"] = { L["Warsong Gulch"].." - "..L["Honored"], "AtlasLootBGItems" },
+    ["WSGRepHonored3039"] = { L["Warsong Gulch"].." - "..L["Honored"], "AtlasLootBGItems" },
+    ["WSGRepHonored4049"] = { L["Warsong Gulch"].." - "..L["Honored"], "AtlasLootBGItems" },
+    ["WSGRepHonored5059"] = { L["Warsong Gulch"].." - "..L["Honored"], "AtlasLootBGItems" },
+    ["WSGRepRevered1019"] = { L["Warsong Gulch"].." - "..L["Revered"], "AtlasLootBGItems" },
+    ["WSGRepRevered2029"] = { L["Warsong Gulch"].." - "..L["Revered"], "AtlasLootBGItems" },
+    ["WSGRepRevered3039"] = { L["Warsong Gulch"].." - "..L["Revered"], "AtlasLootBGItems" },
+    ["WSGRepRevered4049"] = { L["Warsong Gulch"].." - "..L["Revered"], "AtlasLootBGItems" },
+    ["WSGRepRevered5059"] = { L["Warsong Gulch"].." - "..L["Revered"], "AtlasLootBGItems" },
+    ["WSGRepExalted4049"] = { L["Warsong Gulch"].." - "..L["Exalted"], "AtlasLootBGItems" },
+    ["WSGRepExalted5059"] = { L["Warsong Gulch"].." - "..L["Exalted"], "AtlasLootBGItems" },
+    ["WSGRepExalted60"] = { L["Warsong Gulch"].." - "..L["Exalted"], "AtlasLootBGItems" },
+    --Misc Other PvP
+    ["PvP60Accessories1"] = { L["PvP Accessories"], "AtlasLootGeneralPvPItems" },
+    ["PvP60Accessories2"] = { L["PvP Accessories"], "AtlasLootGeneralPvPItems" },
+    ["PvP60Accessories3"] = { L["PvP Accessories"], "AtlasLootGeneralPvPItems" },
+    ["PvP60Accessories4"] = { L["PvP Accessories"], "AtlasLootGeneralPvPItems" },
+    ["PVPWeapons1"] = { L["PvP Weapons"], "AtlasLootGeneralPvPItems" },
+    ["PVPWeapons2"] = { L["PvP Weapons"], "AtlasLootGeneralPvPItems" },
+    ["PvPMountsPvP"] = { L["PvP Mounts"], "AtlasLootGeneralPvPItems" },
+    --Level 60 PvP Sets
+    ["PVPDruid"] = { L["PvP"].." "..L["Rank 7-13"], "AtlasLootGeneralPvPItems" },
+    ["PVPHunter"] = { L["PvP"].." "..L["Rank 7-13"], "AtlasLootGeneralPvPItems" },
+    ["PVPMage"] = { L["PvP"].." "..L["Rank 7-13"], "AtlasLootGeneralPvPItems" },
+    ["PVPPaladin"] = { L["PvP"].." "..L["Rank 7-13"], "AtlasLootGeneralPvPItems" },
+    ["PVPPriest"] = { L["PvP"].." "..L["Rank 7-13"], "AtlasLootGeneralPvPItems" },
+    ["PVPRogue"] = { L["PvP"].." "..L["Rank 7-13"], "AtlasLootGeneralPvPItems" },
+    ["PVPShaman"] = { L["PvP"].." "..L["Rank 7-13"], "AtlasLootGeneralPvPItems" },
+    ["PVPWarlock"] = { L["PvP"].." "..L["Rank 7-13"], "AtlasLootGeneralPvPItems" },
+    ["PVPWarrior"] = { L["PvP"].." "..L["Rank 7-13"], "AtlasLootGeneralPvPItems" },
+    -------------
+    --- Menus ---
+    -------------
+    ["MAINMENU"] = { L["Main Menu"], "MENUS"},
+    ["RARESPAWNSMENU1"] = { L["Rare Spawns"], "MENUS"},
+    ["RARESPAWNSMENU2"] = { L["Rare Spawns"], "MENUS"},
+    ["DUNGEONSMENU1"] = { L["Dungeons & Raids"], "MENUS" },
+    ["DUNGEONSMENU2"] = { L["Dungeons & Raids"], "MENUS" },
+    ["PVPMENU"] = { L["PvP Rewards"], "MENUS" },
+    ["PVPSET"] = { L["PvP Armor Sets"], "MENUS" },
+    ["AVRepMenu"] = { L["Alterac Valley"], "MENUS" },
+    ["ABRepMenu"] = { L["Arathi Basin"], "MENUS" },
+    ["WSGRepMenu"] = { L["Warsong Gulch"], "MENUS" },
+    ["BRRepMenu"] = { L["Blood Ring"], "MENUS" },
+    ["PRE60SET"] = { L["Sets"], "MENUS" },
+    ["ZGSET"] = { L["Zul'Gurub Sets"], "MENUS" },
+    ["AQ20SET"] = { L["Ruins of Ahn'Qiraj Sets"], "MENUS" },
+    ["AQ40SET"] = { L["Temple of Ahn'Qiraj Sets"], "MENUS" },
+    ["KARASET"] = { L["Karazhan Sets"], "MENUS" },
+    ["T0SET"] = { L["Dungeon Sets"], "MENUS" },
+    ["T1SET"] = { L["Tier 1 Sets"], "MENUS" },
+    ["T2SET"] = { L["Tier 2 Sets"], "MENUS" },
+    ["T3SET"] = { L["Tier 3 Sets"], "MENUS" },
+    ["TMHSET"] = { L["Timbermaw Hold"].." "..L["Sets"], "MENUS" },
+    ["REPMENU"] = { L["Factions"], "MENUS" },
+    ["SETMENU"] = { L["Sets"], "MENUS" },
+    ["WORLDEVENTMENU"] = { L["World Events"], "MENUS" },
+    ["ALCHEMYMENU"] = { L["Alchemy"], "MENUS" },
+    ["CRAFTSET"] = { L["Crafted Sets"], "MENUS" },
+    ["CRAFTSET2"] = { L["Crafted Sets"], "MENUS" },
+    ["CRAFTINGMENU"] = { L["Crafting"], "MENUS" },
+    ["SMITHINGMENU"] = { L["Blacksmithing"], "MENUS" },
+    ["ENCHANTINGMENU"] = { L["Enchanting"], "MENUS" },
+    ["ENGINEERINGMENU"] = { L["Engineering"], "MENUS" },
+    ["LEATHERWORKINGMENU"] = { L["Leatherworking"], "MENUS" },
+    ["TAILORINGMENU"] = { L["Tailoring"], "MENUS" },
+    ["FIRSTAIDMENU"] = { L["First Aid"], "MENUS" },
+    ["JEWELCRAFTMENU"] = { L["Jewelcrafting"], "MENUS" },
+    ["WORLDBOSSMENU"] = { L["World Bosses"], "MENUS" },
+    -- Other
+    ["WishList"] = { L["WishList"], "AtlasLootCharDB" },
+    ["SearchResult"] = { L["Search"], "AtlasLootCharDB" },
+}
+
+AtlasLoot_TableNamesBoss = {
+    ["Keys"] = {
+        ["VanillaKeys"] = { L["Keys"], "AtlasLootItems" },
+    },
+    ["Timbermaw Hold"] = {
+        ["TMHKarrsh"] = { L["Karrsh the Sentinel"], "AtlasLootItems" },
+        ["TMHRotgrowl"] = { L["Rotgrowl"], "AtlasLootItems" },
+        ["TMHLoktanag"] = { L["Loktanag the Vile"], "AtlasLootItems" },
+        ["TMHOrmanos"] = { L["Ormanos the Cracked"], "AtlasLootItems" },
+        ["TMHPartath"] = { L["Chieftain Partath"], "AtlasLootItems" },
+        ["TMHKronn"] = { L["Archdruid Kronn"], "AtlasLootItems" },
+        ["TMHSelenaxx"] = { L["Selenaxx Foulheart"], "AtlasLootItems" },
+        ["TMHTrioch"] = { L["Trioch the Devourer"], "AtlasLootItems" },
+        ["TMHUrsol"] = { L["Ursol"], "AtlasLootItems" },
+        ["TMHPerotharn"] = { L["Peroth'arn"], "AtlasLootItems" },
+    },
+    ["Frostmane Hollow"] = {
+        ["FMHTansha"] = { L["Tan'sha the Sleek"], "AtlasLootItems" },
+        ["FMHKanza"] = { L["Kan'za the Seer"], "AtlasLootItems" },
+        ["FMHBattlemaster"] = { L["Battlemaster Ubukaz"], "AtlasLootItems" },
+        ["FMHHailar"] = { L["Hailar the Frigid"], "AtlasLootItems" },
+    },
+    ["Windhorn Canyon"] = {
+        ["WHCPathun"] = { L["Pathun Duskhide"], "AtlasLootItems" },
+        ["WHCAhgktos"] = { L["Ahgk'tos the Pure"], "AtlasLootItems", },
+        ["WHCAmbassador"] = { L["Ambassador Vortalus"], "AtlasLootItems", },
+        ["WHCWalgan"] = { L["Walgan Bloodcaller"], "AtlasLootItems", },
+        ["WHCBonespeaker"] = { L["Bonespeaker Narlgom"], "AtlasLootItems", },
+        ["WHCProphet"] = { L["Prophet Stormhoof"], "AtlasLootItems", },
+        ["WHCChieftan"] = { L["Chieftain Shalk Blackwind"], "AtlasLootItems" },
+    },
+    ["Blackfathom Deeps"] = {
+        ["BFDGhamoora"] = { L["Ghamoo-ra"], "AtlasLootItems" },
+        ["BFDLadySarevess"] = { L["Lady Sarevess"], "AtlasLootItems" },
+        ["BFDGelihast"] = { L["Gelihast"], "AtlasLootItems" },
+        ["BFDBaronAquanis"] = { L["Baron Aquanis"], "AtlasLootItems" },
+        ["BFDVelthelaxx"] = { L["Velthelaxx the Defiler"], "AtlasLootItems" },
+        ["BFDTwilightLordKelris"] = { L["Twilight Lord Kelris"], "AtlasLootItems" },
+        ["BFDOldSerrakis"] = { L["Old Serra'kis"], "AtlasLootItems" },
+        ["BFDAkumai"] = { L["Aku'mai"], "AtlasLootItems" },
+        ["BFDTrash"] = { L["Trash Mobs"].." ("..L["Blackfathom Deeps"]..")", "AtlasLootItems" },
+    },
+    ["Blackrock Mountain"] = {
+        ["BRMScarshieldQuartermaster"] = { L["Scarshield Quartermaster"], "AtlasLootItems" },
+        ["BRDPyron"] = { L["Overmaster Pyron"], "AtlasLootItems" },
+    },
+    ["Blackrock Depths"] = {
+        ["BRDLordRoccor"] = { L["Lord Roccor"], "AtlasLootItems" },
+        ["BRDHighInterrogatorGerstahn"] = { L["High Interrogator Gerstahn"], "AtlasLootItems" },
+        ["BRDAnubshiah"] = { L["Anub'shiah"], "AtlasLootItems" },
+        ["BRDEviscerator"] = { L["Eviscerator"], "AtlasLootItems" },
+        ["BRDGorosh"] = { L["Gorosh the Dervish"], "AtlasLootItems" },
+        ["BRDGrizzle"] = { L["Grizzle"], "AtlasLootItems" },
+        ["BRDHedrum"] = { L["Hedrum the Creeper"], "AtlasLootItems" },
+        ["BRDOkthor"] = { L["Ok'thor the Breaker"], "AtlasLootItems" },
+        ["BRDTheldren"] = { L["Theldren"], "AtlasLootItems" },
+        ["BRDHoundmaster"] = { L["Houndmaster Grebmar"], "AtlasLootItems" },
+        ["BRDForgewright"] = { L["Monument of Franclorn Forgewright"], "AtlasLootItems" },
+        ["BRDPyromancerLoregrain"] = { L["Pyromancer Loregrain"].." ("..L["Rare"]..")", "AtlasLootItems" },
+        ["BRDTheVault"] = { L["The Vault"], "AtlasLootItems" },
+        ["BRDWarderStilgiss"] = { L["Warder Stilgiss"].." ("..L["Rare"]..")", "AtlasLootItems" },
+        ["BRDVerek"] = { L["Verek"].." ("..L["Rare"]..")", "AtlasLootItems" },
+        ["BRDFineousDarkvire"] = { L["Fineous Darkvire"], "AtlasLootItems" },
+        ["BRDLordIncendius"] = { L["Lord Incendius"], "AtlasLootItems" },
+        ["BRDBaelGar"] = { L["Bael'Gar"], "AtlasLootItems" },
+        ["BRDGeneralAngerforge"] = { L["General Angerforge"], "AtlasLootItems" },
+        ["BRDGolemLordArgelmach"] = { L["Golem Lord Argelmach"], "AtlasLootItems" },
+        ["BRDGuzzler"] = { L["The Grim Guzzler"], "AtlasLootItems" },
+        ["BRDFlamelash"] = { L["Ambassador Flamelash"], "AtlasLootItems" },
+        ["BRDPanzor"] = { L["Panzor the Invincible"].." ("..L["Rare"]..")", "AtlasLootItems" },
+        ["BRDTomb"] = { L["Summoner's Tomb"], "AtlasLootItems" },
+        ["BRDLyceum"] = { L["Shadowforge Flame Keeper"], "AtlasLootItems" },
+        ["BRDMagmus"] = { L["Magmus"], "AtlasLootItems" },
+        ["BRDPrincess"] = { L["Princess Moira Bronzebeard"], "AtlasLootItems" },
+        ["BRDEmperorDagranThaurissan"] = { L["Emperor Dagran Thaurissan"], "AtlasLootItems" },
+        ["BRDBSPlans"] = { L["Blacksmithing Plans"].." ("..L["Blackrock Depths"]..")", "AtlasLootItems" },
+        ["BRDTrash"] = { L["Trash Mobs"].." ("..L["Blackrock Depths"]..")", "AtlasLootItems" },
+    },
+    ["Lower Blackrock Spire"] = {
+        ["LBRSSpirestoneButcher"] = { L["Spirestone Butcher"].." ("..L["Rare"]..")", "AtlasLootItems" },
+        ["LBRSPike"] = { L["Roughshod Pike"], "AtlasLootItems" },
+        ["LBRSOmokk"] = { L["Highlord Omokk"], "AtlasLootItems" },
+        ["LBRSSpirestoneBattleLord"] = { L["Spirestone Battle Lord"].." ("..L["Rare"]..")", "AtlasLootItems" },
+        ["LBRSSpirestoneLordMagus"] = { L["Spirestone Lord Magus"].." ("..L["Rare"]..")", "AtlasLootItems" },
+        ["LBRSVosh"] = { L["Shadow Hunter Vosh'gajin"], "AtlasLootItems" },
+        ["LBRSVoone"] = { L["War Master Voone"], "AtlasLootItems" },
+        ["LBRSGrayhoof"] = { L["Mor Grayhoof"].." ("..L["Summon"]..")", "AtlasLootItems" },
+        ["LBRSGrimaxe"] = { L["Bannok Grimaxe"].." ("..L["Rare"]..")", "AtlasLootItems" },
+        ["LBRSSmolderweb"] = { L["Mother Smolderweb"], "AtlasLootItems" },
+        ["LBRSCrystalFang"] = { L["Crystal Fang"].." ("..L["Rare"]..")", "AtlasLootItems" },
+        ["LBRSHumanRemains"] = { L["Human Remains"], "AtlasLootItems" },
+        ["LBRSDoomhowl"] = { L["Urok Doomhowl"].." ("..L["Summon"]..")", "AtlasLootItems" },
+        ["LBRSZigris"] = { L["Quartermaster Zigris"], "AtlasLootItems" },
+        ["LBRSHalycon"] = { L["Halycon"], "AtlasLootItems" },
+        ["LBRSSlavener"] = { L["Gizrul the Slavener"], "AtlasLootItems" },
+        ["LBRSBashguud"] = { L["Ghok Bashguud"].." ("..L["Rare"]..")", "AtlasLootItems" },
+        ["LBRSWyrmthalak"] = { L["Overlord Wyrmthalak"], "AtlasLootItems" },
+        ["LBRSFelguard"] = { L["Burning Felguard"].." ("..L["Rare"]..")", "AtlasLootItems" },
+        ["LBRSTrash"] = { L["Trash Mobs"].." ("..L["Lower Blackrock Spire"]..")", "AtlasLootItems" },
+    },
+    ["Upper Blackrock Spire"] = {
+        ["UBRSEmberseer"] = { L["Pyroguard Emberseer"], "AtlasLootItems" },
+        ["UBRSSolakar"] = { L["Solakar Flamewreath"], "AtlasLootItems" },
+        ["UBRSFlame"] = { L["Father Flame"], "AtlasLootItems" },
+        ["UBRSRunewatcher"] = { L["Jed Runewatcher"].." ("..L["Rare"]..")", "AtlasLootItems" },
+        ["UBRSAnvilcrack"] = { L["Goraluk Anvilcrack"].." ("..L["Rare"]..")", "AtlasLootItems" },
+        ["UBRSRend"] = { L["Warchief Rend Blackhand"], "AtlasLootItems" },
+        ["UBRSGyth"] = { L["Gyth"], "AtlasLootItems" },
+        ["UBRSBeast"] = { L["The Beast"], "AtlasLootItems" },
+        ["UBRSValthalak"] = { L["Lord Valthalak"].." ("..L["Summon"]..")", "AtlasLootItems" },
+        ["UBRSDrakkisath"] = { L["General Drakkisath"], "AtlasLootItems" },
+        ["UBRSTrash"] = { L["Trash Mobs"].." ("..L["Upper Blackrock Spire"]..")", "AtlasLootItems" },
+    },
+    ["Blackwing Lair"] = {
+        ["BWLRazorgore"] = { L["Razorgore the Untamed"], "AtlasLootItems" },
+        ["BWLVaelastrasz"] = { L["Vaelastrasz the Corrupt"], "AtlasLootItems" },
+        ["BWLLashlayer"] = { L["Broodlord Lashlayer"], "AtlasLootItems" },
+        ["BWLFiremaw"] = { L["Firemaw"], "AtlasLootItems" },
+        ["BWLEzzel"] = { L["Ezzel Darkbrewer"], "AtlasLootItems" },
+        ["BWLEbonroc"] = { L["Ebonroc"], "AtlasLootItems" },
+        ["BWLFlamegor"] = { L["Flamegor"], "AtlasLootItems" },
+        ["BWLChromaggus"] = { L["Chromaggus"], "AtlasLootItems" },
+        ["BWLNefarian"] = { L["Nefarian"], "AtlasLootItems" },
+        ["BWLTrashMobs"] = { L["Trash Mobs"].." ("..L["Blackwing Lair"]..")", "AtlasLootItems" },
+    },
+    ["The Deadmines Entrance"] = {
+        ["DMMarisaduPaige"] = { L["Marisa du'Paige"].." ("..L["Rare"]..")", "AtlasLootItems" },
+        ["DMBrainwashedNoble"] = { L["Brainwashed Noble"].." ("..L["Rare"]..")", "AtlasLootItems" },
+        ["DMForemanThistlenettle"] = { L["Foreman Thistlenettle"], "AtlasLootItems" },
+    },
+    ["Hateforge Quarry"] = {
+        ["HQHighForemanBargulBlackhammer"] = { L["High Foreman Bargul Blackhammer"], "AtlasLootItems" },
+        ["HQEngineerFiggles"] = { L["Engineer Figgles"], "AtlasLootItems" },
+        ["HQCorrosis"] = { L["Corrosis"], "AtlasLootItems" },
+        ["HQHatereaverAnnihilator"] = { L["Hatereaver Annihilator"], "AtlasLootItems" },
+        ["HQHargeshDoomcaller"] = { L["Har'gesh Doomcaller"], "AtlasLootItems" },
+        ["HQTrash"] = { L["Trash Mobs"], "AtlasLootItems" },
+    },
+    ["The Crescent Grove"] = {
+        ["TCGGrovetenderEngryss"] = { L["Grovetender Engryss"], "AtlasLootItems" },
+        ["TCGKeeperRanathos"] = { L["Keeper Ranathos"], "AtlasLootItems" },
+        ["TCGHighPriestessAlathea"] = { L["High Priestess A'lathea"], "AtlasLootItems" },
+        ["TCGFenektistheDeceiver"] = { L["Fenektis the Deceiver"], "AtlasLootItems" },
+        ["TCGMasterRaxxieth"] = { L["Master Raxxieth"], "AtlasLootItems" },
+        ["TCGTrash"] = { L["Trash Mobs"], "AtlasLootItems" },
+    },
+    ["Karazhan Crypt"] = {
+        ["KCMarrowspike"] = { L["Marrowspike"], "AtlasLootItems" },
+        ["KCHivaxxis"] = { L["Hivaxxis"], "AtlasLootItems" },
+        ["KCCorpsemuncher"] = { L["Corpsemuncher"], "AtlasLootItems" },
+        ["KCGuardCaptainGort"] = { L["Guard Captain Gort"], "AtlasLootItems" },
+        ["KCArchlichEnkhraz"] = { L["Archlich Enkhraz"], "AtlasLootItems" },
+        ["KCCommanderAndreon"] = { L["Commander Andreon"], "AtlasLootItems" },
+        ["KCAlarus"] = { L["Alarus"], "AtlasLootItems" },
+        ["KCTreasure"] = { L["Half-Buried Treasure Chest"], "AtlasLootItems" },
+        ["KCTrash"] = { L["Trash Mobs"], "AtlasLootItems" },
+    },
+    ["Caverns of Time: Black Morass"] = {
+        ["COTBMChronar"] = { L["Chronar"], "AtlasLootItems" },
+        ["COTBMEpidamu"] = { L["Epidamu"], "AtlasLootItems" },
+        ["COTBMDriftingAvatar"] = { L["Drifting Avatar of Sand"], "AtlasLootItems" },
+        ["COTBMTimeLordEpochronos"] = { L["Time-Lord Epochronos"], "AtlasLootItems" },
+        ["COTBMMossheart"] = { L["Mossheart"], "AtlasLootItems" },
+        ["COTBMRotmaw"] = { L["Rotmaw"], "AtlasLootItems" },
+        ["COTBMAntnormi"] = { L["Antnormi"], "AtlasLootItems" },
+        ["COTTrash"] = { L["Trash Mobs"], "AtlasLootItems" },
+        ["COTBMInfiniteChromie"] = { L["Infinite Chromie"], "AtlasLootItems" },
+    },
+    ["Stormwind Vault"] = {
+        ["SWVAszoshGrimflame"] = { L["Aszosh Grimflame"], "AtlasLootItems" },
+        ["SWVThamGrarr"] = { L["Tham'Grarr"], "AtlasLootItems" },
+        ["SWVBlackBride"] = { L["Black Bride"], "AtlasLootItems" },
+        ["SWVDamian"] = { L["Damian"], "AtlasLootItems" },
+        ["SWVVolkanCruelblade"] = { L["Volkan Cruelblade"], "AtlasLootItems" },
+        ["SWVVaultArmoryEquipment"] = { L["Arc'tiras"], "AtlasLootItems" },
+        ["SWVTrash"] = { L["Trash Mobs"], "AtlasLootItems" },
+    },
+    ["The Deadmines"] = {
+        ["DMJaredVoss"] = { L["Jared Voss"], "AtlasLootItems" },
+        ["DMRhahkZor"] = { L["Rhahk'Zor"], "AtlasLootItems" },
+        ["DMMinerJohnson"] = { L["Miner Johnson"].." ("..L["Rare"]..")", "AtlasLootItems" },
+        ["DMSneed"] = { L["Sneed"], "AtlasLootItems" },
+        ["DMSneedsShredder"] = { L["Sneed's Shredder"], "AtlasLootItems" },
+        ["DMGilnid"] = { L["Gilnid"], "AtlasLootItems" },
+        ["DMHarvester"] = { L["Masterpiece Harvester"], "AtlasLootItems" },
+        ["DMDefiasGunpowder"] = { L["Defias Gunpowder"], "AtlasLootItems" },
+        ["DMMrSmite"] = { L["Mr. Smite"], "AtlasLootItems" },
+        ["DMCookie"] = { L["Cookie"], "AtlasLootItems" },
+        ["DMCaptainGreenskin"] = { L["Captain Greenskin"], "AtlasLootItems" },
+        ["DMVanCleef"] = { L["Edwin VanCleef"], "AtlasLootItems" },
+        ["DMTrash"] = { L["Trash Mobs"].." ("..L["The Deadmines"]..")", "AtlasLootItems" },
+    },
+    ["Dire Maul East"] = {
+        ["DMEPusillin"] = { L["Pusillin"], "AtlasLootItems" },
+        ["DMEZevrimThornhoof"] = { L["Zevrim Thornhoof"], "AtlasLootItems" },
+        ["DMEHydro"] = { L["Hydrospawn"], "AtlasLootItems" },
+        ["DMELethtendris"] = { L["Lethtendris"], "AtlasLootItems" },
+        ["DMEPimgib"] = { L["Pimgib"], "AtlasLootItems" },
+        ["DMEAlzzin"] = { L["Alzzin the Wildshaper"], "AtlasLootItems" },
+        ["DMEIsalien"] = { L["Isalien"], "AtlasLootItems" },
+        ["DMETrash"] = { L["Trash Mobs"].." ("..L["Dire Maul (East)"]..")", "AtlasLootItems" },
+        ["DMEShard"] = { L["Felvine Shard"], "AtlasLootItems" },
+        ["DMTome"] = { L["A Dusty Tome"], "AtlasLootItems" },
+        ["DMEBooks"] = { L["Dire Maul Books"], "AtlasLootItems" },
+    },
+    ["Dire Maul North"] = {
+        ["DMNGuardMoldar"] = { L["Guard Mol'dar"], "AtlasLootItems" },
+        ["DMNStomperKreeg"] = { L["Stomper Kreeg"], "AtlasLootItems" },
+        ["DMNGuardFengus"] = { L["Guard Fengus"], "AtlasLootItems" },
+        ["DMNThimblejack"] = { L["Knot Thimblejack"], "AtlasLootItems" },
+        ["DMNGuardSlipkik"] = { L["Guard Slip'kik"], "AtlasLootItems" },
+        ["DMNCaptainKromcrush"] = { L["Captain Kromcrush"], "AtlasLootItems" },
+        ["DMNChoRush"] = { L["Cho'Rush the Observer"], "AtlasLootItems" },
+        ["DMNKingGordok"] = { L["King Gordok"], "AtlasLootItems" },
+        ["DMNTrash"] = { L["Trash Mobs"].." ("..L["Dire Maul (North)"]..")", "AtlasLootItems" },
+        ["DMNTRIBUTERUN"] = { L["Tribute Chest"], "AtlasLootItems" },
+        ["DMNBooks"] = { L["Dire Maul Books"], "AtlasLootItems" },
+    },
+    ["Dire Maul West"] = {
+        ["DMWTendrisWarpwood"] = { L["Tendris Warpwood"], "AtlasLootItems" },
+        ["DMWIllyannaRavenoak"] = { L["Illyanna Ravenoak"], "AtlasLootItems" },
+        ["DMWMagisterKalendris"] = { L["Magister Kalendris"], "AtlasLootItems" },
+        ["DMWTsuzee"] = { L["Tsu'zee"].." ("..L["Rare"]..")", "AtlasLootItems" },
+        ["DMWRevanchion"] = { L["Revanchion"].." ("..L["Scourge Invasion"]..")", "AtlasLootItems" },
+        ["DMWImmolthar"] = { L["Immol'thar"], "AtlasLootItems" },
+        ["DMWHelnurath"] = { L["Lord Hel'nurath"].." ("..L["Rare"]..")", "AtlasLootItems" },
+        ["DMWPrinceTortheldrin"] = { L["Prince Tortheldrin"], "AtlasLootItems" },
+        ["DMWShendralarProvisioner"] = { L["Shen'dralar Provisioner"], "AtlasLootItems" },
+        ["DMWTrash"] = { L["Trash Mobs"].." ("..L["Dire Maul (West)"]..")", "AtlasLootItems" },
+        ["DMWBooks"] = { L["Dire Maul Books"], "AtlasLootItems" },
+    },
+    ["Gnomeregan Entrance"] = {
+        ["GnNamdoBizzfizzle"] = { L["Namdo Bizzfizzle"], "AtlasLootItems" },
+        ["GnTechbot"] = { L["Techbot"], "AtlasLootItems" },
+        ["GnPunchographA"] = { L["Matrix Punchograph 3005-A"], "AtlasLootItems" },
+        ["GnOutsideTrash"] = { L["Trash Mobs"].." ("..L["Gnomeregan"].." "..L["Entrance"]..")", "AtlasLootItems" },
+    },
+    ["Gnomeregan"] = {
+        ["GnGrubbis"] = { L["Grubbis"], "AtlasLootItems" },
+        ["GnViscousFallout"] = { L["Viscous Fallout"], "AtlasLootItems" },
+        ["GnElectrocutioner6000"] = { L["Electrocutioner 6000"], "AtlasLootItems" },
+        ["GnCrowdPummeler960"] = { L["Crowd Pummeler 9-60"], "AtlasLootItems" },
+        ["GnDIAmbassador"] = { L["Dark Iron Ambassador"].." ("..L["Rare"]..")", "AtlasLootItems" },
+        ["GnMekgineerThermaplugg"] = { L["Mekgineer Thermaplugg"], "AtlasLootItems" },
+        ["GnTrash"] = { L["Trash Mobs"].." ("..L["Gnomeregan"]..")", "AtlasLootItems" },
+        ["GnPunchographB"] = { L["Matrix Punchograph 3005-B"], "AtlasLootItems" },
+        ["GnPunchographC"] = { L["Matrix Punchograph 3005-C"], "AtlasLootItems" },
+        ["GnPunchographD"] = { L["Matrix Punchograph 3005-D"], "AtlasLootItems" },
+    },
+    ["Maraudon Entrance"] = {
+        ["MaraNamelesProphet"] = { L["The Nameles Prophet"], "AtlasLootItems" },
+        ["MaraKhanKolk"] = { L["Kolk (The First Khan)"], "AtlasLootItems" },
+        ["MaraKhanGelk"] = { L["Gelk (The Second Khan)"], "AtlasLootItems" },
+    },
+    ["Maraudon"] = {
+        ["MaraKhanMagra"] = { L["Magra (The Third Khan)"], "AtlasLootItems" },
+        ["MaraKhanVeng"] = { L["Veng (The Fifth Khan)"], "AtlasLootItems" },
+        ["MaraNoxxion"] = { L["Noxxion"], "AtlasLootItems" },
+        ["MaraRazorlash"] = { L["Razorlash"], "AtlasLootItems" },
+        ["MaraKhanMaraudos"] = { L["Maraudos (The Forth Khan)"], "AtlasLootItems" },
+        ["MaraLordVyletongue"] = { L["Lord Vyletongue"], "AtlasLootItems" },
+        ["MaraMeshlok"] = { L["Meshlok the Harvester"].." ("..L["Rare"]..")", "AtlasLootItems" },
+        ["MaraCelebras"] = { L["Celebras the Cursed"], "AtlasLootItems" },
+        ["MaraLandslide"] = { L["Landslide"], "AtlasLootItems" },
+        ["MaraTinkererGizlock"] = { L["Tinkerer Gizlock"], "AtlasLootItems" },
+        ["MaraRotgrip"] = { L["Rotgrip"], "AtlasLootItems" },
+        ["MaraPrincessTheradras"] = { L["Princess Theradras"], "AtlasLootItems" },
+        ["MaraTrash"] = { L["Trash Mobs"], "AtlasLootItems" },
+    },
+    ["Molten Core"] = {
+        ["MCIncindis"] = { L["Incindis"], "AtlasLootItems" },
+        ["MCLucifron"] = { L["Lucifron"], "AtlasLootItems" },
+        ["MCMagmadar"] = { L["Magmadar"], "AtlasLootItems" },
+        ["MCGehennas"] = { L["Gehennas"], "AtlasLootItems" },
+        ["MCGarr"] = { L["Garr"], "AtlasLootItems" },
+        ["MCShazzrah"] = { L["Shazzrah"], "AtlasLootItems" },
+        ["MCGeddon"] = { L["Baron Geddon"], "AtlasLootItems" },
+        ["MCGolemagg"] = { L["Golemagg the Incinerator"], "AtlasLootItems" },
+        ["MCTwins"] = { L["Basalthar & Smoldaris"], "AtlasLootItems" },
+        ["MCThaurissan"] = { L["Sorcerer-Thane Thaurissan"], "AtlasLootItems" },
+        ["MCSulfuron"] = { L["Sulfuron Harbinger"], "AtlasLootItems" },
+        ["MCMajordomo"] = { L["Majordomo Executus"], "AtlasLootItems" },
+        ["MCRagnaros"] = { L["Ragnaros"], "AtlasLootItems" },
+        ["MCRANDOMBOSSDROPS"] = { L["Random Boss Loot"], "AtlasLootItems" },
+        ["MCTrashMobs"] = { L["Trash Mobs"].." ("..L["Molten Core"]..")", "AtlasLootItems" },
+    },
+    ["Naxxramas"] = {
+        ["NAXPatchwerk"] = { L["Patchwerk"], "AtlasLootItems" },
+        ["NAXGrobbulus"] = { L["Grobbulus"], "AtlasLootItems" },
+        ["NAXGluth"] = { L["Gluth"], "AtlasLootItems" },
+        ["NAXThaddius"] = { L["Thaddius"], "AtlasLootItems" },
+        ["NAXAnubRekhan"] = { L["Anub'Rekhan"], "AtlasLootItems" },
+        ["NAXGrandWidowFaerlina"] = { L["Grand Widow Faerlina"], "AtlasLootItems" },
+        ["NAXMaexxna"] = { L["Maexxna"], "AtlasLootItems" },
+        ["NAXInstructorRazuvious"] = { L["Instructor Razuvious"], "AtlasLootItems" },
+        ["NAXGothiktheHarvester"] = { L["Gothik the Harvester"], "AtlasLootItems" },
+        ["NAXTheFourHorsemen"] = { L["The Four Horsemen"], "AtlasLootItems" },
+        ["NAXNoththePlaguebringer"] = { L["Noth the Plaguebringer"], "AtlasLootItems" },
+        ["NAXHeigantheUnclean"] = { L["Heigan the Unclean"], "AtlasLootItems" },
+        ["NAXLoatheb"] = { L["Loatheb"], "AtlasLootItems" },
+        ["NAXSapphiron"] = { L["Sapphiron"], "AtlasLootItems" },
+        ["NAXKelThuzard"] = { L["Kel'Thuzad"], "AtlasLootItems" },
+        ["NAXTrash"] = { L["Trash Mobs"].." ("..L["Naxxramas"]..")", "AtlasLootItems" },
+    },
+    ["Onyxia's Lair"] = {
+        ["Axelus"] = { L["Broodcommander Axelus"], "AtlasLootItems" },
+        ["Onyxia"] = { L["Onyxia"], "AtlasLootItems" },
+    },
+    ["Ragefire Chasm"] = {
+        ["RFCTaragaman"] = { L["Taragaman the Hungerer"], "AtlasLootItems" },
+        ["RFCOggleflint"] = { L["Oggleflint"], "AtlasLootItems" },
+        ["RFCJergosh"] = { L["Jergosh the Invoker"], "AtlasLootItems" },
+        ["RFCBazzalan"] = { L["Bazzalan"], "AtlasLootItems" },
+    },
+    ["Razorfen Downs"] = {
+        ["RFDTutenkash"] = { L["Tuten'kash"], "AtlasLootItems" },
+        ["RFDHenryStern"] = { L["Henry Stern"], "AtlasLootItems" },
+        ["RFDLadyF"] = { L["Lady Falther'ess"].." ("..L["Scourge Invasion"]..")", "AtlasLootItems" },
+        ["RFDMordreshFireEye"] = { L["Mordresh Fire Eye"], "AtlasLootItems" },
+        ["RFDGlutton"] = { L["Glutton"], "AtlasLootItems" },
+        ["RFDDeathProphet"] = { L["Death Prophet Rakameg"], "AtlasLootItems" },
+        ["RFDRagglesnout"] = { L["Ragglesnout"].." ("..L["Rare"]..")", "AtlasLootItems" },
+        ["RFDAmnennar"] = { L["Amnennar the Coldbringer"], "AtlasLootItems" },
+        ["RFDPlaguemaw"] = { L["Plaguemaw the Rotting"], "AtlasLootItems" },
+        ["RFDTrash"] = { L["Trash Mobs"].." ("..L["Razorfen Downs"]..")", "AtlasLootItems" },
+    },
+    ["Razorfen Kraul"] = {
+        ["RFKAggem"] = { L["Aggem Thorncurse"], "AtlasLootItems" },
+        ["RFKDeathSpeakerJargba"] = { L["Death Speaker Jargba"], "AtlasLootItems" },
+        ["RFKRazorfenSpearhide"] = { L["Razorfen Spearhide"].." ("..L["Rare"]..")", "AtlasLootItems" },
+        ["RFKOverlordRamtusk"] = { L["Overlord Ramtusk"], "AtlasLootItems" },
+        ["RFKAgathelos"] = { L["Agathelos the Raging"], "AtlasLootItems" },
+        ["RFKBlindHunter"] = { L["Blind Hunter"].." ("..L["Rare"]..")", "AtlasLootItems" },
+        ["RFKCharlgaRazorflank"] = { L["Charlga Razorflank"], "AtlasLootItems" },
+        ["RFKEarthcallerHalmgar"] = { L["Earthcaller Halmgar"].." ("..L["Rare"]..")", "AtlasLootItems" },
+        ["RFKRotthorn"] = { L["Rotthorn"], "AtlasLootItems" },
+        ["RFKTrash"] = { L["Trash Mobs"].." ("..L["Razorfen Kraul"]..")", "AtlasLootItems" },
+    },
+    ["The Ruins of Ahn'Qiraj"] = {
+        ["AQ20Kurinnaxx"] = { L["Kurinnaxx"], "AtlasLootItems" },
+        ["AQ20Andorov"] = { L["Lieutenant General Andorov"], "AtlasLootItems" },
+        ["AQ20CAPTAIN"] = { L["Rajaxx's Captains"], "AtlasLootItems" },
+        ["AQ20Rajaxx"] = { L["General Rajaxx"], "AtlasLootItems" },
+        ["AQ20Moam"] = { L["Moam"], "AtlasLootItems" },
+        ["AQ20Buru"] = { L["Buru the Gorger"], "AtlasLootItems" },
+        ["AQ20Ayamiss"] = { L["Ayamiss the Hunter"], "AtlasLootItems" },
+        ["AQ20Ossirian"] = { L["Ossirian the Unscarred"], "AtlasLootItems" },
+        ["AQ20Trash"] = { L["Trash Mobs"].." (AQ20)", "AtlasLootItems" },
+        ["AQ20ClassBooks"] = { L["Ruins of Ahn'Qiraj"].." - "..L["Class Books"], "AtlasLootItems" },
+        ["AQ20Enchants"] = { L["AQ Enchants"], "AtlasLootItems" },
+        ["AQ20SET"] = { L["Ruins of Ahn'Qiraj Sets"], "AtlasLootSetItems" },
+    },
+    ["Scarlet Monestery - Armory"] = {
+        ["SMHerod"] = { L["Herod"], "AtlasLootItems" },
+        ["SMQuartermaster"] = { L["Armory Quartermaster Daghelm"], "AtlasLootItems" },
+        ["SMATrash"] = { L["Trash Mobs"].." ("..L["Scarlet Monastery (Armory)"]..")", "AtlasLootItems" },
+    },
+    ["Scarlet Monestery - Cathedral"] = {
+        ["SMFairbanks"] = { L["High Inquisitor Fairbanks"], "AtlasLootItems" },
+        ["SMMograine"] = { L["Scarlet Commander Mograine"], "AtlasLootItems" },
+        ["SMWhitemane"] = { L["High Inquisitor Whitemane"], "AtlasLootItems" },
+        ["SMCTrash"] = { L["Trash Mobs"].." ("..L["Scarlet Monastery (Cathedral)"]..")", "AtlasLootItems" },
+    },
+    ["Scarlet Monestery - Graveyard"] = {
+        ["SMVishas"] = { L["Interrogator Vishas"], "AtlasLootItems" },
+        ["SMDukeDreadmoore"] = { L["Duke Dreadmoore"], "AtlasLootItems" },
+        ["SMScorn"] = { L["Scorn"].." ("..L["Scourge Invasion"]..")", "AtlasLootItems" },
+        ["SMIronspine"] = { L["Ironspine"].." ("..L["Rare"]..")", "AtlasLootItems" },
+        ["SMAzshir"] = { L["Azshir the Sleepless"].." ("..L["Rare"]..")", "AtlasLootItems" },
+        ["SMFallenChampion"] = { L["Fallen Champion"].." ("..L["Rare"]..")", "AtlasLootItems" },
+        ["SMBloodmageThalnos"] = { L["Bloodmage Thalnos"], "AtlasLootItems" },
+        ["SMGTrash"] = { L["Trash Mobs"].." ("..L["Scarlet Monastery (Graveyard)"]..")", "AtlasLootItems" },
+    },
+    ["Scarlet Monestery - Library"] = {
+        ["SMHoundmasterLoksey"] = { L["Houndmaster Loksey"], "AtlasLootItems" },
+        ["SMBrotherWystan"] = { L["Brother Wystan"], "AtlasLootItems" },
+        ["SMDoan"] = { L["Arcanist Doan"], "AtlasLootItems" },
+        ["SMDoansBox"] = { L["Doan's Strongbox"], "AtlasLootItems" },
+        ["SMLTrash"] = { L["Trash Mobs"].." ("..L["Scarlet Monastery (Library)"]..")", "AtlasLootItems" },
+    },
+    ["Scholomance"] = {
+        ["SCHOLOBlood"] = { L["Blood Steward of Kirtonos"], "AtlasLootItems" },
+        ["SCHOLOKirtonostheHerald"] = { L["Kirtonos the Herald"], "AtlasLootItems" },
+        ["SCHOLOJandiceBarov"] = { L["Jandice Barov"], "AtlasLootItems" },
+        ["SCHOLOLordBlackwood"] = { L["Lord Blackwood"].." ("..L["Scourge Invasion"]..")", "AtlasLootItems" },
+        ["SCHOLORattlegore"] = { L["Rattlegore"], "AtlasLootItems" },
+        ["SCHOLODeathKnight"] = { L["Death Knight Darkreaver"], "AtlasLootItems" },
+        ["SCHOLOMarduk"] = { L["Marduk Blackpool"], "AtlasLootItems" },
+        ["SCHOLOVectus"] = { L["Vectus"], "AtlasLootItems" },
+        ["SCHOLORasFrostwhisper"] = { L["Ras Frostwhisper"], "AtlasLootItems" },
+        ["SCHOLOKormok"] = { L["Kormok"], "AtlasLootItems" },
+        ["SCHOLOInstructorMalicia"] = { L["Instructor Malicia"], "AtlasLootItems" },
+        ["SCHOLODoctorTheolenKrastinov"] = { L["Doctor Theolen Krastinov"], "AtlasLootItems" },
+        ["SCHOLOLorekeeperPolkelt"] = { L["Lorekeeper Polkelt"], "AtlasLootItems" },
+        ["SCHOLOTheRavenian"] = { L["The Ravenian"], "AtlasLootItems" },
+        ["SCHOLOLordAlexeiBarov"] = { L["Lord Alexei Barov"], "AtlasLootItems" },
+        ["SCHOLOLadyIlluciaBarov"] = { L["Lady Illucia Barov"], "AtlasLootItems" },
+        ["SCHOLODarkmasterGandling"] = { L["Darkmaster Gandling"], "AtlasLootItems" },
+        ["SCHOLOTrash"] = { L["Trash Mobs"].." ("..L["Scholomance"]..")", "AtlasLootItems" },
+    },
+    ["Shadowfang Keep"] = {
+        ["SFKRethilgore"] = { L["Rethilgore"], "AtlasLootItems" },
+        ["SFKFelSteed"] = { L["Fel Steed"], "AtlasLootItems" },
+        ["SFKJordansHammer"] = { L["Jordan's Hammer"], "AtlasLootItems" },
+        ["SFKRazorclawtheButcher"] = { L["Razorclaw the Butcher"], "AtlasLootItems" },
+        ["SFKSilverlaine"] = { L["Baron Silverlaine"], "AtlasLootItems" },
+        ["SFKSpringvale"] = { L["Commander Springvale"], "AtlasLootItems" },
+        ["SFKSever"] = { L["Sever"].." ("..L["Scourge Invasion"]..")", "AtlasLootItems" },
+        ["SFKOdotheBlindwatcher"] = { L["Odo the Blindwatcher"], "AtlasLootItems" },
+        ["SFKFenrustheDevourer"] = { L["Fenrus the Devourer"], "AtlasLootItems" },
+        ["SFKBookofUr"] = { L["The Book of Ur"], "AtlasLootItems" },
+        ["SFKArugalsVoidwalker"] = { L["Arugal's Voidwalker"], "AtlasLootItems" },
+        ["SFKWolfMasterNandos"] = { L["Wolf Master Nandos"], "AtlasLootItems" },
+        ["SFKArchmageArugal"] = { L["Archmage Arugal"], "AtlasLootItems" },
+        ["SFKDeathswornCaptain"] = { L["Deathsworn Captain"].." ("..L["Rare"]..")", "AtlasLootItems" },
+        ["SFKPrelate"] = { L["Prelate Ironmane"], "AtlasLootItems" },
+        ["SFKTrash"] = { L["Trash Mobs"].." ("..L["Shadowfang Keep"]..")", "AtlasLootItems" },
+    },
+    ["The Stockade"] = {
+        ["SWStTargorr"] = { L["Targorr the Dread"], "AtlasLootItems" },
+        ["SWStKamDeepfury"] = { L["Kam Deepfury"], "AtlasLootItems" },
+        ["SWStHamhock"] = { L["Hamhock"], "AtlasLootItems" },
+        ["SWStDextren"] = { L["Dextren Ward"], "AtlasLootItems" },
+        ["SWStBazil"] = { L["Bazil Thredd"], "AtlasLootItems" },
+        ["SWStBruegalIronknuckle"] = { L["Bruegal Ironknuckle"].." ("..L["Rare"]..")", "AtlasLootItems" },
+        ["SWStTrash"] = { L["Trash Mobs"].." ("..L["The Stockade"]..")", "AtlasLootItems" },
+    },
+    ["Stratholme"] = {
+        ["STRATSkull"] = { L["Skul"].." ("..L["Rare"]..")", "AtlasLootItems" },
+        ["STRATStratholmeCourier"] = { L["Stratholme Courier"], "AtlasLootItems" },
+        ["STRATPostmaster"] = { L["Postmaster Malown"], "AtlasLootItems" },
+        ["STRATFrasSiabi"] = { L["Fras Siabi"], "AtlasLootItems" },
+        ["STRATAtiesh"] = { L["Atiesh"], "AtlasLootItems" },
+        ["STRATBalzaphon"] = { L["Balzaphon"].." ("..L["Scourge Invasion"]..")", "AtlasLootItems" },
+        ["STRATHearthsingerForresten"] = { L["Hearthsinger Forresten"].." ("..L["Rare"]..")", "AtlasLootItems" },
+        ["STRATTheUnforgiven"] = { L["The Unforgiven"], "AtlasLootItems" },
+        ["STRATTimmytheCruel"] = { L["Timmy the Cruel"], "AtlasLootItems" },
+        ["STRATMalor"] = { L["Malor the Zealous"], "AtlasLootItems" },
+        ["STRATMalorsStrongbox"] = { L["Malor's Strongbox"], "AtlasLootItems" },
+        ["STRATCrimsonHammersmith"] = { L["Crimson Hammersmith"].." ("..L["Summon"]..")", "AtlasLootItems" },
+        ["STRATBSPlansSerenity"] = { L["Plans: Serenity"], "AtlasLootItems" },
+        ["STRATCannonMasterWilley"] = { L["Cannon Master Willey"], "AtlasLootItems" },
+        ["STRATArchivistGalford"] = { L["Archivist Galford"], "AtlasLootItems" },
+        ["STRATBalnazzar"] = { L["Balnazzar"], "AtlasLootItems" },
+        ["STRATSothosJarien"] = { L["Sothos"].." & "..L["Jarien"], "AtlasLootItems" },
+        ["STRATStonespine"] = { L["Stonespine"].." ("..L["Rare"]..")", "AtlasLootItems" },
+        ["STRATNerubenkan"] = { L["Nerub'enkan"], "AtlasLootItems" },
+        ["STRATBaronessAnastari"] = { L["Baroness Anastari"], "AtlasLootItems" },
+        ["STRATBlackGuardSwordsmith"] = { L["Black Guard Swordsmith"].." ("..L["Summon"]..")", "AtlasLootItems" },
+        ["STRATBSPlansCorruption"] = { L["Plans: Corruption"], "AtlasLootItems" },
+        ["STRATMalekithePallid"] = { L["Maleki the Pallid"], "AtlasLootItems" },
+        ["STRATMagistrateBarthilas"] = { L["Magistrate Barthilas"], "AtlasLootItems" },
+        ["STRATRamsteintheGorger"] = { L["Ramstein the Gorger"], "AtlasLootItems" },
+        ["STRATBaronRivendare"] = { L["Baron Rivendare"], "AtlasLootItems" },
+        ["STRATTrash"] = { L["Trash Mobs"].." ("..L["Stratholme"]..")", "AtlasLootItems" },
+    },
+    ["Sunken Temple"] = {
+        ["STSpawnOfHakkar"] = { L["Spawn of Hakkar"], "AtlasLootItems" },
+        ["STBalconyMinibosses"] = { L["Balcony Minibosses"], "AtlasLootItems" },
+        ["STAtalalarion"] = { L["Atal'alarion"], "AtlasLootItems" },
+        ["STDreamscythe"] = { L["Dreamscythe"], "AtlasLootItems" },
+        ["STWeaver"] = { L["Weaver"], "AtlasLootItems" },
+        ["STAvatarofHakkar"] = { L["Avatar of Hakkar"], "AtlasLootItems" },
+        ["STJammalan"] = { L["Jammal'an the Prophet"], "AtlasLootItems" },
+        ["STOgom"] = { L["Ogom the Wretched"], "AtlasLootItems" },
+        ["STMorphaz"] = { L["Morphaz"], "AtlasLootItems" },
+        ["STHazzas"] = { L["Hazzas"], "AtlasLootItems" },
+        ["STEranikus"] = { L["Shade of Eranikus"], "AtlasLootItems" },
+        ["STTrash"] = { L["Trash Mobs"].." ("..L["The Sunken Temple"]..")", "AtlasLootItems" },
+    },
+    ["Temple of Ahn'Qiraj"] = {
+        ["AQ40Skeram"] = { L["The Prophet Skeram"], "AtlasLootItems" },
+        ["AQ40Trio"] = { L["The Bug Family"], "AtlasLootItems" },
+        ["AQ40Sartura"] = { L["Battleguard Sartura"], "AtlasLootItems" },
+        ["AQ40Fankriss"] = { L["Fankriss the Unyielding"], "AtlasLootItems" },
+        ["AQ40Viscidus"] = { L["Viscidus"], "AtlasLootItems" },
+        ["AQ40Huhuran"] = { L["Princess Huhuran"], "AtlasLootItems" },
+        ["AQ40Emperors"] = { L["The Twin Emperors"], "AtlasLootItems" },
+        ["AQ40Ouro"] = { L["Ouro"], "AtlasLootItems" },
+        ["AQ40CThun"] = { L["C'Thun"], "AtlasLootItems" },
+        ["AQ40Trash1"] = { L["Trash Mobs"].." (AQ40)", "AtlasLootItems" },
+        ["AQ40Trash2"] = { L["Trash Mobs"].." (AQ40)", "AtlasLootItems" },
+        ["AQOpening"] = { L["AQ Opening Quest Chain"], "AtlasLootItems" },
+        ["AQEnchants"] = { L["AQ Enchants"], "AtlasLootItems" },
+    },
+    ["Uldaman Entrance"] = {
+        ["UldMagreganDeepshadow"] = { L["Magregan Deepshadow"], "AtlasLootItems" },
+        ["UldTabletofRyuneh"] = { L["Tablet of Ryun'eh"], "AtlasLootItems" },
+        ["UldKromStoutarmChest"] = { L["Krom Stoutarm's Chest"], "AtlasLootItems" },
+        ["UldGarrettFamilyChest"] = { L["Garrett Family Chest"], "AtlasLootItems" },
+        ["UldShovelphlange"] = { L["Digmaster Shovelphlange"].." ("..L["Rare"]..")", "AtlasLootItems" },
+    },
+    ["Uldaman"] = {
+        ["UldRevelosh"] = { L["Revelosh"], "AtlasLootItems" },
+        ["UldEric"] = { L["Baelog"], "AtlasLootItems" },
+        ["UldOlaf"] = { L["Baelog"], "AtlasLootItems" },
+        ["UldBaelog"] = { L["Baelog"], "AtlasLootItems" },
+        ["UldBaelogsChest"] = { L["Baelog"], "AtlasLootItems" },
+        ["UldIronaya"] = { L["Ironaya"], "AtlasLootItems" },
+        ["UldObsidianSentinel"] = { L["Obsidian Sentinel"], "AtlasLootItems" },
+        ["UldAncientStoneKeeper"] = { L["Ancient Stone Keeper"], "AtlasLootItems" },
+        ["UldGalgannFirehammer"] = { L["Galgann Firehammer"], "AtlasLootItems" },
+        ["UldTabletofWill"] = { L["Tablet of Will"], "AtlasLootItems" },
+        ["UldShadowforgeCache"] = { L["Shadowforge Cache"], "AtlasLootItems" },
+        ["UldGrimlok"] = { L["Grimlok"], "AtlasLootItems" },
+        ["UldArchaedas"] = { L["Archaedas"], "AtlasLootItems" },
+        ["UldTrash"] = { L["Trash Mobs"].." ("..L["Uldaman"]..")", "AtlasLootItems" },
+    },
+    ["Gilneas City"] = {
+        ["GCMatthiasHoltz"] = { L["Matthias Holtz"], "AtlasLootItems" },
+        ["GCPackmasterRagetooth"] = { L["Packmaster Ragetooth"], "AtlasLootItems" },
+        ["GCJudgeSutherland"] = { L["Judge Sutherland"], "AtlasLootItems" },
+        ["GCDustivanBlackcowl"] = { L["Dustivan Blackcowl"], "AtlasLootItems" },
+        ["GCMarshalMagnusGreystone"] = { L["Marshal Magnus Greystone"], "AtlasLootItems" },
+        ["GCHorsemasterLevvin"] = { L["Horsemaster Levvin"], "AtlasLootItems" },
+        ["GCHarlowFamilyChest"] = { L["Harlow Family Chest"], "AtlasLootItems" },
+        ["GCGennGreymane"] = { L["Genn Greymane"], "AtlasLootItems" },
+        ["GCTrash"] = { L["Trash Mobs"], "AtlasLootItems" },
+    },
+    ["Wailing Caverns Entrance"] = {
+        ["WCKalldanFelmoon"] = { L["Kalldan Felmoon"], "AtlasLootItems" },
+        ["WCMadMagglish"] = { L["Mad Magglish"], "AtlasLootItems" },
+        ["WCTrigoretheLasher"] = { L["Trigore the Lasher"].." ("..L["Rare"]..")", "AtlasLootItems" },
+    },
+    ["Wailing Caverns"] = {
+        ["WCBoahn"] = { L["Boahn"].." ("..L["Rare"]..")", "AtlasLootItems" },
+        ["WCLordCobrahn"] = { L["Lord Cobrahn"], "AtlasLootItems" },
+        ["WCLadyAnacondra"] = { L["Lady Anacondra"], "AtlasLootItems" },
+        ["WCKresh"] = { L["Kresh"], "AtlasLootItems" },
+        ["WCDeviateFaerieDragon"] = { L["Deviate Faerie Dragon"].." ("..L["Rare"]..")", "AtlasLootItems" },
+        ["WCZandara"] = { L["Zandara Windhoof"], "AtlasLootItems" },
+        ["WCLordPythas"] = { L["Lord Pythas"], "AtlasLootItems" },
+        ["WCSkum"] = { L["Skum"], "AtlasLootItems" },
+        ["WCVangros"] = { L["Vangros"], "AtlasLootItems" },
+        ["WCLordSerpentis"] = { L["Lord Serpentis"], "AtlasLootItems" },
+        ["WCVerdan"] = { L["Verdan the Everliving"], "AtlasLootItems" },
+        ["WCMutanus"] = { L["Mutanus the Devourer"], "AtlasLootItems" },
+        ["WCTrash"] = { L["Trash Mobs"].." ("..L["Wailing Caverns"]..")", "AtlasLootItems" },
+    },
+    ["Zul'Farrak"] = {
+        ["ZFAntusul"] = { L["Antu'sul"], "AtlasLootItems" },
+        ["ZFThekatheMartyr"] = { L["Theka the Martyr"], "AtlasLootItems" },
+        ["ZFWitchDoctorZumrah"] = { L["Witch Doctor Zum'rah"], "AtlasLootItems" },
+        ["ZFNekrumGutchewer"] = { L["Nekrum Gutchewer"], "AtlasLootItems" },
+        ["ZFSezzziz"] = { L["Shadowpriest Sezz'ziz"], "AtlasLootItems" },
+        ["ZFDustwraith"] = { L["Dustwraith"].." ("..L["Rare"]..")", "AtlasLootItems" },
+        ["ZFSergeantBly"] = { L["Sergeant Bly"], "AtlasLootItems" },
+        ["ZFSandfury"] = { L["Sandfury Executioner"], "AtlasLootItems" },
+        ["ZFHydromancerVelratha"] = { L["Hydromancer Velratha"], "AtlasLootItems" },
+        ["ZFGahzrilla"] = { L["Gahz'rilla"], "AtlasLootItems" },
+        ["ZFChiefUkorzSandscalp"] = { L["Chief Ukorz Sandscalp"], "AtlasLootItems" },
+        ["ZFZerillis"] = { L["Zerillis"].." ("..L["Rare"]..")", "AtlasLootItems" },
+        ["ZFTrash"] = { L["Trash Mobs"].." ("..L["Zul'Farrak"]..")", "AtlasLootItems" },
+        ["ZFZeljeb"] = { L["Zel'jeb the Ancient"], "AtlasLootItems" },
+        ["ZFChampion"] = { L["Champion Razjal the Quick"], "AtlasLootItems" },
+    },
+    ["Zul'Gurub"] = {
+        ["ZGJeklik"] = { L["High Priestess Jeklik"], "AtlasLootItems" },
+        ["ZGVenoxis"] = { L["High Priest Venoxis"], "AtlasLootItems" },
+        ["ZGMarli"] = { L["High Priestess Mar'li"], "AtlasLootItems" },
+        ["ZGMandokir"] = { L["Bloodlord Mandokir"], "AtlasLootItems" },
+        ["ZGGrilek"] = { L["Gri'lek"], "AtlasLootItems" },
+        ["ZGHazzarah"] = { L["Hazza'rah"], "AtlasLootItems" },
+        ["ZGRenataki"] = { L["Renataki"], "AtlasLootItems" },
+        ["ZGWushoolay"] = { L["Wushoolay"], "AtlasLootItems" },
+        ["ZGGahzranka"] = { L["Gahz'ranka"], "AtlasLootItems" },
+        ["ZGThekal"] = { L["High Priest Thekal"], "AtlasLootItems" },
+        ["ZGArlokk"] = { L["High Priestess Arlokk"], "AtlasLootItems" },
+        ["ZGJindo"] = { L["Jin'do the Hexxer"], "AtlasLootItems" },
+        ["ZGHakkar"] = { L["Hakkar"], "AtlasLootItems" },
+        ["ZGMuddyChurningWaters"] = { L["Muddy Churning Waters"], "AtlasLootItems" },
+        ["ZGJinxedHoodooPile"] = { L["Jinxed Hoodoo Pile"], "AtlasLootItems" },
+        ["ZGShared"] = { L["Shared Priest Drops"], "AtlasLootItems" },
+        ["ZGTrash1"] = { L["Trash Mobs"].." ("..L["Zul'Gurub"]..")", "AtlasLootItems" },
+        ["ZGTrash2"] = { L["Trash Mobs"].." ("..L["Zul'Gurub"]..")", "AtlasLootItems" },
+        ["ZGEnchants"] = { L["ZG Enchants"], "AtlasLootItems" },
+        ["ZGSET"] = { L["Zul'Gurub Sets"], "AtlasLootSetItems" }
+    },
+    ["Emerald Sanctum"] = {
+        ["ESErennius"] = { L["Erennius"], "AtlasLootItems" },
+        ["ESSolnius1"] = { L["Solnius the Awakener"], "AtlasLootItems" },
+        ["ESHardMode"] = { L["Favor of Erennius (ES Hard Mode)"], "AtlasLootItems" },
+        ["ESTrash"] = { L["Trash Mobs"], "AtlasLootItems" },
+    },
+    ["Lower Karazhan Halls"] = {
+        ["LKHRolfen"] = { L["Master Blacksmith Rolfen"], "AtlasLootItems" },
+        ["LKHBroodQueenAraxxna"] = { L["Erennius"], "AtlasLootItems" },
+        ["LKHLordBlackwaldII"] = { L["Lord Blackwald II"], "AtlasLootItems" },
+        ["LKHClawlordHowlfang"] = { L["Clawlord Howlfang"], "AtlasLootItems" },
+        ["LKHGrizikil"] = { L["Grizikil"], "AtlasLootItems" },
+        ["LKHMoroes"] = { L["Moroes"], "AtlasLootItems" },
+        ["LKHTrash"] = { L["Trash Mobs"], "AtlasLootItems" },
+        ["LKHEchants"] = { L["LKH Enchants"], "AtlasLootItems" },
+    },
+    ["Upper Karazhan Halls"] = {
+        ["UKHGnarlmoon"] = { L["Keeper Gnarlmoon"], "AtlasLootItems" },
+        ["UKHIncantagos"] = { L["Ley-Watcher Incantagos"], "AtlasLootItems" },
+        ["UKHAnomalus"] = { L["Anomalus"], "AtlasLootItems" },
+        ["UKHEcho"] = { L["Echo of Medivh"], "AtlasLootItems" },
+        ["UKHKing"] = { L["King (Chess fight)"], "AtlasLootItems" },
+        ["UKHSanvTasdal"] = { L["Sanv Tas'dal"], "AtlasLootItems" },
+        ["UKHKruul"] = { L["Kruul"], "AtlasLootItems" },
+        ["UKHRupturan"] = { L["Rupturan the Broken"], "AtlasLootItems" },
+        ["UKHMephistroth"] = { L["Mephistroth"], "AtlasLootItems" },
+        ["UKHTrash"] = { L["Trash Mobs"], "AtlasLootItems" },
+    },
+    ["Dragonmaw Retreat"] = {
+        ["DMRGowlfang"] = { L["Gowlfang"], "AtlasLootItems" },
+        ["DMRBroodmother"] = { L["Cavernweb Broodmother"], "AtlasLootItems" },
+        ["DMRWebMaster"] = { L["Web Master Torkon"], "AtlasLootItems" },
+        ["DMRGarlok"] = { L["Garlok Flamekeeper"], "AtlasLootItems" },
+        ["DMROverlord"] = { L["Overlord Blackheart"], "AtlasLootItems" },
+        ["DMRElderHollowblood"] = { L["Elder Hollowblood"], "AtlasLootItems" },
+        ["DMRHalgan"] = { L["Halgan Redbrand"], "AtlasLootItems" },
+        ["DMRSlagfist"] = { L["Slagfist Destroyer"], "AtlasLootItems" },
+        ["DMRSearistrasz"] = { L["Searistrasz"], "AtlasLootItems" },
+        ["DMRZuluhed"] = { L["Zuluhed the Whacked"], "AtlasLootItems" },
+        ["DMRTrash"] = { L["Trash Mobs"], "AtlasLootItems" },
+    },
+    ["Stormwrought Ruins"] = {
+        ["SWROronok"] = { L["Oronok Torn-Heart"], "AtlasLootItems" },
+        ["SWRDagar"] = { L["Dagar the Glutton"], "AtlasLootItems" },
+        ["SWRDukeBalor"] = { L["Duke Balor the IV"], "AtlasLootItems" },
+        ["SWRLibrarian"] = { L["Librarian Theodorus"], "AtlasLootItems" },
+        ["SWRChieftain"] = { L["Chieftain Stormsong"], "AtlasLootItems" },
+        ["SWRDeathlord"] = { L["Deathlord Tidebane"], "AtlasLootItems" },
+        ["SWRSubjugator"] = { L["Subjugator Halthas Shadecrest"], "AtlasLootItems" },
+        ["SWRMycellakos"] = { L["Mycellakos"], "AtlasLootItems" },
+        ["SWREldermaw"] = { L["Eldermaw the Primordial"], "AtlasLootItems" },
+        ["SWRLadyDrazare"] = { L["Lady Drazare"], "AtlasLootItems" },
+        ["SWRRemains"] = { L["Remains of the Innocent"], "AtlasLootItems" },
+        ["SWRMergothid"] = { L["Mergothid"], "AtlasLootItems" },
+        ["SWRTrash"] = { L["Trash Mobs"], "AtlasLootItems" },
+    },
+    ------------
+    --- Sets ---
+    ------------
+    ["Sets"] = {
+        ["DEADMINES"] = { L["Set: "]..L["Defias Leather"], "AtlasLootSetItems" },
+        ["WAILING"] = { L["Set: "]..L["Embrace of the Viper"], "AtlasLootSetItems" },
+        ["SCARLET"] = { L["Set: "]..L["Chain of the Scarlet Crusade"], "AtlasLootSetItems" },
+        ["BLACKROCKD"] = { L["Set: "]..L["The Gladiator"], "AtlasLootSetItems" },
+        ["IRONWEAVE"] = { L["Set: "]..L["Ironweave Battlesuit"], "AtlasLootSetItems" },
+        ["ScholoCloth"] = { L["Set: "]..L["Necropile Raiment"], "AtlasLootSetItems" },
+        ["ScholoLeather"] = { L["Set: "]..L["Cadaverous Garb"], "AtlasLootSetItems" },
+        ["ScholoMail"] = { L["Set: "]..L["Bloodmail Regalia"], "AtlasLootSetItems" },
+        ["ScholoPlate"] = { L["Set: "]..L["Deathbone Guardian"], "AtlasLootSetItems" },
+        ["STRAT"] = { L["Set: "]..L["The Postmaster"], "AtlasLootSetItems" },
+        ["SpiderKiss"] = { L["Set: "]..L["Spider's Kiss"], "AtlasLootSetItems" },
+        ["DalRend"] = { L["Set: "]..L["Dal'Rend's Arms"], "AtlasLootSetItems" },
+        ["ZGRings"] = { L["Set: "]..L["ZG Rings"], "AtlasLootSetItems" },
+        ["ShardOfGods"] = { L["Set: "]..L["Shard of the Gods"], "AtlasLootSetItems" },
+        ["SpiritofEskhandar"] = { L["Set: "]..L["Spirit of Eskhandar"], "AtlasLootSetItems" },
+        ["HakkariBlades"] = { L["Set: "]..L["The Twin Blades of Hakkari"], "AtlasLootSetItems" },
+        ["PrimalBlessing"] = { L["Set: "]..L["Primal Blessing"], "AtlasLootSetItems" },
+        ["ScourgeInvasion"] = { L["Set: "]..L["Scourge Invasion"], "AtlasLootSetItems" },
+        ["Legendaries"] = { L["Set: "]..L["Legendary Items"], "AtlasLootSetItems" },
+        ["RareMounts"] = { L["Rare Mounts"], "AtlasLootSetItems" },
+        ["Tabards"] = { L["Tabards"], "AtlasLootSetItems" },
+        ["RarePets1"] = { L["Rare Pets"], "AtlasLootSetItems" },
+        ["RarePets2"] = { L["Rare Pets"], "AtlasLootSetItems" },
+        ["WorldEpics1"] = { L["World Epics"].." - "..L["Level 30-39"], "AtlasLootSetItems" },
+        ["WorldEpics2"] = { L["World Epics"].." - "..L["Level 40-49"], "AtlasLootSetItems" },
+        ["WorldEpics3"] = { L["World Epics"].." - "..L["Level 50-60"], "AtlasLootSetItems" },
+    },
+    --Crafted Sets - Blacksmithing
+    ["Crafted Sets - Blacksmithing"] = {
+        ["SteelPlate"] = { L["Steel Plate"], "AtlasLootCrafting" },
+        ["ImperialPlate"] = { L["Imperial Plate"], "AtlasLootCrafting" },
+        ["TheDarksoul"] = { L["The Darksoul"], "AtlasLootCrafting" },
+        ["BloodsoulEmbrace"] = { L["Bloodsoul Embrace"], "AtlasLootCrafting" },
+    },
+    --Crafted Sets - Tailoring
+    ["Crafted Sets - Tailoring"] = {
+        ["AugerersAttire"] = { L["Augerer's Attire"], "AtlasLootCrafting" },
+        ["ShadoweaveSet"] = { L["Shadoweave"], "AtlasLootCrafting" },
+        ["DivinersGarments"] = { L["Diviner's Garments"], "AtlasLootCrafting" },
+        ["PillagersGarb"] = { L["Pillager's Garb"], "AtlasLootCrafting" },
+        ["BloodvineG"] = { L["Bloodvine Garb"], "AtlasLootCrafting" },
+        ["MoonclothSet"] = { L["Mooncloth Regalia"], "AtlasLootCrafting" },
+    },
+    --Crafted Sets - Leatherworking
+    ["Crafted Sets - Leatherworking"] = {
+        ["VolcanicArmor"] = { L["Volcanic Armor"], "AtlasLootCrafting" },
+        ["IronfeatherArmor"] = { L["Ironfeather Armor"], "AtlasLootCrafting" },
+        ["StormshroudArmor"] = { L["Stormshroud Armor"], "AtlasLootCrafting" },
+        ["DevilsaurArmor"] = { L["Devilsaur Armor"], "AtlasLootCrafting" },
+        ["BloodTigerH"] = { L["Blood Tiger Harness"], "AtlasLootCrafting" },
+        ["PrimalBatskin"] = { L["Primal Batskin"], "AtlasLootCrafting" },
+        ["GreenDragonM"] = { L["Green Dragon Mail"], "AtlasLootCrafting" },
+        ["BlueDragonM"] = { L["Blue Dragon Mail"], "AtlasLootCrafting" },
+        ["BlackDragonM"] = { L["Black Dragon Mail"], "AtlasLootCrafting" },
+    },
+    ["ZG Sets"] = {
+        ["ZGDruid"] = { L["Druid"].." - "..L["ZG Class Sets"], "AtlasLootSetItems" },
+        ["ZGHunter"] = { L["Hunter"].." - "..L["ZG Class Sets"], "AtlasLootSetItems" },
+        ["ZGMage"] = { L["Mage"].." - "..L["ZG Class Sets"], "AtlasLootSetItems" },
+        ["ZGPaladin"] = { L["Paladin"].." - "..L["ZG Class Sets"], "AtlasLootSetItems" },
+        ["ZGPriest"] = { L["Priest"].." - "..L["ZG Class Sets"], "AtlasLootSetItems" },
+        ["ZGRogue"] = { L["Rogue"].." - "..L["ZG Class Sets"], "AtlasLootSetItems" },
+        ["ZGShaman"] = { L["Shaman"].." - "..L["ZG Class Sets"], "AtlasLootSetItems" },
+        ["ZGWarlock"] = { L["Warlock"].." - "..L["ZG Class Sets"], "AtlasLootSetItems" },
+        ["ZGWarrior"] = { L["Warrior"].." - "..L["ZG Class Sets"], "AtlasLootSetItems" },
+    },
+    ["AQ20 Sets"] = {
+        ["AQ20Mage"] = { L["AQ20 Class Sets"], "AtlasLootSetItems" },
+        ["AQ20Warlock"] = { L["AQ20 Class Sets"], "AtlasLootSetItems" },
+        ["AQ20Priest"] = { L["AQ20 Class Sets"], "AtlasLootSetItems" },
+        ["AQ20Rogue"] = { L["AQ20 Class Sets"], "AtlasLootSetItems" },
+        ["AQ20Druid"] = { L["AQ20 Class Sets"], "AtlasLootSetItems" },
+        ["AQ20Hunter"] = { L["AQ20 Class Sets"], "AtlasLootSetItems" },
+        ["AQ20Paladin"] = { L["AQ20 Class Sets"], "AtlasLootSetItems" },
+        ["AQ20Shaman"] = { L["AQ20 Class Sets"], "AtlasLootSetItems" },
+        ["AQ20Warrior"] = { L["AQ20 Class Sets"], "AtlasLootSetItems" },
+    },
+    ["AQ40 Sets"] = {
+        ["AQ40Mage"] = { L["AQ40 Class Sets"], "AtlasLootSetItems" },
+        ["AQ40Priest"] = { L["AQ40 Class Sets"], "AtlasLootSetItems" },
+        ["AQ40Warlock"] = { L["AQ40 Class Sets"], "AtlasLootSetItems" },
+        ["AQ40Rogue"] = { L["AQ40 Class Sets"], "AtlasLootSetItems" },
+        ["AQ40Druid"] = { L["AQ40 Class Sets"], "AtlasLootSetItems" },
+        ["AQ40Shaman"] = { L["AQ40 Class Sets"], "AtlasLootSetItems" },
+        ["AQ40Hunter"] = { L["AQ40 Class Sets"], "AtlasLootSetItems" },
+        ["AQ40Warrior"] = { L["AQ40 Class Sets"], "AtlasLootSetItems" },
+        ["AQ40Paladin"] = { L["AQ40 Class Sets"], "AtlasLootSetItems" },
+    },
+    ["D1/2 Sets"] = {
+        ["T0Druid"] = { L["Druid"].." - "..L["Dungeon Sets"], "AtlasLootSetItems" },
+        ["T0Hunter"] = { L["Hunter"].." - "..L["Dungeon Sets"], "AtlasLootSetItems" },
+        ["T0Mage"] = { L["Mage"].." - "..L["Dungeon Sets"], "AtlasLootSetItems" },
+        ["T0Paladin"] = { L["Paladin"].." - "..L["Dungeon Sets"], "AtlasLootSetItems" },
+        ["T0Priest"] = { L["Priest"].." - "..L["Dungeon Sets"], "AtlasLootSetItems" },
+        ["T0Rogue"] = { L["Rogue"].." - "..L["Dungeon Sets"], "AtlasLootSetItems" },
+        ["T0Shaman"] = { L["Shaman"].." - "..L["Dungeon Sets"], "AtlasLootSetItems" },
+        ["T0Warlock"] = { L["Warlock"].." - "..L["Dungeon Sets"], "AtlasLootSetItems" },
+        ["T0Warrior"] = { L["Warrior"].." - "..L["Dungeon Sets"], "AtlasLootSetItems" },
+    },
+    ["T1 Sets"] = {
+        ["T1Druid"] = { L["Druid"].." - "..L["Tier 1 Sets"], "AtlasLootSetItems" },
+        ["T1Hunter"] = { L["Hunter"].." - "..L["Tier 1 Sets"], "AtlasLootSetItems" },
+        ["T1Mage"] = { L["Mage"].." - "..L["Tier 1 Sets"], "AtlasLootSetItems" },
+        ["T1Paladin"] = { L["Paladin"].." - "..L["Tier 1 Sets"], "AtlasLootSetItems" },
+        ["T1Priest"] = { L["Priest"].." - "..L["Tier 1 Sets"], "AtlasLootSetItems" },
+        ["T1Rogue"] = { L["Rogue"].." - "..L["Tier 1 Sets"], "AtlasLootSetItems" },
+        ["T1Shaman"] = { L["Shaman"].." - "..L["Tier 1 Sets"], "AtlasLootSetItems" },
+        ["T1Warlock"] = { L["Warlock"].." - "..L["Tier 1 Sets"], "AtlasLootSetItems" },
+        ["T1Warrior"] = { L["Warrior"].." - "..L["Tier 1 Sets"], "AtlasLootSetItems" },
+    },
+    ["T2 Sets"] = {
+        ["T2Druid"] = { L["Druid"].." - "..L["Tier 2 Sets"], "AtlasLootSetItems" },
+        ["T2Hunter"] = { L["Hunter"].." - "..L["Tier 2 Sets"], "AtlasLootSetItems" },
+        ["T2Mage"] = { L["Mage"].." - "..L["Tier 2 Sets"], "AtlasLootSetItems" },
+        ["T2Paladin"] = { L["Paladin"].." - "..L["Tier 2 Sets"], "AtlasLootSetItems" },
+        ["T2Priest"] = { L["Priest"].." - "..L["Tier 2 Sets"], "AtlasLootSetItems" },
+        ["T2Rogue"] = { L["Rogue"].." - "..L["Tier 2 Sets"], "AtlasLootSetItems" },
+        ["T2Shaman"] = { L["Shaman"].." - "..L["Tier 2 Sets"], "AtlasLootSetItems" },
+        ["T2Warlock"] = { L["Warlock"].." - "..L["Tier 2 Sets"], "AtlasLootSetItems" },
+        ["T2Warrior"] = { L["Warrior"].." - "..L["Tier 2 Sets"], "AtlasLootSetItems" },
+    },
+    ["T3 Sets"] = {
+        ["T3Druid"] = { L["Druid"].." - "..L["Tier 3 Sets"], "AtlasLootSetItems" },
+        ["T3Hunter"] = { L["Hunter"].." - "..L["Tier 3 Sets"], "AtlasLootSetItems" },
+        ["T3Mage"] = { L["Mage"].." - "..L["Tier 3 Sets"], "AtlasLootSetItems" },
+        ["T3Paladin"] = { L["Paladin"].." - "..L["Tier 3 Sets"], "AtlasLootSetItems" },
+        ["T3Priest"] = { L["Priest"].." - "..L["Tier 3 Sets"], "AtlasLootSetItems" },
+        ["T3Rogue"] = { L["Rogue"].." - "..L["Tier 3 Sets"], "AtlasLootSetItems" },
+        ["T3Shaman"] = { L["Shaman"].." - "..L["Tier 3 Sets"], "AtlasLootSetItems" },
+        ["T3Warlock"] = { L["Warlock"].." - "..L["Tier 3 Sets"], "AtlasLootSetItems" },
+        ["T3Warrior"] = { L["Warrior"].." - "..L["Tier 3 Sets"], "AtlasLootSetItems" },
+    },
+    ["Karazhan Sets"] = {
+        ["T35Druid"] = { L["Karazhan"].." - "..L["Tier 3.5"].." "..L["Set"], "AtlasLootSetItems" },
+        ["T35Hunter"] = { L["Karazhan"].." - "..L["Tier 3.5"].." "..L["Set"], "AtlasLootSetItems" },
+        ["T35Mage"] = { L["Karazhan"].." - "..L["Tier 3.5"].." "..L["Set"], "AtlasLootSetItems" },
+        ["T35Paladin"] = { L["Karazhan"].." - "..L["Tier 3.5"].." "..L["Set"], "AtlasLootSetItems" },
+        ["T35Priest"] = { L["Karazhan"].." - "..L["Tier 3.5"].." "..L["Set"], "AtlasLootSetItems" },
+        ["T35Rogue"] = { L["Karazhan"].." - "..L["Tier 3.5"].." "..L["Set"], "AtlasLootSetItems" },
+        ["T35Shaman"] = { L["Karazhan"].." - "..L["Tier 3.5"].." "..L["Set"], "AtlasLootSetItems" },
+        ["T35Warlock"] = { L["Karazhan"].." - "..L["Tier 3.5"].." "..L["Set"], "AtlasLootSetItems" },
+        ["T35Warrior"] = { L["Karazhan"].." - "..L["Tier 3.5"].." "..L["Set"], "AtlasLootSetItems" },
+    },
+    --------------------
+    --- World Bosses ---
+    --------------------
+    ["WorldBosses"] = {
+        ["AAzuregos"] = { L["Azuregos"], "AtlasLootWBItems" },
+        ["ASpiritA"] = { L["Spirit of Azuregos"], "AtlasLootWBItems" },
+        ["Nerubian"] = { L["Nerubian Overseer"], "AtlasLootWBItems" },
+        ["Reaver"] = { L["Dark Reaver of Karazhan"], "AtlasLootWBItems" },
+        ["Ostarius"] = { L["Ostarius"], "AtlasLootWBItems" },
+        ["Concavius"] = { L["Concavius"], "AtlasLootWBItems" },
+        ["CowKing"] = { L["Moo"], "AtlasLootWBItems" },
+        ["KKazzak"] = { L["Lord Kazzak"], "AtlasLootWBItems" },
+        ["DEmeriss"] = { L["Emeriss"], "AtlasLootWBItems" },
+        ["DLethon"] = { L["Lethon"], "AtlasLootWBItems" },
+        ["DTaerar"] = { L["Taerar"], "AtlasLootWBItems" },
+        ["DYsondre"] = { L["Ysondre"], "AtlasLootWBItems" },
+        ["DTrash"] = { L["Trash Mobs"].." ("..L["Emerald Dragons"]..")", "AtlasLootWBItems" },
+        ["Clackora"] = { L["Cla'ckora"], "AtlasLootWBItems" },
+    },
+    -------------------
+    --- Rare Spawns ---
+    -------------------
+    ["Rare Spawns"] = {
+        ["Tarangos"] = { L["Tarangos"], "AtlasLootWBItems" },
+        ["Kargron"] = { L["Blademaster Kargron"], "AtlasLootWBItems" },
+        ["Xalvic"] = { L["Xalvic Blackclaw"], "AtlasLootWBItems" },
+        ["Mallon"] = { L["Mallon The Moontouched"], "AtlasLootWBItems" },
+        ["Grugthok"] = { L["Grug'thok the Seer"], "AtlasLootWBItems" },
+        ["WanderingKnight"] = { L["The Wandering Knight"], "AtlasLootWBItems" },
+        ["CrusaderLarsarius"] = { L["Crusader Larsarius"], "AtlasLootWBItems" },
+        ["Zareth"] = { L["Zareth Terrorblade"], "AtlasLootWBItems" },
+        ["Jalakar"] = { L["Jal'akar"], "AtlasLootWBItems" },
+        ["Ashbeard"] = { L["Explorer Ashbeard"], "AtlasLootWBItems" },
+        ["AdmiralBareanWestwind"] = { L["Admiral Barean Westwind"], "AtlasLootWBItems" },
+        ["EarthcallerRezengal"] = { L["Earthcaller Rezengal"], "AtlasLootWBItems" },
+        ["ShadeMage"] = { L["Shade Mage"], "AtlasLootWBItems" },
+        ["GraypawAlpha"] = { L["Graypaw Alpha"], "AtlasLootWBItems" },
+        ["Blazespark"] = { L["Blazespark"], "AtlasLootWBItems" },
+        ["WitchDoctorTanzo"] = { L["Witch Doctor Tan'zo"], "AtlasLootWBItems" },
+        ["Dawnhowl"] = { L["Dawnhowl"], "AtlasLootWBItems" },
+        ["MaltimorsPrototype"] = { L["Maltimor's Prototype"], "AtlasLootWBItems" },
+        ["Bonecruncher"] = { L["Bonecruncher"], "AtlasLootWBItems" },
+        ["Duskskitter"] = { L["Duskskitter"], "AtlasLootWBItems" },
+        ["BaronPerenolde"] = { L["Baron Perenolde"], "AtlasLootWBItems" },
+        ["Embereye"] = { L["Embereye"], "AtlasLootWBItems" },
+        ["Rukthok"] = { L["Ruk'thok the Pyromancer"], "AtlasLootWBItems" },
+        ["Ripjaw"] = { L["Ripjaw"], "AtlasLootWBItems" },
+        ["Aquitus"] = { L["Aquitus"], "AtlasLootWBItems" },
+        ["FirstbornofArugal"] = { L["Firstborn of Arugal"], "AtlasLootWBItems" },
+        ["Letashaz"] = { L["Letashaz"], "AtlasLootWBItems" },
+        ["MargontheMighty"] = { L["Margon the Mighty"], "AtlasLootWBItems" },
+        ["Stoneshell"] = { L["Stoneshell"], "AtlasLootWBItems" },
+        ["HighvaleSilverback"] = { L["Highvale Silverback"], "AtlasLootWBItems" },
+        ["Azurebeak"] = { L["Azurebeak"], "AtlasLootWBItems" },
+        ["BarkskinFisher"] = { L["Barkskin Fisher"], "AtlasLootWBItems" },
+        ["ShadeflayerGoliath"] = { L["Shadeflayer Goliath"], "AtlasLootWBItems" },
+        ["M0L1Y"] = { L["M-0L1Y"], "AtlasLootWBItems" },
+        ["WidowoftheWoods"] = { L["Widow of the Woods"], "AtlasLootWBItems" },
+        ["KinTozo"] = { L["Kin'Tozo"], "AtlasLootWBItems" },
+        ["ProfessorLysander"] = { L["Professor Lysander"], "AtlasLootWBItems" },
+    },
+    --------------
+    --- Events ---
+    --------------
+    ["World Events"] = {
+        ["AbyssalTemplars"] = { L["Abyssal Council"].." - "..L["Templars"], "AtlasLootWorldEvents" },
+        ["AbyssalDukes"] = { L["Abyssal Council"].." - "..L["Dukes"], "AtlasLootWorldEvents" },
+        ["AbyssalLords"] = { L["Abyssal Council"].." - "..L["Lords"], "AtlasLootWorldEvents" },
+        --Seasonal
+        ["ChildrensWeek"] = { L["Children's Week"], "AtlasLootWorldEvents" },
+        ["Halloween1"] = { L["Hallow's End"], "AtlasLootWorldEvents" },
+        ["Halloween2"] = { L["Hallow's End"], "AtlasLootWorldEvents" },
+        ["HarvestFestival"] = { L["Harvest Festival"], "AtlasLootWorldEvents" },
+        ["LunarFestival1"] = { L["Lunar Festival"], "AtlasLootWorldEvents" },
+        ["LunarFestival2"] = { L["Lunar Festival"], "AtlasLootWorldEvents" },
+        ["MidsummerFestival"] = { L["Midsummer Fire Festival"], "AtlasLootWorldEvents" },
+        ["Noblegarden"] = { L["Noblegarden"], "AtlasLootWorldEvents" },
+        ["Valentineday"] = { L["Love is in the Air"], "AtlasLootWorldEvents" },
+        ["Winterviel1"] = { L["Feast of Winter Veil"], "AtlasLootWorldEvents" },
+        ["Winterviel2"] = { L["Feast of Winter Veil"], "AtlasLootWorldEvents" },
+        --Other
+        ["ElementalInvasion"] = { L["Elemental Invasion"], "AtlasLootWorldEvents" },
+        ["FishingExtravaganza"] = { L["Stranglethorn Fishing Extravaganza"], "AtlasLootWorldEvents" },
+        ["GurubashiArena"] = { L["Gurubashi Arena"], "AtlasLootWorldEvents" },
+        ["ScourgeInvasionEvent1"] = { L["Scourge Invasion"], "AtlasLootWorldEvents" },
+        ["ScourgeInvasionEvent2"] = { L["Scourge Invasion Bosses"], "AtlasLootWorldEvents" },
+    },
+    ------------------------
+    --- Classic Factions ---
+    ------------------------
+    ["Factions"] = {
+        ["EarthenRing"] = { L["Earthen Ring"], "AtlasLootRepItems" },
+        ["DraeneiExiles"] = { L["Draenei Exiles"], "AtlasLootRepItems" },
+        --Argent Dawn
+        ["Argent1"] = { L["Argent Dawn"]..": "..L["Token Hand-Ins"], "AtlasLootRepItems" },
+        ["Argent2"] = { L["Argent Dawn"], "AtlasLootRepItems" },
+        ["Argent3"] = { L["Argent Dawn"], "AtlasLootRepItems" },
+        --Bloodsail Buccaneers
+        ["Bloodsail1"] = { L["Bloodsail Buccaneers"], "AtlasLootRepItems" },
+        --Brood of Nozdormu
+        ["AQBroodRings"] = { L["Brood of Nozdormu"], "AtlasLootRepItems" },
+        --Cenarion Circle
+        ["Cenarion1"] = { L["Cenarion Circle"]..": "..L["Friendly"], "AtlasLootRepItems" },
+        ["Cenarion2"] = { L["Cenarion Circle"]..": "..L["Honored"], "AtlasLootRepItems" },
+        ["Cenarion3"] = { L["Cenarion Circle"]..": "..L["Revered"], "AtlasLootRepItems" },
+        ["Cenarion4"] = { L["Cenarion Circle"]..": "..L["Exalted"], "AtlasLootRepItems" },
+        --The Darkmoon Faire
+        ["Darkmoon"] = { L["Darkmoon Faire"], "AtlasLootRepItems" },
+        --The Defilers
+        ["Defilers"] = { L["The Defilers"], "AtlasLootRepItems" },
+        --Frostwolf Clan
+        ["Frostwolf1"] = { L["Frostwolf Clan"], "AtlasLootRepItems" },
+        --Hydraxian Waterlords
+        ["WaterLords1"] = { L["Hydraxian Waterlords"], "AtlasLootRepItems" },
+        --Gelkis Clan Centaur
+        ["GelkisClan1"] = { L["Gelkis Clan Centaur"], "AtlasLootRepItems" },
+        --The League of Arathor
+        ["LeagueofArathor"] = { L["The League of Arathor"], "AtlasLootRepItems" },
+        --Magram Clan Centaur
+        ["MagramClan1"] = { L["Magram Clan Centaur"], "AtlasLootRepItems" },
+        --Stormpike Guard
+        ["Stormpike1"] = { L["Stormpike Guard"], "AtlasLootRepItems" },
+        --Thorium Brotherhood
+        ["Thorium1"] = { L["Thorium Brotherhood"]..": "..L["Friendly"].."/"..L["Honored"], "AtlasLootRepItems" },
+        ["Thorium2"] = { L["Thorium Brotherhood"]..": "..L["Revered"].."/"..L["Exalted"], "AtlasLootRepItems" },
+        --Timbermaw Hold
+        ["Timbermaw"] = { L["Timbermaw Hold"], "AtlasLootRepItems" },
+        --Wardens of Time
+        ["Wardens1"] = { L["Wardens of Time"]..": "..L["Friendly"].." & "..L["Honored"], "AtlasLootRepItems" },
+        ["Wardens2"] = { L["Wardens of Time"]..": "..L["Revered"].." & "..L["Exalted"], "AtlasLootRepItems" },
+        --Wintersaber Trainers
+        ["Wintersaber1"] = { L["Wintersaber Trainers"], "AtlasLootRepItems" },
+        --Zandalar Tribe
+        ["Zandalar1"] = { L["Zandalar Tribe"]..": "..L["Friendly"].."/"..L["Honored"], "AtlasLootRepItems" },
+        ["Zandalar2"] = { L["Zandalar Tribe"]..": "..L["Revered"].."/"..L["Exalted"], "AtlasLootRepItems" },
+        ["Helf"] = { L["Silvermoon Remnant"], "AtlasLootRepItems" },
+        ["Helf2"] = { L["Silvermoon Remnant"], "AtlasLootRepItems" },
+        ["Helf3"] = { L["Silvermoon Remnant"], "AtlasLootRepItems" },
+        ["Revantusk"] = { L["Revantusk Trolls"], "AtlasLootRepItems" },
+        ["Revantusk2"] = { L["Revantusk Trolls"], "AtlasLootRepItems" },
+        ["Revantusk3"] = { L["Revantusk Trolls"], "AtlasLootRepItems" },
+        ["Ironforge"] = { L["Ironforge"], "AtlasLootRepItems" },
+        ["Darnassus"] = { L["Darnassus"], "AtlasLootRepItems" },
+        ["Stormwind"] = { L["Stormwind"], "AtlasLootRepItems" },
+        ["GnomereganExiles"] = { L["Gnomeregan Exiles"], "AtlasLootRepItems" },
+        ["DarkspearTrolls"] = { L["Darkspear Trolls"], "AtlasLootRepItems" },
+        ["DurotarLaborUnion"] = { L["Durotar Labor Union"], "AtlasLootRepItems" },
+        ["Undercity"] = { L["Undercity"], "AtlasLootRepItems" },
+        ["Orgrimmar"] = { L["Orgrimmar"], "AtlasLootRepItems" },
+        ["ThunderBluff"] = { L["Thunder Bluff"], "AtlasLootRepItems" },
+        ["Dalaran"] = { L["Dalaran"], "AtlasLootRepItems" },
+        ["Wildhammer"] = { L["Wildhammer Clan"], "AtlasLootRepItems" },
+        ["Shendralar"] = { L["Shen'dralar"], "AtlasLootRepItems" },
+    },
+    --------------
+    --- Trades ---
+    --------------
+    ["Professions"] = {
+        ["CraftedWeapons1"] = { L["Crafted Epic Weapons"], "AtlasLootCrafting" },
+        --Alchemy
+        ["AlchemyApprentice1"] = { L["Alchemy"]..": "..L["Apprentice"], "AtlasLootCrafting" },
+        ["AlchemyJourneyman1"] = { L["Alchemy"]..": "..L["Journeyman"], "AtlasLootCrafting" },
+        ["AlchemyExpert1"] = { L["Alchemy"]..": "..L["Expert"], "AtlasLootCrafting" },
+        ["AlchemyArtisan1"] = { L["Alchemy"]..": "..L["Artisan"], "AtlasLootCrafting" },
+        ["AlchemyArtisan2"] = { L["Alchemy"]..": "..L["Artisan"], "AtlasLootCrafting" },
+        ["AlchemyArtisan3"] = { L["Alchemy"]..": "..L["Artisan"], "AtlasLootCrafting" },
+        ["AlchemyFlasks1"] = { L["Flasks"], "AtlasLootCrafting" },
+        ["AlchemyProtectionPots1"] = { L["Protection Potions"], "AtlasLootCrafting" },
+        ["AlchemyHealingAndMana1"] = { L["Health and Mana Potions"], "AtlasLootCrafting" },
+        ["AlchemyTransmutes1"] = { L["Transmutes"], "AtlasLootCrafting" },
+        ["AlchemyDefensive1"] = { L["Defensive Potions"], "AtlasLootCrafting" },
+        ["AlchemyOffensive1"] = { L["Offensive Potions"], "AtlasLootCrafting" },
+        ["AlchemyOffensive2"] = { L["Offensive Potions"], "AtlasLootCrafting" },
+        ["AlchemyMisc1"] = { L["Miscellaneous"], "AtlasLootCrafting" },
+        --BlackSmithing
+        ["SmithingApprentice1"] = { L["Blacksmithing"]..": "..L["Apprentice"], "AtlasLootCrafting" },
+        ["SmithingJourneyman1"] = { L["Blacksmithing"]..": "..L["Journeyman"], "AtlasLootCrafting" },
+        ["SmithingJourneyman2"] = { L["Blacksmithing"]..": "..L["Journeyman"], "AtlasLootCrafting" },
+        ["SmithingExpert1"] = { L["Blacksmithing"]..": "..L["Expert"], "AtlasLootCrafting" },
+        ["SmithingExpert2"] = { L["Blacksmithing"]..": "..L["Expert"], "AtlasLootCrafting" },
+        ["SmithingExpert3"] = { L["Blacksmithing"]..": "..L["Expert"], "AtlasLootCrafting" },
+        ["SmithingArtisan1"] = { L["Blacksmithing"]..": "..L["Artisan"], "AtlasLootCrafting" },
+        ["SmithingArtisan2"] = { L["Blacksmithing"]..": "..L["Artisan"], "AtlasLootCrafting" },
+        ["SmithingArtisan3"] = { L["Blacksmithing"]..": "..L["Artisan"], "AtlasLootCrafting" },
+        ["SmithingArtisan4"] = { L["Blacksmithing"]..": "..L["Artisan"], "AtlasLootCrafting" },
+        ["Armorsmith1"] = { L["Blacksmithing"]..": "..L["Armorsmith"], "AtlasLootCrafting" },
+        ["Weaponsmith1"] = { L["Blacksmithing"]..": "..L["Weaponsmith"], "AtlasLootCrafting" },
+        ["Axesmith1"] = { L["Blacksmithing"]..": "..L["Master Axesmith"], "AtlasLootCrafting" },
+        ["Hammersmith1"] = { L["Blacksmithing"]..": "..L["Master Hammersmith"], "AtlasLootCrafting" },
+        ["Swordsmith1"] = { L["Blacksmithing"]..": "..L["Master Swordsmith"], "AtlasLootCrafting" },
+        ["SmithingHelm1"] = { L["Blacksmithing"]..": "..L["Helm"], "AtlasLootCrafting" },
+        ["SmithingShoulders1"] = { L["Blacksmithing"]..": "..L["Shoulders"], "AtlasLootCrafting" },
+        ["SmithingChest1"] = { L["Blacksmithing"]..": "..L["Chest"], "AtlasLootCrafting" },
+        ["SmithingChest2"] = { L["Blacksmithing"]..": "..L["Chest"], "AtlasLootCrafting" },
+        ["SmithingBracers1"] = { L["Blacksmithing"]..": "..L["Bracers"], "AtlasLootCrafting" },
+        ["SmithingGloves1"] = { L["Blacksmithing"]..": "..L["Gloves"], "AtlasLootCrafting" },
+        ["SmithingBelt1"] = { L["Blacksmithing"]..": "..L["Belt"], "AtlasLootCrafting" },
+        ["SmithingPants1"] = { L["Blacksmithing"]..": "..L["Pants"], "AtlasLootCrafting" },
+        ["SmithingBoots1"] = { L["Blacksmithing"]..": "..L["Boots"], "AtlasLootCrafting" },
+        ["SmithingAxes1"] = { L["Blacksmithing"]..": "..L["Axes"], "AtlasLootCrafting" },
+        ["SmithingSwords1"] = { L["Blacksmithing"]..": "..L["Swords"], "AtlasLootCrafting" },
+        ["SmithingMaces1"] = { L["Blacksmithing"]..": "..L["Maces"], "AtlasLootCrafting" },
+        ["SmithingFist1"] = { L["Blacksmithing"]..": "..L["Fist"], "AtlasLootCrafting" },
+        ["SmithingDaggers1"] = { L["Blacksmithing"]..": "..L["Daggers"], "AtlasLootCrafting" },
+        ["SmithingMisc1"] = { L["Blacksmithing"]..": "..L["Misc"], "AtlasLootCrafting" },
+        ["SmithingMisc2"] = { L["Blacksmithing"]..": "..L["Misc"], "AtlasLootCrafting" },
+        ["SmithingBuckles1"] = { L["Blacksmithing"]..": "..L["Belt Buckles"], "AtlasLootCrafting" },
+        --Enchanting
+        ["EnchantingApprentice1"] = { L["Enchanting"]..": "..L["Apprentice"], "AtlasLootCrafting" },
+        ["EnchantingJourneyman1"] = { L["Enchanting"]..": "..L["Journeyman"], "AtlasLootCrafting" },
+        ["EnchantingJourneyman2"] = { L["Enchanting"]..": "..L["Journeyman"], "AtlasLootCrafting" },
+        ["EnchantingExpert1"] = { L["Enchanting"]..": "..L["Expert"], "AtlasLootCrafting" },
+        ["EnchantingExpert2"] = { L["Enchanting"]..": "..L["Expert"], "AtlasLootCrafting" },
+        ["EnchantingArtisan1"] = { L["Enchanting"]..": "..L["Artisan"], "AtlasLootCrafting" },
+        ["EnchantingArtisan2"] = { L["Enchanting"]..": "..L["Artisan"], "AtlasLootCrafting" },
+        ["EnchantingArtisan3"] = { L["Enchanting"]..": "..L["Artisan"], "AtlasLootCrafting" },
+        ["EnchantingCloak1"] = { L["Enchanting"]..": "..L["Cloak"], "AtlasLootCrafting" },
+        ["EnchantingChest1"] = { L["Enchanting"]..": "..L["Chest"], "AtlasLootCrafting" },
+        ["EnchantingBracer1"] = { L["Enchanting"]..": "..L["Bracer"], "AtlasLootCrafting" },
+        ["EnchantingGlove1"] = { L["Enchanting"]..": "..L["Gloves"], "AtlasLootCrafting" },
+        ["EnchantingBoots1"] = { L["Enchanting"]..": "..L["Boots"], "AtlasLootCrafting" },
+        ["Enchanting2HWeapon1"] = { L["Enchanting"]..": "..L["2H Weapon"], "AtlasLootCrafting" },
+        ["EnchantingWeapon1"] = { L["Enchanting"]..": "..L["Weapon"], "AtlasLootCrafting" },
+        ["EnchantingShield1"] = { L["Enchanting"]..": "..L["Shield"], "AtlasLootCrafting" },
+        ["EnchantingMisc1"] = { L["Enchanting"]..": "..L["Misc"], "AtlasLootCrafting" },
+        --Engineering
+        ["EngineeringApprentice1"] = { L["Engineering"]..": "..L["Apprentice"], "AtlasLootCrafting" },
+        ["EngineeringJourneyman1"] = { L["Engineering"]..": "..L["Journeyman"], "AtlasLootCrafting" },
+        ["EngineeringJourneyman2"] = { L["Engineering"]..": "..L["Journeyman"], "AtlasLootCrafting" },
+        ["EngineeringExpert1"] = { L["Engineering"]..": "..L["Expert"], "AtlasLootCrafting" },
+        ["EngineeringExpert2"] = { L["Engineering"]..": "..L["Expert"], "AtlasLootCrafting" },
+        ["EngineeringArtisan1"] = { L["Engineering"]..": "..L["Artisan"], "AtlasLootCrafting" },
+        ["EngineeringArtisan2"] = { L["Engineering"]..": "..L["Artisan"], "AtlasLootCrafting" },
+        ["EngineeringEquipment1"] = { L["Engineering"]..": "..L["Equipment"], "AtlasLootCrafting" },
+        ["EngineeringTrinkets1"] = { L["Engineering"]..": "..L["Trinkets"], "AtlasLootCrafting" },
+        ["EngineeringExplosives1"] = { L["Engineering"]..": "..L["Explosives"], "AtlasLootCrafting" },
+        ["EngineeringParts1"] = { L["Engineering"]..": "..L["Parts"], "AtlasLootCrafting" },
+        ["EngineeringMisc1"] = { L["Engineering"]..": "..L["Misc"], "AtlasLootCrafting" },
+        ["EngineeringMisc2"] = { L["Engineering"]..": "..L["Misc"], "AtlasLootCrafting" },
+        ["EngineeringMisc3"] = { L["Engineering"]..": "..L["Misc"], "AtlasLootCrafting" },
+        ["EngineeringWeapons1"] = { L["Engineering"]..": "..L["Misc"], "AtlasLootCrafting" },
+        ["Gnomish1"] = { L["Gnomish Engineering"], "AtlasLootCrafting" },
+        ["Goblin1"] = { L["Goblin Engineering"], "AtlasLootCrafting" },
+
+        --Leatherworking
+        ["LeatherApprentice1"] = { L["Leatherworking"]..": "..L["Apprentice"], "AtlasLootCrafting" },
+        ["LeatherJourneyman1"] = { L["Leatherworking"]..": "..L["Journeyman"], "AtlasLootCrafting" },
+        ["LeatherJourneyman2"] = { L["Leatherworking"]..": "..L["Journeyman"], "AtlasLootCrafting" },
+        ["LeatherExpert1"] = { L["Leatherworking"]..": "..L["Expert"], "AtlasLootCrafting" },
+        ["LeatherExpert2"] = { L["Leatherworking"]..": "..L["Expert"], "AtlasLootCrafting" },
+        ["LeatherArtisan1"] = { L["Leatherworking"]..": "..L["Artisan"], "AtlasLootCrafting" },
+        ["LeatherArtisan2"] = { L["Leatherworking"]..": "..L["Artisan"], "AtlasLootCrafting" },
+        ["LeatherArtisan3"] = { L["Leatherworking"]..": "..L["Artisan"], "AtlasLootCrafting" },
+        ["LeatherArtisan4"] = { L["Leatherworking"]..": "..L["Artisan"], "AtlasLootCrafting" },
+        ["Dragonscale1"] = { L["Dragonscale Leatherworking"], "AtlasLootCrafting" },
+        ["Elemental1"] = { L["Elemental Leatherworking"], "AtlasLootCrafting" },
+        ["Tribal1"] = { L["Tribal Leatherworking"], "AtlasLootCrafting" },
+        ["LeatherHelm1"] = { L["Leatherworking"]..": "..L["Helm"], "AtlasLootCrafting" },
+        ["LeatherShoulders1"] = { L["Leatherworking"]..": "..L["Shoulders"], "AtlasLootCrafting" },
+        ["LeatherCloak1"] = { L["Leatherworking"]..": "..L["Cloak"], "AtlasLootCrafting" },
+        ["LeatherChest1"] = { L["Leatherworking"]..": "..L["Chest"], "AtlasLootCrafting" },
+        ["LeatherChest2"] = { L["Leatherworking"]..": "..L["Chest"], "AtlasLootCrafting" },
+        ["LeatherBracers1"] = { L["Leatherworking"]..": "..L["Bracers"], "AtlasLootCrafting" },
+        ["LeatherGloves1"] = { L["Leatherworking"]..": "..L["Gloves"], "AtlasLootCrafting" },
+        ["LeatherGloves2"] = { L["Leatherworking"]..": "..L["Gloves"], "AtlasLootCrafting" },
+        ["LeatherBelt1"] = { L["Leatherworking"]..": "..L["Belt"], "AtlasLootCrafting" },
+        ["LeatherPants1"] = { L["Leatherworking"]..": "..L["Pants"], "AtlasLootCrafting" },
+        ["LeatherPants2"] = { L["Leatherworking"]..": "..L["Pants"], "AtlasLootCrafting" },
+        ["LeatherBoots1"] = { L["Leatherworking"]..": "..L["Boots"], "AtlasLootCrafting" },
+        ["LeatherBags1"] = { L["Leatherworking"]..": "..L["Bags"], "AtlasLootCrafting" },
+        ["LeatherMisc1"] = { L["Leatherworking"]..": "..L["Misc"], "AtlasLootCrafting" },
+        --Mining
+        ["Mining1"] = { L["Mining"], "AtlasLootCrafting" },
+        ["Smelting1"] = { L["Smelting"], "AtlasLootCrafting" },
+        ["Herbalism1"] = { L["Herbalism"], "AtlasLootCrafting" },
+        ["Herbalism2"] = { L["Herbalism"], "AtlasLootCrafting" },
+        --Tailoring
+        ["TailoringApprentice1"] = { L["Tailoring"]..": "..L["Apprentice"], "AtlasLootCrafting" },
+        ["TailoringApprentice2"] = { L["Tailoring"]..": "..L["Apprentice"], "AtlasLootCrafting" },
+        ["TailoringJourneyman1"] = { L["Tailoring"]..": "..L["Journeyman"], "AtlasLootCrafting" },
+        ["TailoringJourneyman2"] = { L["Tailoring"]..": "..L["Journeyman"], "AtlasLootCrafting" },
+        ["TailoringExpert1"] = { L["Tailoring"]..": "..L["Expert"], "AtlasLootCrafting" },
+        ["TailoringExpert2"] = { L["Tailoring"]..": "..L["Expert"], "AtlasLootCrafting" },
+        ["TailoringExpert3"] = { L["Tailoring"]..": "..L["Expert"], "AtlasLootCrafting" },
+        ["TailoringArtisan1"] = { L["Tailoring"]..": "..L["Artisan"], "AtlasLootCrafting" },
+        ["TailoringArtisan2"] = { L["Tailoring"]..": "..L["Artisan"], "AtlasLootCrafting" },
+        ["TailoringArtisan3"] = { L["Tailoring"]..": "..L["Artisan"], "AtlasLootCrafting" },
+        ["TailoringArtisan4"] = { L["Tailoring"]..": "..L["Artisan"], "AtlasLootCrafting" },
+        ["TailoringArtisan5"] = { L["Tailoring"]..": "..L["Artisan"], "AtlasLootCrafting" },
+        ["TailoringHelm1"] = { L["Tailoring"]..": "..L["Helm"], "AtlasLootCrafting" },
+        ["TailoringShoulders1"] = { L["Tailoring"]..": "..L["Shoulders"], "AtlasLootCrafting" },
+        ["TailoringCloak1"] = { L["Tailoring"]..": "..L["Cloak"], "AtlasLootCrafting" },
+        ["TailoringChest1"] = { L["Tailoring"]..": "..L["Chest"], "AtlasLootCrafting" },
+        ["TailoringChest2"] = { L["Tailoring"]..": "..L["Chest"], "AtlasLootCrafting" },
+        ["TailoringBracers1"] = { L["Tailoring"]..": "..L["Bracers"], "AtlasLootCrafting" },
+        ["TailoringGloves1"] = { L["Tailoring"]..": "..L["Gloves"], "AtlasLootCrafting" },
+        ["TailoringGloves2"] = { L["Tailoring"]..": "..L["Gloves"], "AtlasLootCrafting" },
+        ["TailoringBelt1"] = { L["Tailoring"]..": "..L["Belt"], "AtlasLootCrafting" },
+        ["TailoringPants1"] = { L["Tailoring"]..": "..L["Pants"], "AtlasLootCrafting" },
+        ["TailoringBoots1"] = { L["Tailoring"]..": "..L["Boots"], "AtlasLootCrafting" },
+        ["TailoringBags1"] = { L["Tailoring"]..": "..L["Bags"], "AtlasLootCrafting" },
+        ["TailoringShirt1"] = { L["Tailoring"]..": "..L["Shirt"], "AtlasLootCrafting" },
+        ["TailoringMisc1"] = { L["Tailoring"]..": "..L["Misc"], "AtlasLootCrafting" },
+        --Jewelcrafting
+        ["JewelcraftingApprentice1"] = { L["Jewelcrafting"]..": "..L["Apprentice"], "AtlasLootCrafting" },
+        ["JewelcraftingJourneyman1"] = { L["Jewelcrafting"]..": "..L["Journeyman"], "AtlasLootCrafting" },
+        ["JewelcraftingJourneyman2"] = { L["Jewelcrafting"]..": "..L["Journeyman"], "AtlasLootCrafting" },
+        ["JewelcraftingExpert1"] = { L["Jewelcrafting"]..": "..L["Expert"], "AtlasLootCrafting" },
+        ["JewelcraftingExpert2"] = { L["Jewelcrafting"]..": "..L["Expert"], "AtlasLootCrafting" },
+        ["JewelcraftingExpert3"] = { L["Jewelcrafting"]..": "..L["Expert"], "AtlasLootCrafting" },
+        ["JewelcraftingArtisan1"] = { L["Jewelcrafting"]..": "..L["Artisan"], "AtlasLootCrafting" },
+        ["JewelcraftingArtisan2"] = { L["Jewelcrafting"]..": "..L["Artisan"], "AtlasLootCrafting" },
+        ["JewelcraftingArtisan3"] = { L["Jewelcrafting"]..": "..L["Artisan"], "AtlasLootCrafting" },
+        ["JewelcraftingGemstones1"] = { L["Jewelcrafting"]..": "..L["Gemstones"], "AtlasLootCrafting" },
+        ["JewelcraftingRings1"] = { L["Jewelcrafting"]..": "..L["Rings"], "AtlasLootCrafting" },
+        ["JewelcraftingRings2"] = { L["Jewelcrafting"]..": "..L["Rings"], "AtlasLootCrafting" },
+        ["JewelcraftingAmulets1"] = { L["Jewelcrafting"]..": "..L["Amulets"], "AtlasLootCrafting" },
+        ["JewelcraftingAmulets2"] = { L["Jewelcrafting"]..": "..L["Amulets"], "AtlasLootCrafting" },
+        ["JewelcraftingHelm1"] = { L["Jewelcrafting"]..": "..L["Head"], "AtlasLootCrafting" },
+        ["JewelcraftingBracers1"] = { L["Jewelcrafting"]..": "..L["Bracers"], "AtlasLootCrafting" },
+        ["JewelcraftingOffHands1"] = { L["Jewelcrafting"]..": "..L["Off Hand"], "AtlasLootCrafting" },
+        ["JewelcraftingStaves1"] = { L["Jewelcrafting"]..": "..L["Staff"], "AtlasLootCrafting" },
+        ["JewelcraftingTrinkets1"] = { L["Jewelcrafting"]..": "..L["Trinkets"], "AtlasLootCrafting" },
+        ["JewelcraftingMisc1"] = { L["Jewelcrafting"]..": "..L["Misc"], "AtlasLootCrafting" },
+        ["JewelcraftingGemology1"] = { L["Jewelcrafting"]..": "..L["Gemology"], "AtlasLootCrafting" },
+        ["JewelcraftingGoldsmithing1"] = { L["Jewelcrafting"]..": "..L["Goldsmithing"], "AtlasLootCrafting" },
+        --Cooking
+        ["CookingApprentice1"] = { L["Cooking"]..": "..L["Apprentice"], "AtlasLootCrafting" },
+        ["CookingJourneyman1"] = { L["Cooking"]..": "..L["Journeyman"], "AtlasLootCrafting" },
+        ["CookingExpert1"] = { L["Cooking"]..": "..L["Expert"], "AtlasLootCrafting" },
+        ["CookingArtisan1"] = { L["Cooking"]..": "..L["Artisan"], "AtlasLootCrafting" },
+        --FirstAid
+        ["FirstAid1"] = { L["First Aid"], "AtlasLootCrafting" },
+        --Survival
+        ["SurvivalApprentice1"] = { L["Survival"], "AtlasLootCrafting" },
+        ["SurvivalJourneyman1"] = { L["Survival"], "AtlasLootCrafting" },
+        ["SurvivalExpert1"] = { L["Survival"], "AtlasLootCrafting" },
+        ["SurvivalArtisan1"] = { L["Survival"], "AtlasLootCrafting" },
+        ["Gardening1"] = { L["Gardening"], "AtlasLootCrafting" },
+        --Poisons
+        ["Poisons1"] = { L["Poisons"], "AtlasLootCrafting" },
+    },
+    -----------
+    --- PvP ---
+    -----------
+    ["Battlegrounds"] = {
+        --Blood Ring
+        ["BRRepFriendly"] = { L["Blood Ring"].." "..L["Friendly Rewards"], "AtlasLootBGItems" },
+        ["BRRepHonored"] = { L["Blood Ring"].." "..L["Honored Rewards"], "AtlasLootBGItems" },
+        ["BRRepRevered"] = { L["Blood Ring"].." "..L["Revered Rewards"], "AtlasLootBGItems" },
+        ["BRRepExalted"] = { L["Blood Ring"].." "..L["Exalted Rewards"], "AtlasLootBGItems" },
+        ["BRRepTokens"] = { L["Token of Blood Rewards"], "AtlasLootBGItems" },
+        --Alterac Valley
+        ["AVRepFriendly"] = { L["Alterac Valley"].." "..L["51-60 Friendly Rewards"], "AtlasLootBGItems" },
+        ["AVRepHonored"] = { L["Alterac Valley"].." "..L["51-60 Honored Rewards"], "AtlasLootBGItems" },
+        ["AVRepRevered"] = { L["Alterac Valley"].." "..L["51-60 Revered Rewards"], "AtlasLootBGItems" },
+        ["AVRepExalted"] = { L["Alterac Valley"].." "..L["51-60 Exalted Rewards"], "AtlasLootBGItems" },
+        ["AVKorrak"] = { L["Korrak the Bloodrager"], "AtlasLootBGItems" },
+        ["AVLokholarIvus"] = { L["Ivus & Lokholar"], "AtlasLootBGItems" },
+        --Arathi Basin
+        ["ABRepFriendly"] = { L["Arathi Basin"].." "..L["Friendly Rewards"], "AtlasLootBGItems" },
+        ["ABRepHonored2029"] = { L["Arathi Basin"].." "..L["20-29 Honored Rewards"], "AtlasLootBGItems" },
+        ["ABRepHonored3039"] = { L["Arathi Basin"].." "..L["30-39 Honored Rewards"], "AtlasLootBGItems" },
+        ["ABRepHonored4049"] = { L["Arathi Basin"].." "..L["40-49 Honored Rewards"], "AtlasLootBGItems" },
+        ["ABRepHonored5059"] = { L["Arathi Basin"].." "..L["50-59 Honored Rewards"], "AtlasLootBGItems" },
+        ["ABRepRevered2029"] = { L["Arathi Basin"].." "..L["20-29 Revered Rewards"], "AtlasLootBGItems" },
+        ["ABRepRevered3039"] = { L["Arathi Basin"].." "..L["30-39 Revered Rewards"], "AtlasLootBGItems" },
+        ["ABRepRevered4049"] = { L["Arathi Basin"].." "..L["40-49 Revered Rewards"], "AtlasLootBGItems" },
+        ["ABRepRevered5059"] = { L["Arathi Basin"].." "..L["50-59 Revered Rewards"], "AtlasLootBGItems" },
+        ["ABRepExalted"] = { L["Arathi Basin"].." "..L["60 Exalted Rewards"], "AtlasLootBGItems" },
+        --Warsong Gulch
+        ["WSGRepFriendly"] = { L["Warsong Gulch"].." "..L["Friendly Rewards"], "AtlasLootBGItems" },
+        ["WSGRepHonored1019"] = { L["Warsong Gulch"].." "..L["10-19 Honored Rewards"], "AtlasLootBGItems" },
+        ["WSGRepHonored2029"] = { L["Warsong Gulch"].." "..L["20-29 Honored Rewards"], "AtlasLootBGItems" },
+        ["WSGRepHonored3039"] = { L["Warsong Gulch"].." "..L["30-39 Honored Rewards"], "AtlasLootBGItems" },
+        ["WSGRepHonored4049"] = { L["Warsong Gulch"].." "..L["40-49 Honored Rewards"], "AtlasLootBGItems" },
+        ["WSGRepHonored5059"] = { L["Warsong Gulch"].." "..L["50-59 Honored Rewards"], "AtlasLootBGItems" },
+        ["WSGRepRevered1019"] = { L["Warsong Gulch"].." "..L["10-19 Revered Rewards"], "AtlasLootBGItems" },
+        ["WSGRepRevered2029"] = { L["Warsong Gulch"].." "..L["20-29 Revered Rewards"], "AtlasLootBGItems" },
+        ["WSGRepRevered3039"] = { L["Warsong Gulch"].." "..L["30-39 Revered Rewards"], "AtlasLootBGItems" },
+        ["WSGRepRevered4049"] = { L["Warsong Gulch"].." "..L["40-49 Revered Rewards"], "AtlasLootBGItems" },
+        ["WSGRepRevered5059"] = { L["Warsong Gulch"].." "..L["50-59 Revered Rewards"], "AtlasLootBGItems" },
+        ["WSGRepExalted4049"] = { L["Warsong Gulch"].." "..L["40-49 Exalted Rewards"], "AtlasLootBGItems" },
+        ["WSGRepExalted5059"] = { L["Warsong Gulch"].." "..L["50-59 Exalted Rewards"], "AtlasLootBGItems" },
+        ["WSGRepExalted60"] = { L["Warsong Gulch"].." "..L["60 Exalted Rewards"], "AtlasLootBGItems" },
+    },
+    ["PvP"] = {
+        --Misc Other PvP
+        ["PvP60Accessories1"] = { L["PvP Accessories"], "AtlasLootGeneralPvPItems" },
+        ["PvP60Accessories2"] = { L["PvP Accessories - Alliance"], "AtlasLootGeneralPvPItems" },
+        ["PvP60Accessories3"] = { L["PvP Accessories - Horde"], "AtlasLootGeneralPvPItems" },
+        ["PvP60Accessories4"] = { L["PvP Accessories"], "AtlasLootGeneralPvPItems" },
+        ["PVPWeapons1"] = { L["PvP Weapons"], "AtlasLootGeneralPvPItems" },
+        ["PVPWeapons2"] = { L["PvP Weapons"], "AtlasLootGeneralPvPItems" },
+        ["PvPMountsPvP"] = { L["PvP Mounts"], "AtlasLootGeneralPvPItems" },
+        --Level 60 PvP Sets
+        ["PVPDruid"] = { L["Druid"].." - "..L["PvP Sets"], "AtlasLootGeneralPvPItems" },
+        ["PVPHunter"] = { L["Hunter"].." - "..L["PvP Sets"], "AtlasLootGeneralPvPItems" },
+        ["PVPMage"] = { L["Mage"].." - "..L["PvP Sets"], "AtlasLootGeneralPvPItems" },
+        ["PVPPaladin"] = { L["Paladin"].." - "..L["PvP Sets"], "AtlasLootGeneralPvPItems" },
+        ["PVPPriest"] = { L["Priest"].." - "..L["PvP Sets"], "AtlasLootGeneralPvPItems" },
+        ["PVPRogue"] = { L["Rogue"].." - "..L["PvP Sets"], "AtlasLootGeneralPvPItems" },
+        ["PVPShaman"] = { L["Shaman"].." - "..L["PvP Sets"], "AtlasLootGeneralPvPItems" },
+        ["PVPWarlock"] = { L["Warlock"].." - "..L["PvP Sets"], "AtlasLootGeneralPvPItems" },
+        ["PVPWarrior"] = { L["Warrior"].." - "..L["PvP Sets"], "AtlasLootGeneralPvPItems" },
+    },
+}
+
+do
+    local entries = AtlasLoot_TableNames
+    local source
+    source = entries["BWLNefarian"]
+    entries["BWLNefarianOctoLootPage2"] = {source[1] .. " (2)", source[2], source[3]}
+    source = entries["BWLNefarian"]
+    entries["BWLNefarianOctoLootPage3"] = {source[1] .. " (3)", source[2], source[3]}
+    source = entries["BWLNefarian"]
+    entries["BWLNefarianOctoLootPage4"] = {source[1] .. " (4)", source[2], source[3]}
+    source = entries["MCIncindis"]
+    entries["MCIncindisOctoLootPage2"] = {source[1] .. " (2)", source[2], source[3]}
+    source = entries["MCLucifron"]
+    entries["MCLucifronOctoLootPage2"] = {source[1] .. " (2)", source[2], source[3]}
+    source = entries["MCMagmadar"]
+    entries["MCMagmadarOctoLootPage2"] = {source[1] .. " (2)", source[2], source[3]}
+    source = entries["MCGehennas"]
+    entries["MCGehennasOctoLootPage2"] = {source[1] .. " (2)", source[2], source[3]}
+    source = entries["MCGarr"]
+    entries["MCGarrOctoLootPage2"] = {source[1] .. " (2)", source[2], source[3]}
+    source = entries["MCShazzrah"]
+    entries["MCShazzrahOctoLootPage2"] = {source[1] .. " (2)", source[2], source[3]}
+    source = entries["MCGeddon"]
+    entries["MCGeddonOctoLootPage2"] = {source[1] .. " (2)", source[2], source[3]}
+    source = entries["MCGolemagg"]
+    entries["MCGolemaggOctoLootPage2"] = {source[1] .. " (2)", source[2], source[3]}
+    source = entries["MCThaurissan"]
+    entries["MCThaurissanOctoLootPage2"] = {source[1] .. " (2)", source[2], source[3]}
+    source = entries["MCRagnaros"]
+    entries["MCRagnarosOctoLootPage2"] = {source[1] .. " (2)", source[2], source[3]}
+    source = entries["MCRagnaros"]
+    entries["MCRagnarosOctoLootPage3"] = {source[1] .. " (3)", source[2], source[3]}
+    source = entries["MCRagnaros"]
+    entries["MCRagnarosOctoLootPage4"] = {source[1] .. " (4)", source[2], source[3]}
+    source = entries["Onyxia"]
+    entries["OnyxiaOctoLootPage2"] = {source[1] .. " (2)", source[2], source[3]}
+    source = entries["ZGThekal"]
+    entries["ZGThekalOctoLootPage2"] = {source[1] .. " (2)", source[2], source[3]}
+    source = entries["AQ20Ossirian"]
+    entries["AQ20OssirianOctoLootPage2"] = {source[1] .. " (2)", source[2], source[3]}
+    source = entries["AQ40Skeram"]
+    entries["AQ40SkeramOctoLootPage2"] = {source[1] .. " (2)", source[2], source[3]}
+    source = entries["AQ40Ouro"]
+    entries["AQ40OuroOctoLootPage2"] = {source[1] .. " (2)", source[2], source[3]}
+    source = entries["SWStHamhock"]
+    entries["SWStHamhockOctoLootPage2"] = {source[1] .. " (2)", source[2], source[3]}
+    source = entries["SWStBazil"]
+    entries["SWStBazilOctoLootPage2"] = {source[1] .. " (2)", source[2], source[3]}
+    source = entries["SWStBazil"]
+    entries["SWStBazilOctoLootPage3"] = {source[1] .. " (3)", source[2], source[3]}
+    source = entries["BFDBaronAquanis"]
+    entries["BFDBaronAquanisOctoLootPage2"] = {source[1] .. " (2)", source[2], source[3]}
+    source = entries["KCCommanderAndreon"]
+    entries["KCCommanderAndreonOctoLootPage2"] = {source[1] .. " (2)", source[2], source[3]}
+    source = entries["KCCommanderAndreon"]
+    entries["KCCommanderAndreonOctoLootPage3"] = {source[1] .. " (3)", source[2], source[3]}
+    source = entries["KCCommanderAndreon"]
+    entries["KCCommanderAndreonOctoLootPage4"] = {source[1] .. " (4)", source[2], source[3]}
+    source = entries["KCCommanderAndreon"]
+    entries["KCCommanderAndreonOctoLootPage5"] = {source[1] .. " (5)", source[2], source[3]}
+    source = entries["STSpawnOfHakkar"]
+    entries["STSpawnOfHakkarOctoLootPage2"] = {source[1] .. " (2)", source[2], source[3]}
+    source = entries["ZFThekatheMartyr"]
+    entries["ZFThekatheMartyrOctoLootPage2"] = {source[1] .. " (2)", source[2], source[3]}
+    source = entries["ZFThekatheMartyr"]
+    entries["ZFThekatheMartyrOctoLootPage3"] = {source[1] .. " (3)", source[2], source[3]}
+    source = entries["ZFThekatheMartyr"]
+    entries["ZFThekatheMartyrOctoLootPage4"] = {source[1] .. " (4)", source[2], source[3]}
+    source = entries["ZFNekrumGutchewer"]
+    entries["ZFNekrumGutchewerOctoLootPage2"] = {source[1] .. " (2)", source[2], source[3]}
+    source = entries["ZFSergeantBly"]
+    entries["ZFSergeantBlyOctoLootPage2"] = {source[1] .. " (2)", source[2], source[3]}
+    source = entries["ZFZerillis"]
+    entries["ZFZerillisOctoLootPage2"] = {source[1] .. " (2)", source[2], source[3]}
+    source = entries["ZFHydromancerVelratha"]
+    entries["ZFHydromancerVelrathaOctoLootPage2"] = {source[1] .. " (2)", source[2], source[3]}
+    source = entries["ZFSandfury"]
+    entries["ZFSandfuryOctoLootPage2"] = {source[1] .. " (2)", source[2], source[3]}
+    source = entries["ZFSandfury"]
+    entries["ZFSandfuryOctoLootPage3"] = {source[1] .. " (3)", source[2], source[3]}
+    source = entries["RFKRazorfenSpearhide"]
+    entries["RFKRazorfenSpearhideOctoLootPage2"] = {source[1] .. " (2)", source[2], source[3]}
+    source = entries["RFKRazorfenSpearhide"]
+    entries["RFKRazorfenSpearhideOctoLootPage3"] = {source[1] .. " (3)", source[2], source[3]}
+    source = entries["RFCOggleflint"]
+    entries["RFCOggleflintOctoLootPage2"] = {source[1] .. " (2)", source[2], source[3]}
+    source = entries["RFCBazzalan"]
+    entries["RFCBazzalanOctoLootPage2"] = {source[1] .. " (2)", source[2], source[3]}
+    source = entries["SFKFelSteed"]
+    entries["SFKFelSteedOctoLootPage2"] = {source[1] .. " (2)", source[2], source[3]}
+    source = entries["SFKFelSteed"]
+    entries["SFKFelSteedOctoLootPage3"] = {source[1] .. " (3)", source[2], source[3]}
+    source = entries["SFKArugalsVoidwalker"]
+    entries["SFKArugalsVoidwalkerOctoLootPage2"] = {source[1] .. " (2)", source[2], source[3]}
+    source = entries["SFKArugalsVoidwalker"]
+    entries["SFKArugalsVoidwalkerOctoLootPage3"] = {source[1] .. " (3)", source[2], source[3]}
+    source = entries["DMEAlzzin"]
+    entries["DMEAlzzinOctoLootPage2"] = {source[1] .. " (2)", source[2], source[3]}
+    source = entries["DMNGuardSlipkik"]
+    entries["DMNGuardSlipkikOctoLootPage2"] = {source[1] .. " (2)", source[2], source[3]}
+    source = entries["DMNKingGordok"]
+    entries["DMNKingGordokOctoLootPage2"] = {source[1] .. " (2)", source[2], source[3]}
+    source = entries["DMWImmolthar"]
+    entries["DMWImmoltharOctoLootPage2"] = {source[1] .. " (2)", source[2], source[3]}
+    source = entries["STRATMalor"]
+    entries["STRATMalorOctoLootPage2"] = {source[1] .. " (2)", source[2], source[3]}
+    source = entries["STRATMalor"]
+    entries["STRATMalorOctoLootPage3"] = {source[1] .. " (3)", source[2], source[3]}
+    source = entries["STRATMalor"]
+    entries["STRATMalorOctoLootPage4"] = {source[1] .. " (4)", source[2], source[3]}
+    source = entries["STRATBaronRivendare"]
+    entries["STRATBaronRivendareOctoLootPage2"] = {source[1] .. " (2)", source[2], source[3]}
+    source = entries["SCHOLOInstructorMalicia"]
+    entries["SCHOLOInstructorMaliciaOctoLootPage2"] = {source[1] .. " (2)", source[2], source[3]}
+    source = entries["SCHOLODoctorTheolenKrastinov"]
+    entries["SCHOLODoctorTheolenKrastinovOctoLootPage2"] = {source[1] .. " (2)", source[2], source[3]}
+    source = entries["SCHOLOLorekeeperPolkelt"]
+    entries["SCHOLOLorekeeperPolkeltOctoLootPage2"] = {source[1] .. " (2)", source[2], source[3]}
+    source = entries["SCHOLOTheRavenian"]
+    entries["SCHOLOTheRavenianOctoLootPage2"] = {source[1] .. " (2)", source[2], source[3]}
+    source = entries["SCHOLOLordAlexeiBarov"]
+    entries["SCHOLOLordAlexeiBarovOctoLootPage2"] = {source[1] .. " (2)", source[2], source[3]}
+    source = entries["SCHOLOLadyIlluciaBarov"]
+    entries["SCHOLOLadyIlluciaBarovOctoLootPage2"] = {source[1] .. " (2)", source[2], source[3]}
+    source = entries["BRDPyron"]
+    entries["BRDPyronOctoLootPage2"] = {source[1] .. " (2)", source[2], source[3]}
+    source = entries["BRDPyron"]
+    entries["BRDPyronOctoLootPage3"] = {source[1] .. " (3)", source[2], source[3]}
+    source = entries["BRMScarshieldQuartermaster"]
+    entries["BRMScarshieldQuartermasterOctoLootPage2"] = {source[1] .. " (2)", source[2], source[3]}
+    source = entries["DMMarisaduPaige"]
+    entries["DMMarisaduPaigeOctoLootPage2"] = {source[1] .. " (2)", source[2], source[3]}
+    source = entries["DMForemanThistlenettle"]
+    entries["DMForemanThistlenettleOctoLootPage2"] = {source[1] .. " (2)", source[2], source[3]}
+    source = entries["GnTechbot"]
+    entries["GnTechbotOctoLootPage2"] = {source[1] .. " (2)", source[2], source[3]}
+    source = entries["WCMadMagglish"]
+    entries["WCMadMagglishOctoLootPage2"] = {source[1] .. " (2)", source[2], source[3]}
+    source = entries["WCMadMagglish"]
+    entries["WCMadMagglishOctoLootPage3"] = {source[1] .. " (3)", source[2], source[3]}
+    source = entries["DMRBroodmother"]
+    entries["DMRBroodmotherOctoLootPage2"] = {source[1] .. " (2)", source[2], source[3]}
+    source = entries["DMRBroodmother"]
+    entries["DMRBroodmotherOctoLootPage3"] = {source[1] .. " (3)", source[2], source[3]}
+    source = entries["DMRGarlok"]
+    entries["DMRGarlokOctoLootPage2"] = {source[1] .. " (2)", source[2], source[3]}
+    source = entries["DMRGarlok"]
+    entries["DMRGarlokOctoLootPage3"] = {source[1] .. " (3)", source[2], source[3]}
+    source = entries["DMRGarlok"]
+    entries["DMRGarlokOctoLootPage4"] = {source[1] .. " (4)", source[2], source[3]}
+    source = entries["DMRGarlok"]
+    entries["DMRGarlokOctoLootPage5"] = {source[1] .. " (5)", source[2], source[3]}
+    source = entries["DMROverlord"]
+    entries["DMROverlordOctoLootPage2"] = {source[1] .. " (2)", source[2], source[3]}
+    source = entries["DMROverlord"]
+    entries["DMROverlordOctoLootPage3"] = {source[1] .. " (3)", source[2], source[3]}
+    source = entries["DMROverlord"]
+    entries["DMROverlordOctoLootPage4"] = {source[1] .. " (4)", source[2], source[3]}
+    source = entries["DMROverlord"]
+    entries["DMROverlordOctoLootPage5"] = {source[1] .. " (5)", source[2], source[3]}
+    source = entries["DMRHalgan"]
+    entries["DMRHalganOctoLootPage2"] = {source[1] .. " (2)", source[2], source[3]}
+    source = entries["DMRHalgan"]
+    entries["DMRHalganOctoLootPage3"] = {source[1] .. " (3)", source[2], source[3]}
+    source = entries["DMRHalgan"]
+    entries["DMRHalganOctoLootPage4"] = {source[1] .. " (4)", source[2], source[3]}
+    source = entries["DMRHalgan"]
+    entries["DMRHalganOctoLootPage5"] = {source[1] .. " (5)", source[2], source[3]}
+    source = entries["Nerubian"]
+    entries["NerubianOctoLootPage2"] = {source[1] .. " (2)", source[2], source[3]}
+    source = entries["Nerubian"]
+    entries["NerubianOctoLootPage3"] = {source[1] .. " (3)", source[2], source[3]}
+    source = entries["Nerubian"]
+    entries["NerubianOctoLootPage4"] = {source[1] .. " (4)", source[2], source[3]}
+    source = entries["ShadeMage"]
+    entries["ShadeMageOctoLootPage2"] = {source[1] .. " (2)", source[2], source[3]}
+    source = entries["WitchDoctorTanzo"]
+    entries["WitchDoctorTanzoOctoLootPage2"] = {source[1] .. " (2)", source[2], source[3]}
+    source = entries["Bonecruncher"]
+    entries["BonecruncherOctoLootPage2"] = {source[1] .. " (2)", source[2], source[3]}
+    source = entries["Bonecruncher"]
+    entries["BonecruncherOctoLootPage3"] = {source[1] .. " (3)", source[2], source[3]}
+    source = entries["Bonecruncher"]
+    entries["BonecruncherOctoLootPage4"] = {source[1] .. " (4)", source[2], source[3]}
+    source = entries["ProfessorLysander"]
+    entries["ProfessorLysanderOctoLootPage2"] = {source[1] .. " (2)", source[2], source[3]}
+    source = entries["Rukthok"]
+    entries["RukthokOctoLootPage2"] = {source[1] .. " (2)", source[2], source[3]}
+    source = entries["Rukthok"]
+    entries["RukthokOctoLootPage3"] = {source[1] .. " (3)", source[2], source[3]}
+    source = entries["Rukthok"]
+    entries["RukthokOctoLootPage4"] = {source[1] .. " (4)", source[2], source[3]}
+    source = entries["Rukthok"]
+    entries["RukthokOctoLootPage5"] = {source[1] .. " (5)", source[2], source[3]}
+    source = entries["MargontheMighty"]
+    entries["MargontheMightyOctoLootPage2"] = {source[1] .. " (2)", source[2], source[3]}
+    source = entries["MargontheMighty"]
+    entries["MargontheMightyOctoLootPage3"] = {source[1] .. " (3)", source[2], source[3]}
+    source = entries["Embereye"]
+    entries["EmbereyeOctoLootPage2"] = {source[1] .. " (2)", source[2], source[3]}
+    source = entries["Embereye"]
+    entries["EmbereyeOctoLootPage3"] = {source[1] .. " (3)", source[2], source[3]}
+    source = entries["Aquitus"]
+    entries["AquitusOctoLootPage2"] = {source[1] .. " (2)", source[2], source[3]}
+    source = entries["Aquitus"]
+    entries["AquitusOctoLootPage3"] = {source[1] .. " (3)", source[2], source[3]}
+    source = entries["Letashaz"]
+    entries["LetashazOctoLootPage2"] = {source[1] .. " (2)", source[2], source[3]}
+    source = entries["Letashaz"]
+    entries["LetashazOctoLootPage3"] = {source[1] .. " (3)", source[2], source[3]}
+    source = entries["ShadeflayerGoliath"]
+    entries["ShadeflayerGoliathOctoLootPage2"] = {source[1] .. " (2)", source[2], source[3]}
+    source = entries["ShadeflayerGoliath"]
+    entries["ShadeflayerGoliathOctoLootPage3"] = {source[1] .. " (3)", source[2], source[3]}
+end
+
+do
+    local entries = AtlasLoot_TableNames
+    local source
+    source = entries["MCTwins"]
+    entries["MCTwinsOctoLootPage2"] = {source[1] .. " (2)", source[2], source[3]}
+    source = entries["MaraNamelesProphet"]
+    entries["MaraNamelesProphetOctoLootPage2"] = {source[1] .. " (2)", source[2], source[3]}
+    source = entries["MaraNamelesProphet"]
+    entries["MaraNamelesProphetOctoLootPage3"] = {source[1] .. " (3)", source[2], source[3]}
+    source = entries["DMNThimblejack"]
+    entries["DMNThimblejackOctoLootPage2"] = {source[1] .. " (2)", source[2], source[3]}
+    source = entries["ESSolnius1"]
+    entries["ESSolnius1OctoLootPage2"] = {source[1] .. " (2)", source[2], source[3]}
+    source = entries["KKazzak"]
+    entries["KKazzakOctoLootPage2"] = {source[1] .. " (2)", source[2], source[3]}
+    source = entries["KKazzak"]
+    entries["KKazzakOctoLootPage3"] = {source[1] .. " (3)", source[2], source[3]}
+    source = entries["KKazzak"]
+    entries["KKazzakOctoLootPage4"] = {source[1] .. " (4)", source[2], source[3]}
+    source = entries["KKazzak"]
+    entries["KKazzakOctoLootPage5"] = {source[1] .. " (5)", source[2], source[3]}
+    source = entries["DTaerar"]
+    entries["DTaerarOctoLootPage2"] = {source[1] .. " (2)", source[2], source[3]}
+    source = entries["DTaerar"]
+    entries["DTaerarOctoLootPage3"] = {source[1] .. " (3)", source[2], source[3]}
+    source = entries["DTaerar"]
+    entries["DTaerarOctoLootPage4"] = {source[1] .. " (4)", source[2], source[3]}
+    source = entries["DEmeriss"]
+    entries["DEmerissOctoLootPage2"] = {source[1] .. " (2)", source[2], source[3]}
+    source = entries["DEmeriss"]
+    entries["DEmerissOctoLootPage3"] = {source[1] .. " (3)", source[2], source[3]}
+    source = entries["DEmeriss"]
+    entries["DEmerissOctoLootPage4"] = {source[1] .. " (4)", source[2], source[3]}
+    source = entries["DLethon"]
+    entries["DLethonOctoLootPage2"] = {source[1] .. " (2)", source[2], source[3]}
+    source = entries["DLethon"]
+    entries["DLethonOctoLootPage3"] = {source[1] .. " (3)", source[2], source[3]}
+    source = entries["DLethon"]
+    entries["DLethonOctoLootPage4"] = {source[1] .. " (4)", source[2], source[3]}
+    source = entries["DYsondre"]
+    entries["DYsondreOctoLootPage2"] = {source[1] .. " (2)", source[2], source[3]}
+    source = entries["DYsondre"]
+    entries["DYsondreOctoLootPage3"] = {source[1] .. " (3)", source[2], source[3]}
+    source = entries["DYsondre"]
+    entries["DYsondreOctoLootPage4"] = {source[1] .. " (4)", source[2], source[3]}
+end
