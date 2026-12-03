@@ -6,6 +6,11 @@ AtlasLoot OctoWoW Edition allows you to view loot from bosses/ enchants/ crafted
   - All previous features has been kept.
   - Database has been updated for Octowow release of client 2026.11.20
 
+## Install
+  Download Code as ZIP.
+  Extract it into your WoW Interface/AddOns folder, make sure the name of the folder is called Atlasloot.
+  Restart WoW and enable the addon.
+
 # Thanks to original author and all contributors
  - Daviesh (original author)
  - Pompa (Turtle WoW World Bosses)

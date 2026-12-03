@@ -20,7 +20,7 @@ local L = AtlasLoot.L
 -- Establish version number and compatible version of Atlas
 local ver = string.gsub(GetAddOnMetadata("AtlasLoot", "Version"), "%.", "0")
 _, _, ver = string.find(ver, "(%d+)")
-ATLASLOOT_VERSION = "|cffFF8400AtlasLoot TW Edition v"..GetAddOnMetadata("AtlasLoot", "Version").."|r"
+ATLASLOOT_VERSION = "|cffFF8400AtlasLoot OctoWoW Edition v"..GetAddOnMetadata("AtlasLoot", "Version").."|r"
 
 -- Compatibility with old EquipCompare/EQCompare
 ATLASLOOT_OPTIONS_EQUIPCOMPARE = L["Use EquipCompare"]
