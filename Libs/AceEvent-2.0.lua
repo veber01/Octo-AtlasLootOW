@@ -12,7 +12,7 @@ Dependencies: AceLibrary, AceOO-2.0
 ]]
 
 local MAJOR_VERSION = "AceEvent-2.0"
-local MINOR_VERSION = "$Revision: 14125 $"
+local MINOR_VERSION = 14126
 
 if not AceLibrary then error(MAJOR_VERSION .. " requires AceLibrary") end
 if not AceLibrary:IsNewVersion(MAJOR_VERSION, MINOR_VERSION) then return end
@@ -399,48 +399,57 @@ local pairs = pairs
 local unpack = unpack
 
 local delayRegistry
+local scheduleSerial = 0
+
 local function OnUpdate()
 	local t = GetTime()
-	local k,v = next(delayRegistry)
-	local last = nil
-	while k do
-		local v_time = v.time
-		if not v_time then
-			delayRegistry[k] = del(v)
-		elseif v_time <= t then
-			local v_repeatDelay = v.repeatDelay
-			if v_repeatDelay then
-				-- use the event time, not the current time, else timing inaccuracies add up over time
-				v.time = v_time + v_repeatDelay
-			end
-			local event = v.event
-			local mem, time
-			if AceEvent_debugTable then
-				mem, time = gcinfo(), GetTime()
-			end
-			if type(event) == "function" then
-				event(unpack(v))
-			else
-				AceEvent:TriggerEvent(event, unpack(v))
-			end
-			if AceEvent_debugTable then
-				mem, time = gcinfo() - mem, GetTime() - time
-				v.mem = v.mem + mem
-				v.timeSpent = v.timeSpent + time
-				v.count = v.count + 1
-			end
-			if not v_repeatDelay then
-				local x = delayRegistry[k]
-				if x and x.time == v_time then -- check if it was manually reset
-					delayRegistry[k] = del(v)
+	local tickSerial = scheduleSerial
+	local due = new()
+	local count = 0
+	-- Callbacks can cancel and schedule timers, so finish traversing the registry first.
+	for key, entry in pairs(delayRegistry) do
+		if not entry.time or entry.time <= t then
+			count = count + 1
+			due[count] = key
+		end
+	end
+	for index = 1, count do
+		local k = due[index]
+		local v = delayRegistry[k]
+		if v and (not v.scheduleSerial or v.scheduleSerial <= tickSerial) then
+			local v_time = v.time
+			if not v_time then
+				delayRegistry[k] = del(v)
+			elseif v_time <= t then
+				local serial = v.scheduleSerial
+				local repeatDelay = v.repeatDelay
+				if repeatDelay then
+					v.time = v_time + repeatDelay
+				end
+				local event = v.event
+				local mem, time
+				if AceEvent_debugTable then
+					mem, time = gcinfo(), GetTime()
+				end
+				if type(event) == "function" then
+					event(unpack(v))
+				else
+					AceEvent:TriggerEvent(event, unpack(v))
+				end
+				if delayRegistry[k] == v and v.scheduleSerial == serial then
+					if mem and AceEvent_debugTable then
+						v.mem = v.mem + gcinfo() - mem
+						v.timeSpent = v.timeSpent + GetTime() - time
+						v.count = v.count + 1
+					end
+					if not repeatDelay and v.time == v_time then
+						delayRegistry[k] = del(v)
+					end
 				end
 			end
 		end
-		if delayRegistry[k] then
-			last = k
-		end
-		k,v = next(delayRegistry, last)
 	end
+	del(due)
 	if not next(delayRegistry) then
 		AceEvent.frame:Hide()
 	end
@@ -510,6 +519,8 @@ local function ScheduleEvent(self, repeating, event, delay, a1, a2, a3, a4, a5, 
 		t.count = 0
 		t.timeSpent = 0
 	end
+	scheduleSerial = scheduleSerial + 1
+	t.scheduleSerial = scheduleSerial
 	delayRegistry[t.id] = t
 	AceEvent.frame:Show()
 	return t.id
