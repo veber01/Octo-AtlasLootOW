@@ -914,6 +914,7 @@ function AtlasLoot.ItemButton_OnEnter(self)
                 if self.droprate then
                     AtlasLootTooltip:AddLine(L["Drop Rate: "]..self.droprate, 1, 1, 0)
                 end
+                AtlasLoot.AddSetItemSources(AtlasLootTooltip, self.itemID)
                 AtlasLootTooltip:Show()
                 if LootLink_AddItem then
                     LootLink_AddItem(name, self.itemID..":0:0:0", color)
@@ -931,6 +932,7 @@ function AtlasLoot.ItemButton_OnEnter(self)
                 if self.droprate then
                     AtlasLootTooltip:AddLine(L["Drop Rate: "]..self.droprate, 1, 1, 0, 1)
                 end
+                AtlasLoot.AddSetItemSources(AtlasLootTooltip, self.itemID)
                 AtlasLootTooltip:Show()
             end
             -- Item Sync tooltips
@@ -942,6 +944,7 @@ function AtlasLoot.ItemButton_OnEnter(self)
             if self.droprate then
                 GameTooltip:AddLine(L["Drop Rate: "]..self.droprate, 1, 1, 0)
             end
+            AtlasLoot.AddSetItemSources(GameTooltip, self.itemID)
             GameTooltip:Show()
             -- Default game tooltips
         else
@@ -957,6 +960,7 @@ function AtlasLoot.ItemButton_OnEnter(self)
             if self.droprate then
                 AtlasLootTooltip:AddLine(L["Drop Rate: "]..self.droprate, 1, 1, 0)
             end
+            AtlasLoot.AddSetItemSources(AtlasLootTooltip, self.itemID)
             AtlasLootTooltip:Show()
         end
     elseif isEnchant then
@@ -1291,6 +1295,7 @@ function AtlasLoot.ContainerItem_OnEnter(self)
     if AtlasLootCharDB.ItemIDs then
         AtlasLootTooltip:AddLine(L["ItemID:"].." "..itemID)
     end
+    AtlasLoot.AddSetItemSources(AtlasLootTooltip, itemID, true)
     AtlasLootTooltip:Show()
 end
 

@@ -11,30 +11,114 @@ function SetTooltipMoney(frame, money)
     end
 end
 
-local function ExtendTooltip(tooltip)
-    if AtlasLootCharDB.ShowSource then
-        local itemID = tonumber(tooltip.itemID)
-        local sources = AtlasLoot_Data["AtlasLootSources"]
-        local source = itemID and sources and sources[itemID]
-        if source then
-            local shown = 0
-            local remaining = 0
-            for entry in IterateSource(source, "[^;]+") do
-                entry = string.gsub(entry, "^%s+", "")
-                if shown < 3 then
-                    tooltip:AddLine(GREY..entry.."|r", 1, 1, 1, 1)
-                    shown = shown + 1
-                else
-                    remaining = remaining + 1
+local function AddSourceLines(tooltip, source)
+    local count = 0
+    for entry in IterateSource(source, "[^;]+") do
+        count = count + 1
+        if count <= 3 then
+            entry = string.gsub(entry, "^%s+", "")
+            tooltip:AddLine(GREY..entry.."|r", 1, 1, 1, 1)
+        end
+    end
+    if count > 3 then
+        tooltip:AddLine(GREY.."+"..(count - 3).." more sources|r")
+    end
+    return count > 0
+end
+
+local function GetItemSource(itemID)
+    local sources = AtlasLoot_Data["AtlasLootSources"]
+    return sources and sources[tonumber(itemID)]
+end
+
+local upgradeQuests = {
+    [18] = "Saving the Best for Last",
+    [19] = "Anthion's Parting Words",
+    [20] = "Saving the Best for Last",
+    [21] = "An Earnest Proposition",
+    [22] = "Just Compensation",
+    [23] = "Just Compensation",
+    [24] = "Anthion's Parting Words",
+    [25] = "Anthion's Parting Words",
+}
+
+local setDropSources
+local setItemRows
+local function GetSetDropSources()
+    if setDropSources then return setDropSources end
+
+    setItemRows = {}
+    for key, rows in pairs(AtlasLoot_Data["AtlasLootSetItems"]) do
+        for _, row in ipairs(rows) do
+            if type(row[2]) == "number" and type(row[4]) == "string" then
+                local quest = string.find(key, "^T0%a+$") and upgradeQuests[row[1]]
+                local _, _, encoded = string.find(row[5] or "", "=q7=(.+)$")
+                if quest or not setItemRows[row[2]] then
+                    setItemRows[row[2]] = {quest = quest, source = encoded}
+                elseif encoded and not setItemRows[row[2]].source then
+                    setItemRows[row[2]].source = encoded
                 end
             end
-            if remaining > 0 then
-                tooltip:AddLine(GREY.."+"..remaining.." more sources|r")
-            end
-            if shown > 0 then
-                tooltip:Show()
+        end
+    end
+
+    local found = {}
+    for _, category in ipairs({"AtlasLootItems", "AtlasLootWBItems"}) do
+        for key, rows in pairs(AtlasLoot_Data[category] or {}) do
+            local base = string.gsub(key, "OctoLootPage%d+$", "")
+            local page = AtlasLoot_TableNames[base]
+            if page and page[2] == category then
+                local zone = page[3] and string.gsub(page[3], "^|c%x+%[[^%]]+%]|r%s*", "") or ""
+                local source = page[1]
+                if zone ~= "" and zone ~= source then source = zone.." - "..source end
+                for _, row in ipairs(rows) do
+                    local itemID = row[2]
+                    if setItemRows[itemID] and type(row[4]) == "string" then
+                        found[itemID] = found[itemID] or {}
+                        found[itemID][source] = true
+                    end
+                end
             end
         end
+    end
+
+    setDropSources = {}
+    for itemID, sources in pairs(found) do
+        local ordered = {}
+        for source in pairs(sources) do table.insert(ordered, source) end
+        table.sort(ordered)
+        setDropSources[itemID] = table.concat(ordered, "; ")
+    end
+    return setDropSources
+end
+
+function AtlasLoot.AddSetItemSources(tooltip, itemID, fromContainer)
+    local context = AtlasLootItemsFrame.refresh
+    if not AtlasLootCharDB.ShowSource or not context then return end
+    if context[2] ~= "AtlasLootSetItems" and not fromContainer then return end
+
+    itemID = tonumber(itemID)
+    if not itemID or itemID <= 0 then return end
+    local drops = GetSetDropSources()
+    local setItem = setItemRows[itemID]
+    if not setItem then return end
+
+    if setItem.quest then
+        local faction = UnitFactionGroup("player")
+        local turnIn = faction == "Horde" and "Mokvar (Orgrimmar)"
+            or faction == "Alliance" and "Deliana (Ironforge)"
+        AddSourceLines(tooltip, "Quest: "..setItem.quest..(turnIn and " - "..turnIn or ""))
+        return
+    end
+
+    local source = drops[itemID] or AtlasLoot.DecompressText(setItem.source) or GetItemSource(itemID)
+    if source then AddSourceLines(tooltip, source) end
+end
+
+local function ExtendTooltip(tooltip)
+    if AtlasLootCharDB.ShowSource then
+        local source = GetItemSource(tooltip.itemID)
+        if source and AddSourceLines(tooltip, source) then tooltip:Show() end
     end
     local money = tonumber(tooltip.tooltipMoney) or 0
     if money > 0 then
